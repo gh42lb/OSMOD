@@ -35,6 +35,7 @@ from datetime import datetime, timedelta
 from scipy import signal as scipy_signal
 
 from scipy.signal import hilbert
+from osmod_c_interface import ptoc_float_array, ptoc_double_array, ptoc_float, ctop_int, ptoc_int_array, ptoc_numpy_int_array, ptoc_double
 
 from osmod_dictionary import PersistentData
 from osmod_analysis import OsmodAnalysis
@@ -4510,6 +4511,23 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
 
     except:
       self.debug.error_message("Exception in storeMessageInMemory: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+
+
+
+  def set_mode_params_c_code(self):
+    self.debug.info_message("set_mode_params_c_code")
+    try:
+      dws_skew              = self.dws_skew
+      if dws_skew[0] == 1.0:
+        c_dws_skew            = ptoc_float_array(np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32))
+      else:  
+        c_dws_skew            = ptoc_float_array(np.array([dws_skew[0], dws_skew[1], dws_skew[2], dws_skew[3]], dtype=np.float32))
+
+      self.compiled_lib.set_mode_params.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float, ctypes.POINTER(ctypes.c_float)]
+      self.compiled_lib.set_mode_params.restype = ctypes.c_int
+      success = self.compiled_lib.set_mode_params(self.symbol_block_size, self.pulses_per_block, self.sample_rate, self.downconvert_shift, c_dws_skew)
+    except:
+      self.debug.error_message("Exception in set_mode_params_c_code: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
 
 
 

@@ -173,7 +173,7 @@ LB28-204800-2048-2-15-I,LB28-2048-2-15-I,LB28-2048-2-10-I'.split(',')
     """ TEST """
     #combo_modem_prod_modes  = 'LB28-400-I3,LB28-400-I3-FC10,LB28-800-I3,LB28-800-I3-FC10,LB28-800-I3-FC10-VFEC,LB28-800-I3-HFM,LB28-1600-I3,LB28-1600-I3-FC10,LB28-1600-I3-FC10-VFEC,LB28-1600-I3-FC10-LFEC,LB28-1600-I3-FC15,LB28-1600-I3-FC20,LB28-1600-I3-FC25,LB28-1600-I3-FC40,LB28-1600-I3-FC50,LB28-1600-I3-FC80,LB28-1600-I3-FC100,LB28-1600-I3-VFEC,LB28-3200-I3,LB28-3200-I3-FC10,LB28-3200-I3-FC40,LB28-3200-I3-FC50,LB28-3200-I3-FC40-VFEC,LB28-3200-I3-FC40-LFEC,LB28-3200-I3-FC10-VFEC,LB28-3200-I3-FC10-LFEC,LB28-3200-I3-VFEC,LB28-6400-I3,LB28-6400-I3-FC1,LB28-6400-I3-FC2,LB28-6400-I3-FC3,LB28-6400-I3-FC4,LB28-6400-I3-FC5,LB28-6400-I3-FC10,LB28-6400-I3-FC15,LB28-6400-I3-FC40,LB28-6400-I3-FC50,LB28-6400-I3-FC10-VFEC,LB28-6400-I3-DP,LB28-12800-I3,LB28-12800-I3-FC10,LB28-12800-I3-FC40,LB28-12800-I3-FC10-VFEC,LB28-25600-I3,LB28-25600-I3-FC10,LB28-25600-I3-FC40,LB28-51200-I3-FC40'.split(',')
     """ LIVE """
-    combo_modem_prod_modes  = 'LB28-300-I3-FF38-96K,LB28-360-I3-FF38-48K,LB28-420-I3-FF38-48K,LB28-480-I3-FF25,LB28-480-I3-FF38,LB28-480-I3-FF38-HFM4,LB28-560-I3-FF35,LB28-560-I3-FF38,LB28-560-I3-FF40,LB28-560-I3-FF42,LB28-560-I3-FF42-VC,LB28-600-I3-FF25,LB28-600-I3-FF25-HFM4,LB28-600-I3-FC38,LB28-600-I3-FF38,LB28-600-I3-FF38-HFM4,LB28-600-I3-FF38-VC,LB28-700-I3-FF20,LB28-700-I3-FF20-HFM4,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF20,LB28-800-I3-FF20-VC,LB28-800-I3-FF20-HFM4,LB28-800-I3-FF25,LB28-800-I3-FF25-VC,LB28-800-I3-FF25-VCE,LB28-800-I3-FF25-HFM4,LB28-800-I3-FF38,LB28-800-I3-FF38-HFM4,LB28-800-I3-FF38-VC,LB28-960-I3-FF25,LB28-960-I3-FF25-HFM4,LB28-1200-I3-FF25,LB28-1200-I3-FF25-HFM4,LB28-1200-I3-FC38,LB28-1200-I3-FC38-VC,LB28-1200-I3-FF40,LB28-1200-I3-FF40-VC,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FC10,LB28-1600-I3-FC20,LB28-1600-I3-FF25,LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VC,LB28-1600-I3-FF40-VCE,LB28-1600-I3-FF50,LB28-1600-I3-FF50-VCE,LB28-1800-I3-FC38,LB28-1800-I3-FC38-VC,LB28-1800-I3-FC38-VCE,LB28-2400-I3-FC38,LB28-2400-I3-FC38-VCE,LB28-2400-I3-FF40,LB28-2400-I3-FF40-VC,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FC10,LB28-3200-I3-FF10,LB28-3200-I3-FC16,LB28-3200-I3-FF16,LB28-3200-I3-FC20,LB28-3200-I3-FC25,LB28-3200-I3-FF25,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FC40,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VC,LB28-3200-I3-FF40-VCE,LB28-3200-I3-FC50,LB28-4800-I3-FF25,LB28-4800-I3-FF40,LB28-4800-I3-FF40-VC,LB28-4800-I3-FF40-VCE,LB28-6400-I3,LB28-6400-I3-FC10,LB28-6400-I3-FC16,LB28-6400-I3-FC20,LB28-6400-I3-FC25,LB28-6400-I3-FC25-CE,LB28-6400-I3-FC25-VCE,LB28-6400-I3-FC40,LB28-6400-I3-FF40,LB28-6400-I3-FF40-VC,LB28-6400-I3-FF40-VCE,LB28-6400-I3-FC50,LB28-12800-I3,LB28-12800-I3-FC5,LB28-12800-I3-FC10,LB28-12800-I3-FC20,LB28-12800-I3-FC40,LB28-12800-I3-FF40,LB28-25600-I3-FC5,LB28-25600-I3-FC10,LB28-25600-I3-FC20,LB28-25600-I3-FC40,LB28-25600-I3-FF40'.split(',')
+    combo_modem_prod_modes  = 'LB28-240-I3-FF50-48K,LB28-300-I3-FF50-48K,LB28-360-I3-FF50-48K,LB28-420-I3-FF38-48K,LB28-480-I3-FF25,LB28-480-I3-FF38,LB28-480-I3-FF38-HFM4,LB28-560-I3-FF35,LB28-560-I3-FF38,LB28-560-I3-FF40,LB28-560-I3-FF42,LB28-560-I3-FF42-VC,LB28-600-I3-FF25,LB28-600-I3-FC38,LB28-600-I3-FF38,LB28-600-I3-FF38-HFM4,LB28-600-I3-FF38-VC,LB28-700-I3-FF20,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF20,LB28-800-I3-FF20-VC,LB28-800-I3-FF20-HFM4,LB28-800-I3-FF25,LB28-800-I3-FF25-VC,LB28-800-I3-FF25-VCE,LB28-800-I3-FF25-HFM4,LB28-800-I3-FF38,LB28-800-I3-FF38-HFM4,LB28-800-I3-FF38-VC,LB28-960-I3-FF25,LB28-960-I3-FF25-HFM4,LB28-1200-I3-FF25,LB28-1200-I3-FF25-HFM4,LB28-1200-I3-FC38,LB28-1200-I3-FC38-VC,LB28-1200-I3-FF40,LB28-1200-I3-FF40-VC,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FC10,LB28-1600-I3-FC20,LB28-1600-I3-FF25,LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VC,LB28-1600-I3-FF40-VCE,LB28-1600-I3-FF50,LB28-1600-I3-FF50-VCE,LB28-1800-I3-FC38,LB28-1800-I3-FC38-VC,LB28-1800-I3-FC38-VCE,LB28-2400-I3-FC38,LB28-2400-I3-FC38-VCE,LB28-2400-I3-FF40,LB28-2400-I3-FF40-VC,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FC10,LB28-3200-I3-FF10,LB28-3200-I3-FC16,LB28-3200-I3-FF16,LB28-3200-I3-FC20,LB28-3200-I3-FC25,LB28-3200-I3-FF25,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FC40,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VC,LB28-3200-I3-FF40-VCE,LB28-3200-I3-FC50,LB28-4800-I3-FF25,LB28-4800-I3-FF40,LB28-4800-I3-FF40-VC,LB28-4800-I3-FF40-VCE,LB28-6400-I3,LB28-6400-I3-FC10,LB28-6400-I3-FC16,LB28-6400-I3-FC20,LB28-6400-I3-FC25,LB28-6400-I3-FC25-CE,LB28-6400-I3-FC25-VCE,LB28-6400-I3-FC40,LB28-6400-I3-FF40,LB28-6400-I3-FF40-VC,LB28-6400-I3-FF40-VCE,LB28-6400-I3-FC50,LB28-12800-I3,LB28-12800-I3-FC5,LB28-12800-I3-FC10,LB28-12800-I3-FC20,LB28-12800-I3-FC40,LB28-12800-I3-FF40,LB28-25600-I3-FC5,LB28-25600-I3-FC10,LB28-25600-I3-FC20,LB28-25600-I3-FC40,LB28-25600-I3-FF40,LB28-51200-I3-FF40,LB28-102400-I3-FF40,LB28-204800-I3-FF40'.split(',')
 
     #base_mode_ref = {3: [0, "LB28-480-I3-", ""], 4: [0, "LB28-560-I3-", ""], 5: [0, "LB28-700-I3-", ""], 6: [0, "LB28-800-I3-", ""], 8: [0, "LB28-700-I3-", "-VC"], 9: [0, "LB28-800-I3-", "-VCE"], 12: [1, "LB28-1600-I3-", ""], 14: [1, "LB28-1200-I3-", "-VCE"], 19: [1, "LB28-1600-I3-", "-VCE"], 25:[1, "LB28-3200-I3-", ""], 29: [2, "LB28-2400-I3-", "-VCE"], 37: [1, "LB28-4800-I3-", ""], 39: [1, "LB28-3200-I3-", "-VCE"], 51: [1, "LB28-6400-I3-", ""], 59: [1, "LB28-4800-I3-", "-VCE"], 79: [1, "LB28-6400-I3-", "-VCE"]}
 
@@ -269,6 +269,12 @@ Pattern 44,Pattern 45,Pattern 46,Pattern 47,Pattern 48,Pattern 49,Pattern 50'.sp
 
     combo_re_decode_selector = '0,1,2,3,4,5,6,7,8'.split(',')
 
+    #combo_searchspan_selector = 'Off,+- 50 Hz,+- 100 Hz,+- 250 Hz,+- 500 Hz,2500 Hz'.split(',')
+    combo_searchspan_selector = 'Off,+- 50 Hz,+- 100 Hz'.split(',')
+    self.combo_searchspan_selector_squelch = 'Off,+- 50 Hz,+- 100 Hz'.split(',')
+    self.combo_searchspan_selector_timesync = '+- 250 Hz,+- 500 Hz,2500 Hz'.split(',')
+    self.combo_searchspan_selector_beacon = '+- 250 Hz,+- 500 Hz,2500 Hz'.split(',')
+
     combo_fdmpairlevel_options  = 'Scale 1,Scale 2,Scale 3'.split(',')
 
     combo_extrapolate  = 'Single,Multi Low,Multi Medium,Multi High'.split(',')
@@ -361,7 +367,7 @@ Pattern 44,Pattern 45,Pattern 46,Pattern 47,Pattern 48,Pattern 49,Pattern 50'.sp
 
 
     about_text = '\n\
-                      OSMOD de WH6GGO v0.4.1 Alpha - Open Source Modem Test and Reference Platform for LB28 Modulation.  \n\
+                      OSMOD de WH6GGO v0.4.2 Alpha - Open Source Modem Test and Reference Platform for LB28 Modulation.  \n\
 \n\
 \n\
 \n\
@@ -918,9 +924,14 @@ SOFTWARE.\n\
 
                         ], size=(130, 60)),
 
-                        sg.Frame('Manual Selector', [
-                           [sg.Button('Re - Decode', size=(11, 1), key='btn_re_decode', visible=True),
-                            sg.Combo(combo_re_decode_selector, key='combo_re_decode_selector', size=(4, 1), font=("Helvetica", 10), default_value=combo_re_decode_selector[0], enable_events=True, visible=True)],
+                        #sg.Frame('Manual Selector', [
+                        sg.Frame('Signal Search / Detect', [
+                           [sg.Combo(combo_searchspan_selector, key='combo_searchspan_selector', size=(15, 1), font=("Helvetica", 10), default_value=combo_searchspan_selector[0], enable_events=True, visible=True)],
+
+                           [sg.CBox('Signal Detect', key='cb_enable_automatic_mode_detection', default=False ),
+
+                            sg.Button('Re - Decode', size=(11, 1), key='btn_re_decode', visible=False),
+                            sg.Combo(combo_re_decode_selector, key='combo_re_decode_selector', size=(4, 1), font=("Helvetica", 10), default_value=combo_re_decode_selector[0], enable_events=True, visible=False)],
 
                         ], size=(130, 60)),
 
@@ -980,10 +991,7 @@ SOFTWARE.\n\
 
                            ], size=(110, 70)),
 
-
-
-
-                            sg.Frame('Detected Mode (64 Char.)', [
+                            sg.Frame('Detected Mode', [
                             [sg.Text(' -----', size=(19, 1), font=("Helvetica", 12), key='text_input_detected_mode' )],
                             [sg.Text(' -----', size=(19, 1), font=("Helvetica", 12), key='text_input_detected_block_start' )],
 
@@ -1052,8 +1060,6 @@ SOFTWARE.\n\
 
                            sg.CBox('CRC', key='cb_enable_crc', default=False, enable_events=True ),
 
-                           sg.CBox('Signal Detect', key='cb_enable_automatic_mode_detection', default=False ),
-
                            sg.CBox('Extrapolate', key='cb_override_extrapolate', default=False ),
 
                            sg.CBox('EOM Callsign', key='cb_enable_eom_callsign', default=False ),
@@ -1069,7 +1075,7 @@ SOFTWARE.\n\
 
 
                         [sg.Frame('Modulation', [
-                          [sg.Combo(combo_modem_prod_modes, key='combo_main_modem_prod_modes', size=(80, 1), font=("Helvetica", 12), default_value=combo_modem_prod_modes[38], enable_events=True)],
+                          [sg.Combo(combo_modem_prod_modes, key='combo_main_modem_prod_modes', size=(80, 1), font=("Helvetica", 12), default_value=combo_modem_prod_modes[36], enable_events=True)],
 
                         ], size=(200, 60)),
 
@@ -1285,7 +1291,7 @@ SOFTWARE.\n\
                             ]
 
 
-    self.window = sg.Window("OSMOD de WH6GGO v0.4.1 Alpha - Live Modem + Test and Reference Code for LB28 Modulation", self.layout_main_tabs, default_element_size=(40, 1), grab_anywhere=False, disable_close=True,  size=(1500, 930))                       
+    self.window = sg.Window("OSMOD de WH6GGO v0.4.2 Alpha - Live Modem + Test and Reference Code for LB28 Modulation", self.layout_main_tabs, default_element_size=(40, 1), grab_anywhere=False, disable_close=True,  size=(1500, 930))                       
 
     self.osmod.osmod_net.window = self.window
     self.osmod.osmod_net_view.window = self.window
@@ -2493,6 +2499,9 @@ class ReceiveControlsProc(object):
       if enabled:
         sys.stdout.write("enabled\n")
 
+        window['combo_searchspan_selector'].update(values=form_gui.combo_searchspan_selector_beacon)
+        window['combo_searchspan_selector'].update(form_gui.combo_searchspan_selector_beacon[2])
+
         form_gui.window['cb_enable_automatic_mode_detection'].update(True)
 
         form_gui.osmod.setDecoderRunning(False)
@@ -2544,6 +2553,7 @@ class ReceiveControlsProc(object):
         window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_1_min)
         window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_1_min[11])
 
+
       form_gui.window['cb_enable_squelch_rx_processing'].update(False)
       form_gui.window['cb_enable_beacon_mode'].update(False)
       form_gui.window['cb_enable_osmod_net'].update(False)
@@ -2554,6 +2564,9 @@ class ReceiveControlsProc(object):
       enabled = form_gui.window['cb_enable_sync_rx_processing_timing'].get()
       if enabled:
         sys.stdout.write("enabled\n")
+
+        window['combo_searchspan_selector'].update(values=form_gui.combo_searchspan_selector_timesync)
+        window['combo_searchspan_selector'].update(form_gui.combo_searchspan_selector_timesync[2])
 
         form_gui.window['cb_enable_automatic_mode_detection'].update(True)
 
@@ -2592,6 +2605,12 @@ class ReceiveControlsProc(object):
 
     window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes)
     window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes[38])
+
+    enabled = form_gui.window['cb_enable_squelch_rx_processing'].get()
+    if enabled:
+      window['combo_searchspan_selector'].update(values=form_gui.combo_searchspan_selector_squelch)
+      window['combo_searchspan_selector'].update(form_gui.combo_searchspan_selector_squelch[0])
+
 
     form_gui.window['cb_enable_sync_rx_processing_timing'].update(False)
     form_gui.window['cb_enable_beacon_mode'].update(False)

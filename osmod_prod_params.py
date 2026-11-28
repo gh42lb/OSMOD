@@ -226,6 +226,57 @@ class OsmodProdParams(object):
         
 
 
+        'LB28-204800-I3-FF40' :{ 
+                    'inherit_from'          : 'LB28-204800-I3',
+                    'info'                  : 'Filtered Carriers - 52.6 Hz Wide - 0.15625 characters per second, 0.9375 bits per second.',
+                    'carrier_separation'    : 40,
+
+                    'fft_filter'            : (-0.234,0.359,-0.359,0.234),
+                    'fft_interpolate'       : (-0.233,0.577,-0.577,0.233),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'C-C', 0.104),
+                    'downconvert_shift'     : 0.941, 
+                    'parameters'            : (1500, 0.418, 0.969, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+
+                    'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+                    'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+
+        }, 
+
+
+
+        'LB28-204800-I3' :{ 
+                    'inherit_from'          : 'LB28-I3-BASE',
+                    'info'                  : '0.15625 characters per second, 0.9375 bits per second.',
+                    'symbol_block_size'     : 204800,
+                    'pulses_per_block'      : 2048,
+                    'symbol_wave_function'  : self.osmod.mod_2fsk8psk.fivehundredtwelfths_symbol_wave_function,
+                    'fft_filter'            : (-0.8, 0.8, -0.8, 0.8),
+                    'fft_interpolate'       : (-0.8, 0.8, -0.8, 0.8),
+                    'I3_parameters'         : (0.99, 0.99, 2e-3, 'A-D', 0.619),
+        }, 
+
+
+
+        'LB28-102400-I3-FF40' :{ 
+                    'inherit_from'          : 'LB28-102400-I3',
+                    'info'                  : 'Filtered Carriers - 52.6 Hz Wide - 0.15625 characters per second, 0.9375 bits per second.',
+                    'carrier_separation'    : 40,
+
+                    'fft_filter'            : (-0.459,0.487,-0.487,0.459),
+                    'fft_interpolate'       : (-0.48,0.653,-0.653,0.48),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'A-B', 0.476),
+                    'downconvert_shift'     : 0.537, 
+                    'parameters'            : (1500, 0.216, 0.92, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+
+                    'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+                    'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+
+                    #'receive_pre_filter'    : ocn.RCV_PRE_FILTER_DISABLE,
+
+        }, 
+
+
+
         'LB28-102400-I3-FC40' :{ 
                     'inherit_from'          : 'LB28-102400-I3',
                     'info'                  : 'Filtered Carriers - 52.6 Hz Wide - 0.15625 characters per second, 0.9375 bits per second.',
@@ -281,11 +332,11 @@ class OsmodProdParams(object):
                     'info'                  : 'Filtered Carriers - 52.6 Hz Wide - 0.15625 characters per second, 0.9375 bits per second.',
                     'carrier_separation'    : 40,
 
-                    #'fft_filter'            : (-6.33,6.72,-6.72,6.33),
-                    #'fft_interpolate'       : (-4.29,1.44,-1.44,4.29),
-                    #'I3_parameters'         : (0.99, 0.99, 0.002, 'D-D', 0.909),
-                    #'downconvert_shift'     : 0.932, 
-                    #'parameters'            : (1500, 0.042, 0.885, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+                    'fft_filter'            : (-0.484,0.419,-0.419,0.484),
+                    'fft_interpolate'       : (-0.416,0.178,-0.178,0.416),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'C-C', 0.104),
+                    'downconvert_shift'     : 0.941, 
+                    'parameters'            : (1500, 0.418, 0.969, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
 
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
@@ -387,7 +438,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, 12, 5, 50),
                     'rx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, 12, 5, 50),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -18.12438208730191,  18.74388701266639, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -18.12438208730191,  18.74388701266639, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -435,16 +486,16 @@ class OsmodProdParams(object):
                     'info'                  : 'Filtered Carriers - 41.2 Hz Wide - 0.3125 characters per second, 1.875 bits per second.',
                     'carrier_separation'    : 40,
 
-                    'fft_filter'            : (-0.63,0.369,-0.369,0.63),
-                    'fft_interpolate'       : (-0.606,0.475,-0.475,0.606),
-                    'I3_parameters'         : (0.99, 0.99, 0.002, 'A-D', 0.431),
-                    'downconvert_shift'     : 0.112, 
-                    'parameters'            : (1500, 0.878, 0.941, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+                    'fft_filter'            : (-0.837,0.819,-0.819,0.837),
+                    'fft_interpolate'       : (-0.329,0.61,-0.61,0.329),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'A-D', 0.15),
+                    'downconvert_shift'     : 0.28, 
+                    'parameters'            : (1500, 0.096, 0.999, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
 
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.99956283005463, 20.038624723578778, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.99956283005463, 20.038624723578778, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -465,7 +516,7 @@ class OsmodProdParams(object):
                     'tx_filter2'            : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, -47, 2, 40),
                     'rx_filter2'            : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, -47, 2, 40),
 
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.99956283005463, 20.038624723578778, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.99956283005463, 20.038624723578778, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -565,7 +616,7 @@ class OsmodProdParams(object):
                     'parameters'            : (1500, 0.216, 0.925, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01),
 
                     #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -18.125, 19.014, 0], # available, low freq, hi freq
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -18.12438208730191,  18.74388701266639, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -18.12438208730191,  18.74388701266639, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -609,7 +660,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.999123788891893, 20.07729049292766, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.999123788891893, 20.07729049292766, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -631,7 +682,7 @@ class OsmodProdParams(object):
                     'tx_filter2'            : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, -47, 2, 40),
                     'rx_filter2'            : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, -47, 2, 40),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.999111399308504, 20.00360635952279, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.999111399308504, 20.00360635952279, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -756,7 +807,7 @@ class OsmodProdParams(object):
                     'parameters'            : (1500, 0.704, 0.982, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01),
                     'I3_parameters'         : (0.99, 0.99, 0.002, 'C-E', 0.413),
 
-                    #'resample_params'       : [ocn.RESAMPLE_AVAILABLE, -18.123760536729833, 18.737747429275032, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'       : [ocn.RESAMPLE_AVAILABLE, -18.123760536729833, 18.737747429275032, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -812,7 +863,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-6400-I3-FF40',
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.753658264565956, 20.16455354338609, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.753658264565956, 20.16455354338609, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -826,7 +877,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.753658264565956, 20.16455354338609, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.753658264565956, 20.16455354338609, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -846,7 +897,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.998250212553103, 20.154606979244818, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.998250212553103, 20.154606979244818, 409600], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -867,7 +918,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS_X2, (-15, 20), 2, 50),
                     'rx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS_X2, (-15, 20), 2, 50),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.998223443160896, 20.15451539055539, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.998223443160896, 20.15451539055539, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1117,7 +1168,7 @@ class OsmodProdParams(object):
                     'pulses_per_block'      : 64,
                     'symbol_wave_function'  : self.osmod.mod_2fsk8psk.sixtyfourths_symbol_wave_function,
 
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.497683197851984, 18.725503490166602, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.497683197851984, 18.725503490166602, 0], # available, low freq relative center, hi freq relative center
 
 
                     'I3_parameters'         : (0.99, 0.99, 0.002, 'A-E', 0.544),
@@ -1139,7 +1190,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-4800-I3-FF40',
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.670706666666547, 20.21941212303068, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.670706666666547, 20.21941212303068, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1153,7 +1204,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.670706666666547, 20.21941212303068, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.670706666666547, 20.21941212303068, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1175,7 +1226,10 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.99766044511125, 19.951956666666547, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.99766044511125, 19.951956666666547, 307200], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.997660315078747, 19.952316666666547, 307200], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.997591297824556, 19.953117948717818, 307200], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.99803220805211, 19.953117948717818, 307200], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1197,7 +1251,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -11.664357399349683, 13.33737333333329, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -11.664357399349683, 13.33737333333329, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1270,7 +1324,7 @@ class OsmodProdParams(object):
                     'tx_filter2'            : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, -50, 2, 40),
                     'rx_filter2'            : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, -50, 2, 40),
 
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996506976744286, 20.30920952738188, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996506976744286, 20.30920952738188, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1301,7 +1355,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-3200-I3-FF40',
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.504039999999804, 20.32903999999985, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.504039999999804, 20.32903999999985, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1315,7 +1369,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.504039999999804, 20.32903999999985, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.504039999999804, 20.32903999999985, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1337,19 +1391,20 @@ class OsmodProdParams(object):
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
                     # for simulation
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996506934510535, 20.30920883921135, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996506934510535, 20.30920883921135, 0], # available, low freq relative center, hi freq relative center
 
                     #'lds_per_awgn'         : [[-19.996506934510535, 20.30920883921135],   
                     #                          [-19.99526443794616,  20.30732357250008],   
                     #                          [-19.995423508053136, 20.014290161348754]], 
 
                     # for audio
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.99742673777132, 20.01128173945517, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.99742673777132, 20.01128173945517, 0], # available, low freq relative center, hi freq relative center
 
                     # audio_sample_1.wav
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996506976744286, 20.30920952738188, 257.8458], # available, low freq relative center, hi freq relative center
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.997043250812794, 20.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996506976744286, 20.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996506976744286, 20.30920952738188, 204800], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.997043250812794, 20.004039999999804, 0], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996506976744286, 20.004039999999804, 0], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.997966191547903, 20.308233142901145, 204800], # available, low freq relative center, hi freq relative center
 
 
         }, 
@@ -1373,7 +1428,7 @@ class OsmodProdParams(object):
                     'tx_filter2'            : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, -50, 2, 40),
                     'rx_filter2'            : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, -50, 2, 40),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996453403351097, 20.308890247561976, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.996453403351097, 20.308890247561976, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1389,6 +1444,8 @@ class OsmodProdParams(object):
                     #'include_params'       : 'FEC_VITERBI_3_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-3200-I3-FF25',
                     #'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_MULTI_HIGH, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
+
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,   -12.004039999999804,  12.82903999999985, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1413,7 +1470,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -12.496394368592291, 12.504039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -12.496394368592291, 12.504039999999804, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1479,7 +1536,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -7.496424796199335, 7.504039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -7.496424796199335, 7.504039999999804, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1565,7 +1622,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -4.996505496374084, 5.309081915478828, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -4.996505496374084, 5.309081915478828, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1652,7 +1709,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-2400-I3-FF40',
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.337373333333062, 20.4373733333332, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.337373333333062, 20.4373733333332, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1667,7 +1724,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.337373333333062, 20.4373733333332, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.337373333333062, 20.4373733333332, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1692,7 +1749,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.995960000000196, 20.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.995960000000196, 20.004039999999804, 153600], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1737,9 +1794,9 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, 87, 5, 50),
                     'rx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, 87, 5, 50),
 
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.995599430119228, 20.01816477187276, 257.8458], # available, low freq relative center, hi freq relative center
-                    'resample_params'      : [ocn.RESAMPLE_UNAVAILABLE, -19.337373333333062, 20.4373733333332, 257.8458], # available, low freq relative center, hi freq relative center
-                    #'resample_params'      : [ocn.RESAMPLE_UNAVAILABLE, -19.995960000000196,  20.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.995599430119228, 20.01816477187276, 0], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_UNAVAILABLE, -19.337373333333062, 20.4373733333332, 0], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_UNAVAILABLE, -19.995960000000196,  20.004039999999804, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1755,7 +1812,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-1800-I3-FC38',
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -16.89292888888872, 19.462626666666893, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -16.89292888888872, 19.462626666666893, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1770,7 +1827,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -16.89292888888872, 19.462626666666893, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -16.89292888888872, 19.462626666666893, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1803,7 +1860,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, 87, 5, 50),
                     'rx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, 87, 5, 50),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.773737777778024,  18.32929333333368, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.773737777778024,  18.32929333333368, 0], # available, low freq relative center, hi freq relative center
 
 
         }, 
@@ -1820,7 +1877,24 @@ class OsmodProdParams(object):
                     'inherit_from'          : 'LB28-1600-I3',
                     'text_encoder'         : self.osmod.mod_2fsk8psk.stringToTripletFEC,
                     'FEC'                  : ocn.FEC_VITERBI,
-                    'fec_params'           : (13 , 5890 , 6271, []),
+                    #'fec_params'           : (13 , 5890 , 6271, []),
+
+                    #'fec_params'           : (16 , 32296 , 60585 , []),
+
+                    #'fec_params'           : (15 , 15185 , 20156 , []),
+
+                    #'fec_params'           : (16 , 35611 , 54909 , []), # excellent
+
+                    #'fec_params'           : (11 , 519 , 1618 , []), 
+                    'fec_params'           : (19 , 368434 , 396337 , []), 
+
+                    #'fec_params'           : (14 , 3174 , 8763 , []),
+
+                    #'fec_params'           : (17 , 48989 , 59656 , []), # not so good
+                    #'fec_params'           : (19 , 141287 , 429400 , []),
+                    #'fec_params'           : (19 , 20198 , 65681 , []), # not so good
+
+
                     'holographic_decode'   : ocn.HOLOGRAPH_DECODE_NONE,
                     'msg_sections'         : (8,0,48), #init sequence length, msg ID length, message length
                     'msg_type'             : ocn.MSGTYPE_FIXED_LENGTH,
@@ -1913,9 +1987,9 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -24.995960000000196, 25.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -24.004039999999804, 25.654039999999895, 257.8458], # available, low freq relative center, hi freq relative center
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -24.820793926701526, 24.5546107312166, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -24.995960000000196, 25.004039999999804, 0], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -24.004039999999804, 25.654039999999895, 0], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -24.820793926701526, 24.5546107312166, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1950,10 +2024,10 @@ class OsmodProdParams(object):
                     'text_encoder'         : self.osmod.mod_2fsk8psk.stringToTripletSegmentedFEC,
                     'text_decoder'         : self.osmod.demod_2fsk8psk.displayTextFromIntlistSegmentedFEC,
 
-                    'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
+                    'include_params'       : 'FEC_VITERBI_3_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-1600-I3-FF40',
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.154039999999668, 19.896252113028368, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.154039999999668, 19.896252113028368, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1965,10 +2039,10 @@ class OsmodProdParams(object):
                     'text_encoder'         : self.osmod.mod_2fsk8psk.stringToTripletSegmentedFEC,
                     'text_decoder'         : self.osmod.demod_2fsk8psk.displayTextFromIntlistSegmentedFEC,
 
-                    'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
+                    'include_params'       : 'FEC_VITERBI_3_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.154039999999668, 19.896252113028368, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.154039999999668, 19.896252113028368, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -1993,7 +2067,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.995960000000196, 20.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.995960000000196, 20.004039999999804, 102400], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2028,6 +2102,8 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-1600-I3-FF25',
 
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -14.004039999999804, 15.654039999999895, 0], # available, low freq relative center, hi freq relative center
+
         }, 
 
 
@@ -2046,7 +2122,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -14.995960000000196, 15.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -14.995960000000196, 15.004039999999804, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2360,10 +2436,10 @@ class OsmodProdParams(object):
                     'text_encoder'         : self.osmod.mod_2fsk8psk.stringToTripletSegmentedFEC,
                     'text_decoder'         : self.osmod.demod_2fsk8psk.displayTextFromIntlistSegmentedFEC,
 
-                    'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
+                    'include_params'       : 'FEC_VITERBI_2_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-1200-I3-FF40',
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.20403999999985, 19.862626666666756, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.20403999999985, 19.862626666666756, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2375,10 +2451,10 @@ class OsmodProdParams(object):
                     'text_encoder'         : self.osmod.mod_2fsk8psk.stringToTripletSegmentedFEC,
                     'text_decoder'         : self.osmod.demod_2fsk8psk.displayTextFromIntlistSegmentedFEC,
 
-                    'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
+                    'include_params'       : 'FEC_VITERBI_2_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.20403999999985, 19.862626666666756, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.20403999999985, 19.862626666666756, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2409,7 +2485,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.995960000000196, 20.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -19.995960000000196, 20.004039999999804, 76800], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2454,7 +2530,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, 87, 5, 50),
                     'rx_filter'             : (ocn.FILTER_BUTTERWORTH, ocn.FILTER_BANDPASS, 87, 5, 50),
 
-                    'resample_params'      : [ocn.RESAMPLE_UNAVAILABLE, -19.991472811032963, 20.039545781000243, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_UNAVAILABLE, -19.991472811032963, 20.039545781000243, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2503,9 +2579,9 @@ class OsmodProdParams(object):
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
                     #?????????????????????
-                    'resample_params'      : [ocn.RESAMPLE_UNAVAILABLE,  -13.329293333333453, 13.33737333333329, 257.8458], # available, low freq relative center, hi freq relative center
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -13.31010101010088, 13.389898989899166, 257.8458], # available, low freq relative center, hi freq relative center
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -13.304039999999759, 13.395960000000287, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_UNAVAILABLE,  -13.329293333333453, 13.33737333333329, 0], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -13.31010101010088, 13.389898989899166, 0], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -13.304039999999759, 13.395960000000287, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2572,8 +2648,8 @@ class OsmodProdParams(object):
                     'pulse_start_sigma'     : 9.66,
                     'pulse_start_envelope_sigma' : 18.69,
 
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -8.329293333333453, 9.370960000000196, 257.8458], # available, low freq relative center, hi freq relative center
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -8.370960000000196, 8.370960000000196, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -8.329293333333453, 9.370960000000196, 0], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -8.370960000000196, 8.370960000000196, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2719,6 +2795,8 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -18.004039999999804,  21.304039999999986, 0], # available, low freq relative center, hi freq relative center
+
         }, 
 
 
@@ -2772,7 +2850,7 @@ class OsmodProdParams(object):
                     'pulse_start_sigma'     : 9.66,
                     'pulse_start_envelope_sigma' : 18.69,
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.995960000000196, 20.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -19.995960000000196, 20.004039999999804, 51200], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2784,11 +2862,11 @@ class OsmodProdParams(object):
                     'FDM'                  : "yes",
                     'FDM_parameters'       : [2, 50.0], #frequency division mutiplexing: multiplier, separation
 
-                    'fft_filter'            : (-11.584,11.507,-11.507,11.584),
-                    'fft_interpolate'       : (-6.321,6.667,-6.667,6.321),
-                    'I3_parameters'         : (0.99, 0.99, 0.002, 'B-E', 0.04),
-                    'downconvert_shift'     : 0.212, 
-                    'parameters'            : (1500, 0.417, 0.988, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+                    'fft_filter'            : (-10.859,9.86,-9.86,10.859),
+                    'fft_interpolate'       : (-4.72,7.018,-7.018,4.72),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'E-E', 0.456),
+                    'downconvert_shift'     : 0.653, 
+                    'parameters'            : (1500, 0.051, 0.993, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
 
 
         }, 
@@ -2804,7 +2882,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-800-I3-FF25',
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -10.304039999999759, 9.10403999999994, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -10.304039999999759, 9.10403999999994, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2818,7 +2896,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -10.304039999999759, 9.10403999999994, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -10.304039999999759, 9.10403999999994, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2848,8 +2926,8 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -9.995960000000196, 11.245960000000196, 257.8458], # available, low freq relative center, hi freq relative center
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -9.995960000000196, 10.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -9.995960000000196, 11.245960000000196, 0], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -9.995960000000196, 10.004039999999804, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -2885,6 +2963,8 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -10.304039999999759, 9.795960000000377, 0], # available, low freq relative center, hi freq relative center
+
         }, 
 
 
@@ -2899,8 +2979,8 @@ class OsmodProdParams(object):
                     'downconvert_shift'     : 0.201, 
                     #'parameters'            : (1500, 0.21, 0.942, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
 
-                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -9.995960000000196, 11.245960000000196, 257.8458], # available, low freq relative center, hi freq relative center
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -9.995960000000196, 10.004039999999804, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -9.995960000000196, 11.245960000000196, 0], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -9.995960000000196, 10.004039999999804, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -3012,7 +3092,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.48975428571407, 18.63261142857118, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.48975428571407, 18.63261142857118, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -3043,7 +3123,16 @@ class OsmodProdParams(object):
                     'pulse_start_sigma'     : 25.77,
                     'pulse_start_envelope_sigma' : 13.44,
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.138817142857533, 18.567388571428637, 257.8458], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.138817142857533, 18.218325714285356, 44800], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.138817142857533, 18.574763655199376, 44800], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.138817142857533, 18.567388571428637, 44800], # available, low freq relative center, hi freq relative center
+
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.138457142857533, 18.575828571428247, 44800], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.138457142857533, 18.567028571428636, 44800], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.138817142857533, 18.575468571428246, 44800], # available, low freq relative center, hi freq relative center
+
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.138457142857533, 18.567846976029614, 44800], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.138457142857533, 18.571833772728723, 44800], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -3129,6 +3218,8 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.662626666666938, 15.07070666666641, 0], # available, low freq relative center, hi freq relative center
+
         }, 
 
 
@@ -3175,6 +3266,12 @@ class OsmodProdParams(object):
                     'pulse_start_sigma'     : 22.46,
                     'pulse_start_envelope_sigma' : 23.28,
 
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -21.67070666666632, 14.58737333333329, 38400], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.620600000000195, 14.995600000000195, 38400], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -21.67106666666632, 14.58773333333329, 38400], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.620600000000195,  14.997422255563833, 38400], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.620600000000195,  15.004399999999805, 38400], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.620600000000195,  14.995600000000195, 38400], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -3268,7 +3365,7 @@ class OsmodProdParams(object):
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.48975428571407, 18.63261142857118, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -17.717271830814752,  19.710245714285747, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -3288,6 +3385,15 @@ class OsmodProdParams(object):
                     'pulse_train_sigma'     : 12.47,
                     'pulse_start_sigma'     : 9.66,
                     'pulse_start_envelope_sigma' : 18.69,
+
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -23.218325714285584,  16.067388571428637, 35840], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -23.218325714285584,  16.067028571428636, 35840], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -23.218685714285584,  16.067028571428636, 35840], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -20.986542857142695,  16.069779259100414, 35840], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -21.879399999999805,  16.071205515664587, 35840], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -20.986542857142695,  16.290242857142857, 35840], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -20.986542857142695,  16.067079984281918, 35840], # available, low freq relative center, hi freq relative center
+                    #'resample_params'      : [ocn.RESAMPLE_AVAILABLE, -21.879399999999805,  16.071882384881746, 35840], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -3477,7 +3583,7 @@ class OsmodProdParams(object):
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
-                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -16.66262666666671, 8.850126666666938, 257.8458], # available, low freq relative center, hi freq relative center
+                    'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -16.66262666666671, 8.850126666666938, 0], # available, low freq relative center, hi freq relative center
 
         }, 
 
@@ -3539,6 +3645,31 @@ class OsmodProdParams(object):
         }, 
 
 
+
+
+        'LB28-360-I3-FF50-48K' :{ 
+                    'inherit_from'          : 'LB28-360-I3-FF38-48K',
+                    'info'                  : '48k Simulation Only - 22.22 characters per second, 133.3 bits per second',
+                    'carrier_separation'    : 50,
+
+                    'fft_filter'            : (-22.394,19.823,-19.823,22.394),
+                    'fft_interpolate'       : (-14.98,21.191,-21.191,14.98),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'D-D', 0.143),
+                    'downconvert_shift'     : 0.098, 
+                    'parameters'            : (1500, 0.642, 0.456, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+
+        }, 
+
+
+
+        'LB28-360-I3-FF45-48K' :{ 
+                    'inherit_from'          : 'LB28-360-I3-FF50-48K',
+                    'info'                  : '48k Simulation Only - 22.22 characters per second, 133.3 bits per second',
+                    'carrier_separation'    : 45,
+        }, 
+
+
+
         'LB28-360-I3-FF38-48K' :{ 
                     'inherit_from'          : 'LB28-480-I3-FC38',
                     'info'                  : '48k Simulation Only - 22.22 characters per second, 133.3 bits per second',
@@ -3548,10 +3679,10 @@ class OsmodProdParams(object):
                     'pulses_per_block'      : 18,
 
                     'fft_filter'            : (-16.433,6.177,-6.177,16.433),
-                    'fft_interpolate'       : (-18.137,16.153,-16.153,18.137),
-                    'I3_parameters'         : (0.99, 0.99, 0.002, 'C-C', 0.621),
-                    'downconvert_shift'     : 0.608, 
-                    'parameters'            : (1500, 0.337, 0.704, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+                    'fft_interpolate'       : (-19.555,17.512,-17.512,19.555),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'D-E', 1.0),
+                    'downconvert_shift'     : 0.611, 
+                    'parameters'            : (1500, 0.801, 0.678, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
 
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
@@ -3592,6 +3723,40 @@ class OsmodProdParams(object):
                     #'I3_parameters'         : (0.99, 0.99, 0.002, 'E-E', 0.553),
                     #'downconvert_shift'     : 0.624, 
                     #'parameters'            : (1500, 0.175, 0.425, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+
+                    'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+                    'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+
+        }, 
+
+
+        'LB28-300-I3-FF50-48K' :{ 
+                    'inherit_from'          : 'LB28-300-I3-FF38-48K',
+                    'info'                  : '88 Hz wide - 26.66 characters per second, 160 bits per second',
+                    'carrier_separation'    : 50,
+
+                    'fft_filter'            : (-18.894,7.418,-7.418,18.894),
+                    'fft_interpolate'       : (-9.203,17.251,-17.251,9.203),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'A-C', 0.171),
+                    'downconvert_shift'     : 0.546, 
+                    #'parameters'            : (1500, 0.815, 0.58, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+
+        }, 
+
+
+        'LB28-300-I3-FF38-48K' :{ 
+                    'inherit_from'          : 'LB28-480-I3-FC38',
+                    'info'                  : '48k Simulation Only - 22.22 characters per second, 133.3 bits per second',
+                    'carrier_separation'    : 38,
+                    'sample_rate'           : 48000,
+                    'symbol_block_size'     : 300 * 6,
+                    'pulses_per_block'      : 18,
+
+                    'fft_filter'            : (-19.007,8.295,-8.295,19.007),
+                    'fft_interpolate'       : (-20.688,18.398,-18.398,20.688),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'B-C', 0.308),
+                    'downconvert_shift'     : 0.661, 
+                    'parameters'            : (1500, 0.815, 0.58, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
 
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
@@ -3656,6 +3821,42 @@ class OsmodProdParams(object):
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
         }, 
+
+
+
+        'LB28-240-I3-FF50-48K' :{ 
+                    'inherit_from'          : 'LB28-240-I3-FF38-48K',
+                    'info'                  : '48k Simulation Only - 33.33 characters per second, 200 bits per second',
+                    'carrier_separation'    : 50,
+
+                    'fft_filter'            : (-22.931,11.34,-11.34,22.931),
+                    'fft_interpolate'       : (-22.56,19.022,-19.022,22.56),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'B-D', 0.035),
+                    'downconvert_shift'     : 0.118, 
+                    'parameters'            : (1500, 0.809, 0.63, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+
+        }, 
+
+
+        'LB28-240-I3-FF38-48K' :{ 
+                    'inherit_from'          : 'LB28-480-I3-FC38',
+                    'info'                  : '48k Simulation Only - 33.33 characters per second, 200 bits per second',
+                    'carrier_separation'    : 38,
+                    'sample_rate'           : 48000,
+                    'symbol_block_size'     : 240 * 6,
+                    'pulses_per_block'      : 18,
+
+                    'fft_filter'            : (-19.007,8.295,-8.295,19.007),
+                    'fft_interpolate'       : (-20.688,18.398,-18.398,20.688),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'B-C', 0.308),
+                    'downconvert_shift'     : 0.661, 
+                    'parameters'            : (1500, 0.815, 0.58, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+
+                    'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+                    'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+
+        }, 
+
 
 
 
@@ -3724,6 +3925,28 @@ class OsmodProdParams(object):
                     'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
 
         }, 
+
+
+
+        'LB28-180-I3-FF50-48K' :{ 
+                    'inherit_from'          : 'LB28-240-I3-FF50-48K',
+                    'info'                  : '100 Hz wide - 44.44 characters per second, 266.66 bits per second',
+                    'carrier_separation'    : 50,
+                    'sample_rate'           : 48000,
+                    'symbol_block_size'     : 180 * 6,
+                    'pulses_per_block'      : 18,
+
+                    'fft_filter'            : (-21.951,22.507,-22.507,21.951),
+                    'fft_interpolate'       : (-17.461,23.11,-23.11,17.461),
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'A-B', 0.535),
+                    'downconvert_shift'     : 0.344, 
+                    'parameters'            : (1500, 0.141, 0.697, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
+
+                    'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+                    'rx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
+
+        }, 
+
 
 
 
@@ -3845,25 +4068,48 @@ class OsmodProdParams(object):
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_MULTI_HIGH, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
         }, 
 
+
         'FEC_VITERBI_2_PARAM_GROUP' :{ 
+                    'FEC'                  : ocn.FEC_VITERBI,
+                    'fec_params'           : (16 , 32296 , 60585 , []),
+                    'msg_sections'         : (8,0,48), #init sequence length, msg ID length, message length
+                    'msg_type'             : ocn.MSGTYPE_FIXED_LENGTH,
+                    'extrapolate_seqlen'   : 8,
+                    'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_MULTI_HIGH, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
+        }, 
+
+
+
+        'FEC_VITERBI_3_PARAM_GROUP' :{ 
+                    'FEC'                  : ocn.FEC_VITERBI,
+                    'fec_params'           : (16 , 35611 , 54909 , []), # excellent
+                    'msg_sections'         : (8,0,48), #init sequence length, msg ID length, message length
+                    'msg_type'             : ocn.MSGTYPE_FIXED_LENGTH,
+                    'extrapolate_seqlen'   : 8,
+                    'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_MULTI_HIGH, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
+        }, 
+
+
+
+        'FEC_VITERBI_4_PARAM_GROUP' :{ 
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'fec_params'           : (11 , 861 , 2 , [0,1,1,1]), # 6 of 20 low distortion
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_MULTI_HIGH, 8, 16),      # enable, encode crc_segment_size, decode crc_segment_size  
         }, 
 
-        'FEC_VITERBI_3_PARAM_GROUP' :{ 
+        'FEC_VITERBI_5_PARAM_GROUP' :{ 
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'fec_params'           : (12 , 1423 , 16 , [1,1,0,1]), # 2 of 20
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_MULTI_HIGH, 8, 16),      # enable, encode crc_segment_size, decode crc_segment_size  
         }, 
 
-        'FEC_VITERBI_4_PARAM_GROUP' :{ 
+        'FEC_VITERBI_6_PARAM_GROUP' :{ 
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'fec_params'           : (11, 861, 2, [0,1,1,1]), # 3 of 10 with low decode distortion
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_MULTI_HIGH, 8, 16),      # enable, encode crc_segment_size, decode crc_segment_size  
         }, 
 
-        'FEC_VITERBI_5_PARAM_GROUP' :{ 
+        'FEC_VITERBI_7_PARAM_GROUP' :{ 
                     'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'fec_params'           : (19, 93986, 444204, [0,1,1,1]), # 6 of 10 but decode distortion
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_MULTI_HIGH, 8, 16),      # enable, encode crc_segment_size, decode crc_segment_size  

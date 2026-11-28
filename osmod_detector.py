@@ -10,6 +10,7 @@ import threading
 import wave
 import sys
 import math
+import ctypes
 
 from collections import deque
 from numpy import pi
@@ -25,6 +26,8 @@ from modulators import ModulatorPSK
 from demodulators import DemodulatorPSK 
 from queue import Queue
 from scipy.interpolate import splrep, splev, PchipInterpolator
+
+from osmod_c_interface import ptoc_float_array, ptoc_double_array, ptoc_float, ctop_int, ptoc_int_array, ptoc_numpy_int_array, ptoc_double
 
 """
 MIT License
@@ -1118,9 +1121,55 @@ class OsmodDetector(object):
           self.debug.error_message("Exception in interpolatePulsesSpline: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
 
 
-      #def identifyStrongestPeaks(test_signal):
+
+
       def identifyStrongestPeaks(test_signal, resolution_increment, consolidation_amount, specify_range, range_lohi):
         self.debug.info_message("identifyStrongestPeaks()")
+        if False:
+          return identifyStrongestPeaks_python(test_signal, resolution_increment, consolidation_amount, specify_range, range_lohi)
+        else:
+          return identifyStrongestPeaks_c(test_signal, resolution_increment, consolidation_amount, specify_range, range_lohi)
+
+      def identifyStrongestPeaks_c(signal, resolution_increment, consolidation_amount, specify_range, range_lohi):
+        self.debug.info_message("identifyStrongestPeaks_c()")
+
+        try:
+            self.osmod.set_mode_params_c_code()
+
+            if np.issubdtype(signal.dtype, np.complex128):
+              self.debug.info_message("signal is complex128")
+              c_signal = signal
+            else:
+              self.debug.info_message("converting signal to complex128")
+              c_signal = signal.astype(complex)
+
+            c_signal_length        = len(signal)
+            c_resolution_increment = resolution_increment
+            c_consolidation_amount = consolidation_amount
+            c_specify_range        = 0
+            if specify_range == True:
+              c_specify_range        = 1
+
+            c_range_lohi             = ptoc_numpy_int_array(np.array(range_lohi, dtype = np.int32))
+            result_min_max           = np.array([0] * self.osmod.pulses_per_block, dtype = np.int32)
+            c_result_min_max         = ptoc_numpy_int_array(result_min_max)
+
+            self.osmod.compiled_lib.identifyStrongestPeaks.argtypes = [ np.ctypeslib.ndpointer(np.complex128, flags = 'C'), ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)]
+            self.osmod.compiled_lib.identifyStrongestPeaks.restype = ctypes.c_int
+            self.osmod.compiled_lib.identifyStrongestPeaks(c_signal, c_signal_length, c_resolution_increment, c_consolidation_amount, c_specify_range, c_range_lohi, c_result_min_max)
+
+            self.debug.info_message("result_min_max[0]: " + str(result_min_max[0]))
+            self.debug.info_message("result_min_max[1]: " + str(result_min_max[1]))
+ 
+            return result_min_max[0], result_min_max[1]
+
+        except:
+          sys.stdout.write("Exception in identifyStrongestPeaks_c: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
+
+      #def identifyStrongestPeaks(test_signal):
+      def identifyStrongestPeaks_python(test_signal, resolution_increment, consolidation_amount, specify_range, range_lohi):
+        self.debug.info_message("identifyStrongestPeaks_python()")
         sum_points = []
         #for location in range(0, pulse_length): 
         if specify_range == False:
@@ -1150,6 +1199,8 @@ class OsmodDetector(object):
         #FIXME_INDEX_MAX
         #index_max = [50]
 
+        self.debug.info_message("index_max[0]: " + str(index_max[0]))
+        self.debug.info_message("index_min[0]: " + str(index_min[0]))
 
         return index_max[0], index_min[0]
 
@@ -1194,8 +1245,53 @@ class OsmodDetector(object):
             self.debug.info_message("correlation : " + str(correlation) )
       """
 
+
+
       def identifyPulseTrain3(signal):
         self.debug.info_message("identifyPulseTrain3()")
+        if False:
+          return identifyPulseTrain3_python(signal)
+        else:
+          return identifyPulseTrain3_c(signal)
+
+
+      def identifyPulseTrain3_c(signal):
+        self.debug.info_message("identifyPulseTrain3_c")
+
+        try:
+            self.osmod.set_mode_params_c_code()
+
+            if np.issubdtype(signal.dtype, np.complex128):
+              self.debug.info_message("signal is complex128")
+              c_signal = signal
+            else:
+              self.debug.info_message("converting signal to complex128")
+              c_signal = signal.astype(complex)
+
+            c_signal_length       = len(signal)
+
+            return_list           = np.array([0] * self.osmod.pulses_per_block, dtype = np.int32)
+            c_return_list         = ptoc_numpy_int_array(return_list)
+
+            self.debug.info_message("return_list before call: " + str(return_list) )
+
+            self.osmod.compiled_lib.identifyPulseTrain3.argtypes = [ np.ctypeslib.ndpointer(np.complex128, flags = 'C'), ctypes.c_int, ctypes.c_float, ctypes.POINTER(ctypes.c_int)]
+            self.osmod.compiled_lib.identifyPulseTrain3.restype = ctypes.c_int
+            list_len = self.osmod.compiled_lib.identifyPulseTrain3(c_signal, c_signal_length, self.osmod.interpolator.test_list_factor, c_return_list)
+            #list_len = self.osmod.compiled_lib.identifyPulseTrain3(c_signal, c_signal_length, np.float32(self.osmod.interpolator.test_list_factor), c_return_list)
+
+            self.debug.info_message("return_list after call: " + str(return_list) )
+
+            return_list = return_list[:list_len]
+            self.debug.info_message("return_list: " + str(return_list) )
+            return return_list.tolist()
+
+        except:
+          sys.stdout.write("Exception in identifyPulseTrain3_c: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
+
+      def identifyPulseTrain3_python(signal):
+        self.debug.info_message("identifyPulseTrain3_python()")
 
         list_factor = self.osmod.interpolator.test_list_factor
 

@@ -2091,7 +2091,57 @@ class DemodulatorPSK(ModemCoreUtils):
 
 
   def downconvert_I3_RelExp(self, pulse_start_index, audio_block, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust):
-    self.debug.info_message("downconvert_I3_RelExp")
+    if False:
+      return self.downconvert_I3_RelExp_python(pulse_start_index, audio_block, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust)
+    else:
+      return self.downconvert_I3_RelExp_c(pulse_start_index, audio_block, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust)
+
+
+  def downconvert_I3_RelExp_c(self, pulse_start_index, audio_block, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust):
+    self.debug.info_message("downconvert_I3_RelExp_c")
+
+    try:
+        if np.issubdtype(audio_block[0].dtype, np.complex128):
+          self.debug.info_message("signal is complex128")
+          c_complex_signal_lower = audio_block[0]
+          c_complex_signal_higher = audio_block[1]
+
+          self.debug.info_message("c_complex_signal_lower[0]: " + str(c_complex_signal_lower[0]))
+        else:
+          self.debug.info_message("converting signal to complex128")
+          complex_signal = [audio_block[0].astype(complex), audio_block[1].astype(complex)]
+
+        c_signal_length       = len(c_complex_signal_lower)
+        c_interpolated_lower  = ptoc_int_array(interpolated_lower) 
+        c_interpolated_higher = ptoc_int_array(interpolated_higher)
+        c_interpolated_length = len(interpolated_lower)
+        frequency_array       = np.array([frequency[0], frequency[1]], dtype=np.float32)
+        c_frequency_array     = ptoc_float_array(frequency_array)
+
+        dws_skew              = self.osmod.dws_skew
+        if dws_skew[0] == 1.0:
+          c_dws_skew            = ptoc_float_array(np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32))
+        else:  
+          c_dws_skew            = ptoc_float_array(np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32))
+          #c_dws_skew            = ptoc_float_array(np.array([dws_skew[0], dws_skew[1], dws_skew[2], dws_skew[3]]))
+
+        self.osmod.compiled_lib.set_mode_params.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float, ctypes.POINTER(ctypes.c_float)]
+        self.osmod.compiled_lib.set_mode_params.restype = ctypes.c_int
+        success = self.osmod.compiled_lib.set_mode_params(self.osmod.symbol_block_size, self.osmod.pulses_per_block, self.osmod.sample_rate, self.osmod.downconvert_shift, c_dws_skew)
+
+        self.osmod.compiled_lib.downconvert_I3_RelExp.argtypes = [ np.ctypeslib.ndpointer(np.complex128, flags = 'C') , np.ctypeslib.ndpointer(np.complex128, flags = 'C'), ctypes.c_int, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int), ctypes.c_int, ctypes.POINTER(ctypes.c_float), ctypes.c_int]
+        self.osmod.compiled_lib.downconvert_I3_RelExp.restype = ctypes.c_int
+        success = self.osmod.compiled_lib.downconvert_I3_RelExp(c_complex_signal_lower, c_complex_signal_higher, c_signal_length, c_interpolated_lower, c_interpolated_higher, c_interpolated_length, c_frequency_array, pulse_start_index)
+
+        self.debug.info_message("c_complex_signal_lower[0] after c code: " + str(c_complex_signal_lower[0]))
+
+    except:
+      sys.stdout.write("Exception in downconvert_I3_RelExp_c: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
+
+
+  def downconvert_I3_RelExp_python(self, pulse_start_index, audio_block, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust):
+    self.debug.info_message("downconvert_I3_RelExp_python")
     try:
       dcs_lpf_order  = self.osmod.dcs_lpf[0] # 2
       dcs_lpf_fdelta = self.osmod.dcs_lpf[1] # 115
@@ -2152,6 +2202,11 @@ class DemodulatorPSK(ModemCoreUtils):
       complex_exponential_lower  = np.exp(-1j * 2 * np.pi * frequency[0] * time)
       complex_exponential_higher = np.exp(-1j * 2 * np.pi * frequency[1] * time)
       complex_exponential = [complex_exponential_lower, complex_exponential_higher]
+
+      self.debug.info_message("complex_exponential_lower: " + str(complex_exponential_lower))
+      self.debug.info_message("complex_exponential_higher: " + str(complex_exponential_higher))
+      self.debug.info_message("temp_var: " + str(-1j * 2 * np.pi * frequency[0] * time))
+
 
       def multiply(sig1, sig2):
         return [cmath.rect(abs(c1) * abs(c2), cmath.phase(c1) + cmath.phase(c2)) for c1, c2 in zip(sig1, sig2)]
@@ -2500,7 +2555,7 @@ class DemodulatorPSK(ModemCoreUtils):
 
 
     except:
-      self.debug.error_message("Exception in downconvert_I3_RelExp: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+      self.debug.error_message("Exception in downconvert_I3_RelExp_python: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
       self.debug.info_message("block_count: " + str(block_count))
       self.debug.info_message("index: " + str(index))
       #self.osmod.has_invalid_decodes = True
@@ -2981,8 +3036,49 @@ class DemodulatorPSK(ModemCoreUtils):
       self.debug.error_message("Exception in peak_pulse_quantifier2: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
 
 
-
   def receive_pre_filters_average_data_intra_triple(self, pulse_start_index, audio_block1, audio_block2, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust):
+    self.debug.info_message("receive_pre_filters_average_data_intra_triple")
+
+    if False:
+      return self.receive_pre_filters_average_data_intra_triple_python(pulse_start_index, audio_block1, audio_block2, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust)
+    else:
+      return self.receive_pre_filters_average_data_intra_triple_c(pulse_start_index, audio_block1, audio_block2, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust)
+
+
+  def receive_pre_filters_average_data_intra_triple_c(self, pulse_start_index, audio_block1, audio_block2, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust):
+    self.debug.info_message("receive_pre_filters_average_data_intra_triple_c")
+
+    self.debug.info_message("fine_tune_adjust[0]: " + str(fine_tune_adjust[0]))
+    self.debug.info_message("fine_tune_adjust[1]: " + str(fine_tune_adjust[1]))
+
+    try:
+        if np.issubdtype(audio_block1.dtype, np.complex128):
+          self.debug.info_message("signal is complex128")
+          c_complex_signal_lower = audio_block1
+          c_complex_signal_higher = audio_block2
+
+          self.debug.info_message("c_complex_signal_lower[0]: " + str(c_complex_signal_lower[0]))
+        else:
+          self.debug.info_message("converting signal to complex128")
+          complex_signal = [audio_block[0].astype(complex), audio_block[1].astype(complex)]
+
+        c_combine_type        = self.osmod.I3_combine
+        c_signal_length       = len(c_complex_signal_lower)
+        c_interpolated_lower  = ptoc_int_array(interpolated_lower) 
+        c_interpolated_higher = ptoc_int_array(interpolated_higher)
+        c_interpolated_length = len(interpolated_lower)
+
+        self.osmod.compiled_lib.receive_pre_filters_average_data_intra_triple.argtypes = [ np.ctypeslib.ndpointer(np.complex128, flags = 'C') , np.ctypeslib.ndpointer(np.complex128, flags = 'C'), ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int), ctypes.c_int, ctypes.c_int]
+        self.osmod.compiled_lib.receive_pre_filters_average_data_intra_triple.restype = ctypes.c_int
+        success = self.osmod.compiled_lib.receive_pre_filters_average_data_intra_triple(c_complex_signal_lower, c_complex_signal_higher, c_combine_type, c_signal_length, c_interpolated_lower, c_interpolated_higher, c_interpolated_length, pulse_start_index)
+
+        return [audio_block1, audio_block2], pulse_start_index 
+
+    except:
+      sys.stdout.write("Exception in receive_pre_filters_average_data_intra_triple_c: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
+
+  def receive_pre_filters_average_data_intra_triple_python(self, pulse_start_index, audio_block1, audio_block2, frequency, interpolated_lower, interpolated_higher, fine_tune_adjust):
     self.debug.info_message("receive_pre_filters_average_data_intra_triple")
     try:
       #peak_lower, peak_higher = self.peak_pulse_quantifier(pulse_start_index, audio_block1, audio_block2, frequency, interpolated_lower, interpolated_higher)
@@ -3159,6 +3255,12 @@ class DemodulatorPSK(ModemCoreUtils):
         lower_pulse_b   = pulse_b_real + 1j   * pulse_b_imag
         lower_pulse_c   = pulse_c_real + 1j   * pulse_c_imag
         lower_pulse_all = pulse_all_real + 1j * pulse_all_imag
+
+        #self.debug.info_message("pulse_a_real: " + str(pulse_a_real))
+        #self.debug.info_message("pulse_a_imag: " + str(pulse_a_imag))
+        #self.debug.info_message("pulse_a_real + 1j   * pulse_a_imag: " + str(pulse_a_real + 1j   * pulse_a_imag))
+
+
 
         max_a = np.max(np.abs(lower_pulse_a))
         max_b = np.max(np.abs(lower_pulse_b))

@@ -162,7 +162,7 @@ class OsmodSonic(object):
           if spectralDensityDisplayEnabled:
           #if self.continuous: 
             block = self.getLastSdBlock() 
-            present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.watch_frequency + 0.5)
+            present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.watch_frequency + 0.5, 5)
             self.osmod.form_gui.window['text_input_signal_magnitude_passband'].update(f"Magnitude: {present_mag:.3f}")
             self.osmod.form_gui.spectralDensityQueue.put(fdd)
 
@@ -478,6 +478,14 @@ class OsmodSonic(object):
       squelch_deactivate = self.osmod.getSignalSquelchReset()
       sd_blocks_min = 6 # message must be a minimum of 6 seconds (blocks) long
 
+      search_span = window['combo_searchspan_selector'].get()
+      if search_span == 'Off':
+        search_delta = 20
+      elif search_span == '+- 50 Hz':
+        search_delta = 50
+      elif search_span == '+- 100 Hz':
+        search_delta =  100
+
       self.osmod.setDecoderRunning(True)
       form_gui.RxStatusActive()
 
@@ -489,12 +497,15 @@ class OsmodSonic(object):
 
         while self.osmod.getDecoderRunning() == True and rx_message_complete == False:
           block = self.getLastSdBlock()
-          present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.watch_frequency + 0.5)
+          #present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.watch_frequency + 0.5, 5)
+          present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.osmod.getCenterFrequency(), search_delta)
 
           if detected_message == False:
             if present_mag > squelch_activate:
               self.debug.info_message("possible message...")
               bufferStart = self.getRxBufferStart()
+
+              bufferStart = (bufferStart + 798) % 800
               num_sd_blocks = 0
               self.debug.info_message("bufferStart: " + str(bufferStart) )
               detected_message = True
@@ -538,7 +549,8 @@ class OsmodSonic(object):
 
       for _ in range(num_sd_blocks):
         block = self.getLastSdBlock()
-        present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.watch_frequency + 0.5)
+        #present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.watch_frequency + 0.5, 5)
+        present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.osmod.getCenterFrequency(), 20)
         self.osmod.form_gui.window['text_input_signal_magnitude_passband'].update(f"Magnitude: {present_mag:.3f}")
 
         self.osmod.form_gui.spectralDensityQueue.put(fdd)
@@ -785,47 +797,53 @@ class OsmodSonic(object):
         separation_override = self.osmod.getSliderCarrierSeparation()
 
 
-        """ DEBUG CODE ONLY"""
+
         original_center_frequency = self.osmod.center_frequency
 
         sync_mode_checked   = self.osmod.form_gui.window['cb_enable_sync_rx_processing_timing'].get()
         beacon_mode_checked = self.osmod.form_gui.window['cb_enable_beacon_mode'].get()
 
+        saved_multi_block = multi_block.copy()
+        saved_frequency = self.osmod.center_frequency
+
         automatic_mode_detection = self.osmod.form_gui.window['cb_enable_automatic_mode_detection'].get()
         if automatic_mode_detection:
-          #if True:
           if sync_mode_checked or beacon_mode_checked:
             self.debug.info_message("Beacon / Time Sync enabled")
 
-            #multi_block, dict_signal_candidates = self.osmod.modulation_object.findDecodeCandidates(multi_block)
             _, dict_signal_candidates = self.osmod.modulation_object.findDecodeCandidates(multi_block, original_center_frequency)
-
-            saved_multi_block = multi_block.copy()
-            saved_frequency = self.osmod.center_frequency
 
             for key, value in dict_signal_candidates.items():
               current_frequency = int(key)
               signal_start = int(value["signal_start"])
               signal_end = int(value["signal_end"])
               mode_name = value["mode_name"]
-              self.debug.info_message("current_frequency: " + str(current_frequency) )
-              self.debug.info_message("signal_start: " + str(signal_start) )
-              self.debug.info_message("signal_end: " + str(signal_end) )
-              self.debug.info_message("mode_name: " + str(mode_name) )
+              ideal = value["ideal_siglen"]
 
               self.osmod.form_gui.window['slider_frequency'].update(value=current_frequency)
               self.osmod.center_frequency = current_frequency
-              multi_block = saved_multi_block[signal_start:signal_end]
-              #multi_block = saved_multi_block[signal_start:]
+
+              if ideal != 0:
+                multi_block = self.osmod.modulation_object.setExactMsglen(saved_multi_block, signal_start, ideal)
+              else:
+                multi_block = saved_multi_block[signal_start:signal_end]
 
               decode_it(mode_name)
 
             self.osmod.form_gui.window['slider_frequency'].update(value=saved_frequency)
             self.osmod.center_frequency = saved_frequency
-          else:
+          else: # squelch... decode as currently selected mode
             multi_block, dict_signal_candidates = self.osmod.modulation_object.findDecodeCandidates(multi_block, original_center_frequency)
             mode = self.osmod.form_gui.window['combo_main_modem_prod_modes'].get()
-            decode_it(mode)
+
+            for key, value in dict_signal_candidates.items():
+              current_frequency = int(key)
+              self.osmod.form_gui.window['slider_frequency'].update(value=current_frequency)
+              self.osmod.center_frequency = current_frequency
+              decode_it(mode)
+
+            self.osmod.form_gui.window['slider_frequency'].update(value=saved_frequency)
+            self.osmod.center_frequency = saved_frequency
 
         else:
           mode = self.osmod.form_gui.window['combo_main_modem_prod_modes'].get()

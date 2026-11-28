@@ -754,12 +754,15 @@ class OsmodTest(object):
         elif self.osmod.symbol_block_size == 1000: 
           range_fft_filter        = [[3000, 15000, 1000], []] # 1600
           range_fft_interpolate   = [[3000, 15000, 1000], []]
+        elif self.osmod.symbol_block_size == 1080: # 48k
+          range_fft_filter        = [[10000, 25000, 1000], []] 
+          range_fft_interpolate   = [[10000, 25000, 1000], []]
         elif self.osmod.symbol_block_size == 1200: 
           range_fft_filter        = [[3000, 10000, 1000], []] # 1600
           range_fft_interpolate   = [[3000, 10000, 1000], []]
         elif self.osmod.symbol_block_size == 1440: # 48K
-          range_fft_filter        = [[3000, 17000, 1000], []] # 1600
-          range_fft_interpolate   = [[3000, 17000, 1000], []]
+          range_fft_filter        = [[3000, 24000, 1000], []] # 1600
+          range_fft_interpolate   = [[3000, 24000, 1000], []]
         elif self.osmod.symbol_block_size == 1600:
           if self.osmod.sample_rate == 8000:
             range_fft_filter        = [[3000, 6000, 1000], []] # 8K
@@ -768,11 +771,11 @@ class OsmodTest(object):
             range_fft_filter        = [[3000, 17000, 1000], []] # 48K
             range_fft_interpolate   = [[3000, 17000, 1000], []]
         elif self.osmod.symbol_block_size == 1800: # for 48K
-          range_fft_filter        = [[6000, 19000, 1000], []]
-          range_fft_interpolate   = [[6000, 19000, 1000], []]
+          range_fft_filter        = [[6000, 23000, 1000], []]
+          range_fft_interpolate   = [[6000, 23000, 1000], []]
         elif self.osmod.symbol_block_size == 2160: # 48k
-          range_fft_filter        = [[6000, 21000, 1000], []] 
-          range_fft_interpolate   = [[6000, 21000, 1000], []]
+          range_fft_filter        = [[6000, 23000, 1000], []] 
+          range_fft_interpolate   = [[6000, 23000, 1000], []]
         elif self.osmod.symbol_block_size == 2400: 
           range_fft_filter        = [[3000, 6000, 1000], []] 
           range_fft_interpolate   = [[3000, 6000, 1000], []]
@@ -786,8 +789,8 @@ class OsmodTest(object):
           range_fft_filter        = [[2000, 7000, 1000], []] # 3200
           range_fft_interpolate   = [[2000, 7000, 1000], []]
         elif self.osmod.symbol_block_size == 3600: # 96K
-          range_fft_filter        = [[6000, 23000, 1000], []] 
-          range_fft_interpolate   = [[6000, 23000, 1000], []]
+          range_fft_filter        = [[15000, 26000, 1000], []] 
+          range_fft_interpolate   = [[15000, 26000, 1000], []]
         elif self.osmod.symbol_block_size == 4320: # 144K
           range_fft_filter        = [[3000, 17000, 1000], []] 
           range_fft_interpolate   = [[3000, 17000, 1000], []]
@@ -810,10 +813,13 @@ class OsmodTest(object):
           range_fft_filter        = [[250, 1200, 1000], []] # 25600
           range_fft_interpolate   = [[250, 1200, 1000], []]
         elif self.osmod.symbol_block_size == 51200: 
-          range_fft_filter        = [[100, 700, 1000], []] # 51200 ????
-          range_fft_interpolate   = [[100, 700, 1000], []]
+          range_fft_filter        = [[100, 800, 1000], []] # 51200
+          range_fft_interpolate   = [[100, 800, 1000], []]
         elif self.osmod.symbol_block_size == 102400: 
-          range_fft_filter        = [[100, 600, 1000], []] # 102400 ????
+          range_fft_filter        = [[100, 800, 1000], []] # 102400 
+          range_fft_interpolate   = [[100, 800, 1000], []]
+        elif self.osmod.symbol_block_size == 204800: 
+          range_fft_filter        = [[100, 600, 1000], []] # 204800 ????
           range_fft_interpolate   = [[100, 600, 1000], []]
 
         #range_standing_wave     = [[0, 14, 1], [0, 1000, 1000]]

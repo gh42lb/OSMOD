@@ -1296,11 +1296,11 @@ class ModemCoreUtils(object):
 
 
   """ This method works fine"""
-  def getIsSignalPresent(self, data, watch_freq):
+  def getIsSignalPresent(self, data, watch_freq, delta):
     #self.debug.info_message("getIsSignalPresent")
     try:
       fdd = {}
-      delta = 5
+      #delta = 5
       fft_output = np.fft.fft(data)
       frequencies = np.fft.fftfreq(len(data), 1/self.osmod.getRxSampleRate())
       positive_frequency_indices = np.where((frequencies > watch_freq - delta) & (frequencies < watch_freq + delta))[0]
@@ -1766,7 +1766,10 @@ class ModemCoreUtils(object):
 
       top_N_frequencies, top_N_magnitudes = self.getStrongestN(frequencies, fft_magnitudes, N)
       self.debug.info_message("Top " + str(N) + " Frequencies: " + str(top_N_frequencies))
+      self.debug.info_message("Top " + str(N) + " Frequencies * 4: " + str(top_N_frequencies * 4))
+
       self.debug.info_message("Top " + str(N) + " Magnitudes: " + str(top_N_magnitudes))
+
 
     except:
       self.debug.error_message("Exception in calcTopN: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
@@ -2402,8 +2405,11 @@ class ModemCoreUtils(object):
       #max_resolution = True
 
       #accuracy_jump = 0.001
-      accuracy_jump = 0.01
-      #accuracy_jump = 0.1
+      #accuracy_jump = 0.01
+      accuracy_jump = 0.1
+      #accuracy_jump = 1
+
+      #czt_num_points = 8000
 
       self.debug.info_message("guess: " + str(guess))
       self.debug.info_message("iter_count: " + str(iter_count))
@@ -3132,9 +3138,6 @@ class ModemCoreUtils(object):
         fft_output = np.fft.fft(sub_signal)
         frequencies = np.fft.fftfreq(len(sub_signal), 1/self.osmod.getRxSampleRate())
 
-        #fft_output = np.fft.fft(upconvert_data)
-        #frequencies = np.fft.fftfreq(len(upconvert_data), 1/self.osmod.getRxSampleRate())
-
         positive_frequency_indices = np.where((frequencies > (lo / upconvert_factor)) & (frequencies < (high / upconvert_factor)))[0]
         fft_magnitudes = np.abs(fft_output)[positive_frequency_indices]
         frequencies_2 = frequencies[positive_frequency_indices]
@@ -3178,57 +3181,26 @@ class ModemCoreUtils(object):
         elif math.isclose(signal_width, 10, rel_tol = 0.0, abs_tol = 2):
           signal_mode_type = "FF10"
 
-        #all_mode_ref = {3: [0, "LB28-480-I3-", ""], 4: [0, "LB28-560-I3-", ""], 5: [0, "LB28-700-I3-", ""], 6: [0, "LB28-800-I3-", ""], 8: [0, "LB28-700-I3-", "-VC"], 9: [0, "LB28-800-I3-", "-VCE"], 9: [1, "LB28-1200-I3-", ""], 12: [1, "LB28-1600-I3-", ""], 14: [1, "LB28-1800-I3-", ""], 14: [1, "LB28-1200-I3-", "-VCE"], 19: [1, "LB28-2400-I3-", ""], 19: [1, "LB28-1600-I3-", "-VCE"], 25:[1, "LB28-3200-I3-", ""], 29: [2, "LB28-2400-I3-", "-VCE"], 37: [1, "LB28-4800-I3-", ""], 39: [1, "LB28-3200-I3-", "-VCE"], 51: [1, "LB28-6400-I3-", ""], 59: [1, "LB28-4800-I3-", "-VCE"], 79: [1, "LB28-6400-I3-", "-VCE"]}
-
         if self.osmod.form_gui.window['cb_enable_squelch_rx_processing'].get():
-          base_mode_ref = {}
+          # based on 64 character message for non-fec
+          base_mode_ref = {3.8: [0.3, "LB28-480-I3-", "", 30720], 4.5: [0.5, "LB28-560-I3-", "", 35840], 5.6: [0.5, "LB28-700-I3-", "", 44800], 6.4: [0.5, "LB28-800-I3-", "", 51200], 8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 12.8: [1, "LB28-1600-I3-", "", 102400], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 25.6:[2, "LB28-3200-I3-", "", 204800], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 38.4: [1, "LB28-4800-I3-", "", 307200], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 51.2: [2, "LB28-6400-I3-", "", 409600], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+          base_mode_ref_long = {46: [3, "LB28-12800-I3-", "", 371200], 93: [3, "LB28-25600-I3-", "", 742400], 186: [3, "LB28-51200-I3-", "", 1484800], 371: [3, "LB28-102400-I3-", "", 2969600]}
         elif self.osmod.form_gui.window['cb_enable_sync_rx_processing_timing'].get():
-
-          base_mode_ref = {3: [0, "LB28-480-I3-", ""], 4: [0, "LB28-560-I3-", ""], 5: [0, "LB28-700-I3-", ""], 6: [0, "LB28-800-I3-", ""], 8: [0, "LB28-700-I3-", "-VC"], 9: [0, "LB28-800-I3-", "-VCE"], 12: [1, "LB28-1600-I3-", ""], 14: [1, "LB28-1200-I3-", "-VCE"], 19: [2, "LB28-1600-I3-", "-VCE"], 25:[2, "LB28-3200-I3-", ""], 29: [2, "LB28-2400-I3-", "-VCE"], 37: [1, "LB28-4800-I3-", ""], 39: [1, "LB28-3200-I3-", "-VCE"], 51: [2, "LB28-6400-I3-", ""], 59: [2, "LB28-4800-I3-", "-VCE"], 79: [2, "LB28-6400-I3-", "-VCE"]}
-
-          #base_mode_ref = {6: [0, "LB28-800-I3-", ""], 7: [0, "LB28-960-I3-", ""], 9: [1, "LB28-1200-I3-", ""], 12: [1, "LB28-1600-I3-", ""], 14: [1, "LB28-1800-I3-", ""], 19: [1, "LB28-1600-I3-", "-VCE"], 25: [1, "LB28-3200-I3-", ""], 29: [2, "LB28-2400-I3-", "-VCE"], 37: [1, "LB28-4800-I3-", ""], 39: [1, "LB28-3200-I3-", "-VCE"], 51: [1, "LB28-6400-I3-", ""], 79: [1, "LB28-6400-I3-", "-VCE"]}
+          base_mode_ref = {3.8: [0.3, "LB28-480-I3-", "", 30720], 4.5: [0.5, "LB28-560-I3-", "", 35840], 5.6: [0.5, "LB28-700-I3-", "", 44800], 6.4: [0.5, "LB28-800-I3-", "", 51200], 8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 12.8: [1, "LB28-1600-I3-", "", 102400], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 25.6:[2, "LB28-3200-I3-", "", 204800], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 38.4: [1, "LB28-4800-I3-", "", 307200], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 51.2: [2, "LB28-6400-I3-", "", 409600], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
         elif self.osmod.form_gui.window['cb_enable_beacon_mode'].get():
-          #base_mode_ref = {6: [0, "LB28-800-I3-", ""], 7: [0, "LB28-960-I3-", ""], 9: [1, "LB28-1200-I3-", ""], 12: [1, "LB28-1600-I3-", ""], 14: [1, "LB28-1800-I3-", ""], 19: [1, "LB28-1600-I3-", "-VCE"], 25: [1, "LB28-3200-I3-", ""], 29: [2, "LB28-2400-I3-", "-VCE"], 37: [1, "LB28-4800-I3-", ""], 39: [1, "LB28-3200-I3-", "-VCE"], 51: [1, "LB28-6400-I3-", ""], 79: [1, "LB28-6400-I3-", "-VCE"]}
-          base_mode_ref = {3: [0, "LB28-480-I3-", ""], 4: [0, "LB28-560-I3-", ""], 5: [0, "LB28-700-I3-", ""], 6: [0, "LB28-800-I3-", ""], 8: [0, "LB28-700-I3-", "-VC"], 9: [0, "LB28-800-I3-", "-VCE"], 12: [1, "LB28-1600-I3-", ""], 14: [1, "LB28-1200-I3-", "-VCE"], 19: [2, "LB28-1600-I3-", "-VCE"], 25:[2, "LB28-3200-I3-", ""], 29: [2, "LB28-2400-I3-", "-VCE"], 37: [1, "LB28-4800-I3-", ""], 39: [1, "LB28-3200-I3-", "-VCE"], 51: [2, "LB28-6400-I3-", ""], 59: [2, "LB28-4800-I3-", "-VCE"], 79: [2, "LB28-6400-I3-", "-VCE"]}
+          base_mode_ref = {3.8: [0.3, "LB28-480-I3-", "", 30720], 4.5: [0.5, "LB28-560-I3-", "", 35840], 5.6: [0.5, "LB28-700-I3-", "", 44800], 6.4: [0.5, "LB28-800-I3-", "", 51200], 8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 12.8: [1, "LB28-1600-I3-", "", 102400], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 25.6:[2, "LB28-3200-I3-", "", 204800], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 38.4: [1, "LB28-4800-I3-", "", 307200], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 51.2: [2, "LB28-6400-I3-", "", 409600], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
 
         mode_name = ""
         self.debug.info_message("signal_length_seconds: " + str(signal_length_seconds))
 
+        ideal_siglen = 0
         for key, value in base_mode_ref.items():
-          sig_seconds = int(key)
+          sig_seconds = float(key)
           sig_name_parts = value
           if math.isclose(signal_length_seconds, sig_seconds, rel_tol = 0.0, abs_tol = sig_name_parts[0]):
             mode_name = sig_name_parts[1] + signal_mode_type + sig_name_parts[2]
+            ideal_siglen = sig_name_parts[3]
             break
-
-        """
-        if math.isclose(signal_length_seconds, 6, rel_tol = 0.0, abs_tol = 0):
-          mode_name = "LB28-800-I3-" + signal_mode_type
-        elif math.isclose(signal_length_seconds, 7, rel_tol = 0.0, abs_tol = 0):
-          mode_name = "LB28-960-I3-" + signal_mode_type
-        elif math.isclose(signal_length_seconds, 9, rel_tol = 0.0, abs_tol = 1):
-          mode_name = "LB28-1200-I3-" + signal_mode_type
-        elif math.isclose(signal_length_seconds, 12, rel_tol = 0.0, abs_tol = 1):
-          mode_name = "LB28-1600-I3-" + signal_mode_type
-        elif math.isclose(signal_length_seconds, 14, rel_tol = 0.0, abs_tol = 1):
-          mode_name = "LB28-1800-I3-" + signal_mode_type
-        #elif math.isclose(signal_length_seconds, 19, rel_tol = 0.0, abs_tol = 1): # 1600-VCE is also 19
-        #  mode_name = "LB28-2400-I3-" + signal_mode_type
-        elif math.isclose(signal_length_seconds, 19, rel_tol = 0.0, abs_tol = 1): # 1600-VCE is also 19
-          mode_name = "LB28-1600-I3-" + signal_mode_type + "-VCE"
-        elif math.isclose(signal_length_seconds, 25, rel_tol = 0.0, abs_tol = 1):
-          mode_name = "LB28-3200-I3-" + signal_mode_type
-        elif math.isclose(signal_length_seconds, 29, rel_tol = 0.0, abs_tol = 2):
-          mode_name = "LB28-2400-I3-" + signal_mode_type + "-VCE"
-        elif math.isclose(signal_length_seconds, 37, rel_tol = 0.0, abs_tol = 1):
-          mode_name = "LB28-4800-I3-" + signal_mode_type
-        elif math.isclose(signal_length_seconds, 39, rel_tol = 0.0, abs_tol = 1):
-          mode_name = "LB28-3200-I3-" + signal_mode_type + "-VCE"
-        elif math.isclose(signal_length_seconds, 51, rel_tol = 0.0, abs_tol = 1):
-          mode_name = "LB28-6400-I3-" + signal_mode_type
-        elif math.isclose(signal_length_seconds, 79, rel_tol = 0.0, abs_tol = 1):
-          mode_name = "LB28-6400-I3-" + signal_mode_type + "-VCE"
-        """
 
         if mode_name not in self.osmod.form_gui.combo_modem_prod_modes:
           test_new_name = mode_name.replace('-I3-FF', '-I3-FC')
@@ -3240,16 +3212,43 @@ class ModemCoreUtils(object):
           if test_new_name in self.osmod.form_gui.combo_modem_prod_modes:
             mode_name = test_new_name
 
-        return mode_name, ignore
+        return mode_name, ignore, ideal_siglen
 
 
+      # start ---
       self.osmod.form_gui.window['text_input_detected_mode'].update("")
       self.osmod.form_gui.window['text_input_detected_block_start'].update("")
 
+      #'Off,+- 50 Hz,+- 100 Hz,+- 250 Hz,+- 500 Hz,2500 Hz'
+      searchspan_selecter = self.osmod.form_gui.window['combo_searchspan_selector'].get()
+      absolute = False
+      frequency_search_delta = 20
+      if searchspan_selecter == "Off":
+        frequency_search_delta = 20
+      elif searchspan_selecter == "2500 Hz":
+        absolute = True
+        frequency_search_lo = 250       
+        frequency_search_hi = 2750  
+      elif searchspan_selecter == "+- 50 Hz":
+        frequency_search_delta = 50
+      elif searchspan_selecter == "+- 100 Hz":
+        frequency_search_delta = 100
+      elif searchspan_selecter == "+- 250 Hz":
+        frequency_search_delta = 250
+      elif searchspan_selecter == "+- 500 Hz":
+        frequency_search_delta = 500
+
+      if absolute == False:
+        frequency_search_lo = self.osmod.getCenterFrequency() - frequency_search_delta
+        frequency_search_hi = self.osmod.getCenterFrequency() + frequency_search_delta
+
+
       magnitude_trigger = 0.1
       N = 10
-      lo = 250
-      high = 2750
+
+      lo = frequency_search_lo
+      high = frequency_search_hi
+
       sub_signal = data[0:40000] # first 5 seconds of signal
       fft_output = np.fft.fft(sub_signal)
       frequencies = np.fft.fftfreq(len(sub_signal), 1/self.osmod.getRxSampleRate())
@@ -3263,6 +3262,7 @@ class ModemCoreUtils(object):
       self.debug.info_message("strongest_frequencies: " + str(strongest_frequencies))
       self.debug.info_message("strongest_magnitudes: " + str(strongest_magnitudes))
 
+
       candidate_segments = []
       segment_width = 40
       for frequency_count in range(0, N):
@@ -3271,7 +3271,8 @@ class ModemCoreUtils(object):
         magnitude = strongest_magnitudes[frequency_count]
         self.debug.info_message("magnitude: " + str(magnitude))
         segment = int((frequency - 240 - (segment_width // 2)) // segment_width)
-        if (segment not in candidate_segments) and magnitude > magnitude_trigger : 
+
+        if (segment not in candidate_segments) and  frequency >= frequency_search_lo and frequency <= frequency_search_hi: 
           candidate_segments.append(segment)
 
       self.debug.info_message("candidate_segments: " + str(candidate_segments))
@@ -3297,7 +3298,6 @@ class ModemCoreUtils(object):
       for segment_count in range(0, len(candidate_segments)):
         center_frequency = ((candidate_segments[segment_count] + 1) * segment_width) + 240 #+ (segment_width // 2))
         self.debug.info_message("center_frequency: " + str(center_frequency))
-
 
         #upconvert_factor = 10
         upconvert_factor = 1
@@ -3326,9 +3326,21 @@ class ModemCoreUtils(object):
 
         dict_signal_complete[center_frequency] = False
 
+
+        fft_output = np.fft.fft(upconvert_data)
+        frequencies = np.fft.fftfreq(len(upconvert_data), 1/self.osmod.getRxSampleRate())
+        positive_frequency_indices = np.where((frequencies > (lo / upconvert_factor)) & (frequencies < (high / upconvert_factor)))[0]
+        fft_magnitudes = np.abs(fft_output)[positive_frequency_indices]
+        top_n_indices = np.argsort(fft_magnitudes)[-N:][::-1]
+        strongest_magnitudes  = fft_magnitudes[top_n_indices] / 1000
+        median_magnitude = np.median(strongest_magnitudes)
+        self.debug.info_message("TEST median_magnitude: " + str(median_magnitude))
+        magnitude_trigger = median_magnitude / 150.0
+        self.debug.info_message("TEST magnitude_trigger: " + str(magnitude_trigger))
+
+
         for signal_scan in range(0, len(upconvert_data), 100 * upconvert_factor): # analyze first 5 seconds of data only. use increments of 10 pulses (100 samples each)
           sub_signal = upconvert_data[signal_scan:signal_scan + (span_pulses * 100 * upconvert_factor)]
-          #dict_signal_complete[center_frequency] = True
 
           fft_output = np.fft.fft(sub_signal)
           frequencies = np.fft.fftfreq(len(sub_signal), 1/self.osmod.getRxSampleRate())
@@ -3361,13 +3373,12 @@ class ModemCoreUtils(object):
                 self.debug.info_message("current_magnitude: " + str(current_magnitude))
                 if signal_scan > 0:
                   self.debug.info_message("signal_scan > 0")
-                  #dict_signal_start[center_frequency] = (signal_scan / upconvert_factor) + 800 # 1st two pulses in 100 pulse sequence triggers detection
                   dict_signal_start[center_frequency] = (signal_scan / upconvert_factor) + 1000 # 1st two pulses in 100 pulse sequence triggers detection
                 else:
                   self.debug.info_message("signal_scan <= 0")
                   dict_signal_start[center_frequency] = signal_scan  / upconvert_factor
               else:
-                if signal_start_counter == 1:
+                if signal_start_counter == 1 and signal_start_confirmed == False:
                   self.debug.info_message("found signal start B")
                   dict_signal_start[center_frequency] = (signal_scan / upconvert_factor) + 1000
 
@@ -3375,8 +3386,6 @@ class ModemCoreUtils(object):
                   dict_signal_end[center_frequency] = signal_scan / upconvert_factor
                   self.debug.info_message("found signal end 1")
             else:
-              #if center_frequency in dict_signal_start and signal_start_counter < 300:
-              #  dict_signal_start[center_frequency] = signal_scan  / upconvert_factor
 
               signal_start_counter = 0
               if center_frequency in dict_signal_start and signal_start_confirmed:
@@ -3389,14 +3398,13 @@ class ModemCoreUtils(object):
                 dict_signal_end[center_frequency] = signal_scan / upconvert_factor
                 self.debug.info_message("found signal end 2")
 
-        #dict_signal_complete[center_frequency] = True
 
         signal_start = dict_signal_start[center_frequency]
         signal_end   = dict_signal_end[center_frequency]
-        current_signal_length = (int(signal_end) - int(signal_start)) // 8000
-        mode_name, ignore_it = getModeNameFromSignalLength(center_frequency, current_signal_length, signal_start, signal_end)
+        current_signal_length = (signal_end - signal_start) / 8000.0
+        mode_name, ignore_it, ideal = getModeNameFromSignalLength(center_frequency, current_signal_length, signal_start, signal_end)
         if ignore_it == False:
-          dict_signal_candidates[center_frequency] = {"signal_start": signal_start, "signal_end": signal_end, "signal_length": current_signal_length, "mode_name": mode_name}
+          dict_signal_candidates[center_frequency] = {"signal_start": signal_start, "signal_end": signal_end, "signal_length": current_signal_length, "mode_name": mode_name, "ideal_siglen": ideal}
 
       self.debug.info_message("dict_signal_start: " + str(dict_signal_start))
       self.debug.info_message("dict_signal_end: " + str(dict_signal_end))
@@ -3413,21 +3421,59 @@ class ModemCoreUtils(object):
         signal_end   = int(dict_signal_end[self.osmod.center_frequency])
         self.debug.info_message("signal_end: " + str(signal_end))
 
-        current_signal_length = (dict_signal_end[self.osmod.center_frequency] - dict_signal_start[self.osmod.center_frequency]) // 8000
+        current_signal_length = (dict_signal_end[self.osmod.center_frequency] - dict_signal_start[self.osmod.center_frequency]) / 8000.0
 
-        mode_name, ignore_it = getModeNameFromSignalLength(self.osmod.center_frequency, current_signal_length, signal_start, signal_end)
+        mode_name, ignore_it, ideal = getModeNameFromSignalLength(self.osmod.center_frequency, current_signal_length, signal_start, signal_end)
 
         self.osmod.form_gui.window['text_input_detected_mode'].update(mode_name)
 
         self.debug.info_message("dict_signal_candidates: " + str(dict_signal_candidates))
 
         self.osmod.form_gui.window['text_input_detected_block_start'].update(str(signal_start) + "," + str(current_signal_length))
-        return data[signal_start:], dict_signal_candidates
+
+
+        if ideal == 0 or self.osmod.getCurrentMode().split('-I3-')[0] != mode_name.split('-I3-')[0]:
+          if self.osmod.resample_params[0] == ocn.RESAMPLE_AVAILABLE and self.osmod.resample_params[3] != 0:
+            ideal = self.osmod.resample_params[3]
+            modified_signal_1 = self.setExactMsglen(data, signal_start, ideal)
+            self.debug.info_message("adjusted signal length at 4: ")
+            return modified_signal_1, dict_signal_candidates
+          else:
+            self.debug.info_message("adjusted signal length at 5: ")
+            return data[signal_start:signal_end], dict_signal_candidates
+        else:
+          modified_signal_1 = self.setExactMsglen(data, signal_start, ideal)
+          self.debug.info_message("adjusted signal length at 6: ")
+          return modified_signal_1, dict_signal_candidates
+
       else:
         return data, dict_signal_candidates
 
     except:
       self.debug.error_message("Exception in findDecodeCandidates: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+
+  def setExactMsglen(self, data, signal_start, ideal):
+    self.debug.info_message("setExactMsglen")
+
+    try:
+      modified_signal_1 = data[signal_start:]
+      if len(modified_signal_1) < ideal:
+        modified_signal_1 = np.append(modified_signal_1, np.zeros((ideal - len(modified_signal_1),), dtype = modified_signal_1.dtype))
+        self.debug.info_message("len(modified_signal_1) at 1: " + str(len(modified_signal_1)))
+        return modified_signal_1
+      elif len(modified_signal_1) > ideal:
+        modified_signal_1 =  modified_signal_1[:ideal]
+        self.debug.info_message("len(modified_signal_1) at 2: " + str(len(modified_signal_1)))
+        return modified_signal_1
+      else:
+        self.debug.info_message("len(modified_signal_1) at 3: " + str(len(modified_signal_1)))
+        return modified_signal_1
+ 
+    except:
+      self.debug.error_message("Exception in setExactMsglen: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+
+
+
 
   def translateOutbound(self, message):
     self.debug.info_message("translateOutbound")
