@@ -1599,26 +1599,31 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
         message_text = text_examples[int(text_num)] + ' '
       else:
         custom_message = self.osmod.form_gui.window['ml_txrx_sendtext'].get()
-        custom_message = custom_message.lower()
-        #message_text = "                                                e"
-        #message_text = custom_message +  message_text[len(custom_message):]    #   [0:len(custom_message)] = custom_message
+        #custom_message = custom_message.lower()
         message_text = custom_message
-
 
       max_message_length = int(self.osmod.form_gui.window['combo_max_message_length'].get())
       truncate_to_max_msglength = self.osmod.form_gui.window['cb_truncate_to_max_msglength'].get()
 
-      random_message_enabled = self.osmod.form_gui.window['cb_override_random_message'].get()
-      if random_message_enabled:
-        message_text = ''.join(random.choice(self.osmod.modulation_object.encoding_b64) for _ in range(max_message_length))
 
+      first_section = True
+      self.debug.info_message("remainder text: " + str(self.osmod.getTxTimeSyncRemainder()))
+      if self.osmod.getTimeSyncMultiSection() and self.osmod.getTxTimeSyncRemainder() != "":
+        first_section = False
 
-      """ add the callsign to the start of the message """
-      message_text = self.osmod.modulation_object.addCallsignSOM_WithColon(message_text)
+      if first_section == True:
+        random_message_enabled = self.osmod.form_gui.window['cb_override_random_message'].get()
+        if random_message_enabled:
+          message_text = ''.join(random.choice(self.osmod.modulation_object.encoding_b64) for _ in range(max_message_length))
 
-      """ translate ASCII to base 64 (excluding rotation sequence and padding character)"""
-      self.debug.info_message("translating text: " + str(message_text))
-      message_text = self.osmod.modulation_object.translateOutbound(message_text)
+        """ add the callsign to the start of the message """
+        message_text = self.osmod.modulation_object.addCallsignSOM_WithColon(message_text)
+
+        """ translate ASCII to base 64 (excluding rotation sequence and padding character)"""
+        self.debug.info_message("translating text: " + str(message_text))
+        message_text = self.osmod.modulation_object.translateOutbound(message_text)
+      else:
+        message_text = self.osmod.getTxTimeSyncRemainder()
 
 
       """ insert CRC codes to protect message fragments """
@@ -1645,23 +1650,6 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
         text = '   ' + message_text
 
 
-      #text = text_examples[int(text_num)] + ' '
-
-      #text = 'gngngngngngngngngngngngngngn '
-      #text = 'aaaaajjjjjbbbbbpppppcccccxxxxx'
-      #text = 'aaaaajjjjjaaaaajjjjjaaaaajjjjjaaaaajjjjj'
-      #text = 'qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq'
-      #text = 'aaaaaaabcdefghijklmnopqrstuvwxyz123456789'
-      #text = 'aabbccddeeffgghhiijjkkll'
-      #text = 'abcdefghabcdefghabcdefghabcdefgh '
-      #text = 'aaabbccddeeffgghhiijjkkllmmnnoo'
-      #text = 'aaaaaaaaaaaaaaaaaaaaaa'
-      #text = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
-      #text = 'aaaaaaaaaaaabbbbbbbbbbbbcccccccccccc'
-      #text = 'aaaaaaaaaayyyyyyyyyykkkkkkkk'
- 
-      #max_message_length = 30
-
       padding_character = '|' #' '
       override_padding_character = self.osmod.form_gui.window['cb_override_padding_character'].get()
       if override_padding_character:
@@ -1670,11 +1658,36 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
 
       if truncate_to_max_msglength:
         text_len = len(text)
+
+        addCallsignEOM = self.osmod.form_gui.window['cb_enable_eom_callsign'].get()
+        if addCallsignEOM:
+          callsign =self.osmod.modulation_object.getTranslatedCallsign()
+          callsign_len = len(callsign)
+          if self.osmod.getTimeSyncMultiSection() == False and is_crc_enabled == False:
+            text = text[:max_message_length - callsign_len - 1] + callsign
+          else: 
+            if not is_crc_enabled:
+              if text_len < max_message_length - callsign_len:
+                text = text[:text_len - 1] + callsign
+                self.osmod.setTxTimeSyncRemainder("")
+              elif text_len <= max_message_length and self.osmod.getTxTimeSyncRemainder() == "":
+                text = text + (padding_character * (max_message_length - text_len))
+                text_len = len(text)
+                self.osmod.setTxTimeSyncRemainder(" ")
+              
+        self.debug.info_message("truncate_to_max_msglength text_len: " + str(text_len))
         if text_len > max_message_length:
+          if self.osmod.getTimeSyncMultiSection():
+            self.osmod.setTxTimeSyncRemainder(text[max_message_length:])
+
           text = text[:max_message_length]
         elif text_len <  max_message_length:
-          #text = text + (' ' * (max_message_length - text_len))
+          if self.osmod.getTimeSyncMultiSection() and self.osmod.getTxTimeSyncRemainder() != " ":
+            self.osmod.setTxTimeSyncRemainder("")
           text = text + (padding_character * (max_message_length - text_len))
+
+
+
 
       self.debug.info_message("encoding text: " + str(text))
 

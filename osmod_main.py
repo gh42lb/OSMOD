@@ -67,6 +67,8 @@ class osModem(object):
   decoderRunning = False
   encoderRunning = False
 
+  detect_sensitivity = 10.0
+
   fec_params = (400, 361, 2, 20, 500)
 
   previousBlocksizeIn  = 0
@@ -82,6 +84,9 @@ class osModem(object):
   slider_awgn = 0.0
   slider_amplitude = 1.0
   slider_carrier_separation = 37
+
+  time_sync_multi_section = False
+  tx_time_sync_remainder = ""
 
   crc_enabled = False
 
@@ -1750,6 +1755,15 @@ message formats...
     return self.decoderRunning
 
 
+  def getDetectSensitivity(self):
+    return self.detect_sensitivity
+
+  def setDetectSensitivity(self, new_value):
+    self.detect_sensitivity = new_value
+
+  def getDefaultSquelchMode(self):
+    return "LB28-1200-I3-FF40"
+
   def setSliderAwgn(self, new_value):
     self.slider_awgn = new_value
 
@@ -1860,6 +1874,29 @@ message formats...
       form_gui.osmod.useTestMode()
       mode = values['combo_main_modem_modes']
     return mode
+
+
+  def getTimeSyncMultiSection(self):
+    #if self.form_gui.window['cb_enable_sync_rx_processing_timing']:
+    return self.time_sync_multi_section
+    #else:
+    #  return False
+
+  def setTimeSyncMultiSection(self, new_value):
+    self.debug.info_message("setTimeSyncMultiSection = " + str(new_value))
+    self.time_sync_multi_section = new_value
+
+
+  def getTxTimeSyncRemainder(self):
+    #if self.form_gui.window['cb_enable_sync_rx_processing_timing']:
+    return self.tx_time_sync_remainder
+    #else:
+    #  return ""
+
+  def setTxTimeSyncRemainder(self, new_value):
+    self.debug.info_message("setTxTimeSyncRemainder = " + str(new_value))
+    self.tx_time_sync_remainder = new_value
+
 
 
   def getSignalSquelch(self):
@@ -2115,9 +2152,11 @@ message formats...
       #  self.resample_params = [ocn.RESAMPLE_AVAILABLE, self.lds_per_awgn[self.lds_selector][0], self.lds_per_awgn[self.lds_selector][1]]
 
 
+
+      #"""
       if self.symbol_block_size <= 1600 and self.sample_rate == 8000:
         self.form_gui.window['cb_enable_automatic_mode_detection'].update(True)
-      
+      #"""
 
       override_carrier_separation = self.form_gui.window['cb_enable_separation_override'].get()
       if override_carrier_separation:
@@ -3650,29 +3689,34 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
       if use_preset:
         message_text = text_examples[int(text_num)]
       else:
-        #custom_message = custom_message.lower()
-        #message_text = "                                                e"
-        #message_text = custom_message +  message_text[len(custom_message):]    #   [0:len(custom_message)] = custom_message
         message_text = custom_message 
 
-
       self.debug.info_message("message_text: " + str(message_text))
-
 
       max_message_length = int(self.form_gui.window['combo_max_message_length'].get())
       truncate_to_max_msglength = self.form_gui.window['cb_truncate_to_max_msglength'].get()
 
-      """ add the callsign to the start of the message """
-      message_text = self.modulation_object.addCallsignSOM_WithColon(message_text)
 
-      """ translate ASCII to base 64 (excluding rotation sequence and padding character)"""
-      self.debug.info_message("translating text: " + str(message_text))
-      message_text = self.modulation_object.translateOutbound(message_text)
+      first_section = True
+      self.debug.info_message("remainder text: " + str(self.getTxTimeSyncRemainder()))
+      if self.getTimeSyncMultiSection() and self.getTxTimeSyncRemainder() != "":
+        first_section = False
+
+      if first_section == True:
+
+        """ add the callsign to the start of the message """
+        message_text = self.modulation_object.addCallsignSOM_WithColon(message_text)
+
+        """ translate ASCII to base 64 (excluding rotation sequence and padding character)"""
+        self.debug.info_message("translating text: " + str(message_text))
+        message_text = self.modulation_object.translateOutbound(message_text)
+
+      else:
+        message_text = self.getTxTimeSyncRemainder()
+
 
       """ insert CRC codes to protect message fragments """
-      #is_crc_enabled = self.form_gui.window['cb_enable_crc'].get()
-      is_crc_enabled = self.getCrcEnabled()
-        
+      is_crc_enabled = self.getCrcEnabled()        
       if is_crc_enabled:
         message_text = self.modulation_object.protectMessage(message_text, truncate_to_max_msglength, 8, max_message_length)
 
@@ -3689,24 +3733,46 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
       elif self.start_seq == '2_of_7':
         text = '       ' + message_text + ' '
       elif self.start_seq == '2_of_8':
-        text = '        ' + message_text + ' '
+        #text = '        ' + message_text + ' '
+        text = '        ' + message_text
       else:
         text = '   ' + message_text + ' '
 
 
-      #tx_message_length = len(text)
-      #self.form_gui.window['combo_max_message_length'].update(value = str(tx_message_length))
-
-      #max_message_length = int(self.form_gui.window['combo_max_message_length'].get())
-      #truncate_to_max_msglength = self.form_gui.window['cb_truncate_to_max_msglength'].get()
-      #if truncate_to_max_msglength:
-      #  text = text[:max_message_length]
-
       if truncate_to_max_msglength:
         text_len = len(text)
+
+        addCallsignEOM = self.form_gui.window['cb_enable_eom_callsign'].get()
+        if addCallsignEOM:
+          callsign =self.modulation_object.getTranslatedCallsign()
+          callsign_len = len(callsign)
+          #if self.getTimeSyncMultiSection() == False:
+          if self.getTimeSyncMultiSection() == False and is_crc_enabled == False:
+            text = text[:max_message_length - callsign_len - 1] + callsign
+          else: 
+            #if first_section == False:
+            if not is_crc_enabled:
+              if text_len < max_message_length - callsign_len:
+                text = text[:text_len - 1] + callsign
+                self.setTxTimeSyncRemainder("")
+              #else:
+              elif text_len <= max_message_length and self.getTxTimeSyncRemainder() == "":
+                text = text + (padding_character * (max_message_length - text_len))
+                text_len = len(text)
+                self.setTxTimeSyncRemainder(" ")
+
+
+        self.debug.info_message("truncate_to_max_msglength text_len: " + str(text_len))
+        self.debug.info_message("text: " + str(text))
         if text_len > max_message_length:
+          if self.getTimeSyncMultiSection():
+            self.setTxTimeSyncRemainder(text[max_message_length:])
+
           text = text[:max_message_length]
         elif text_len <  max_message_length:
+          #if self.getTimeSyncMultiSection():
+          if self.getTimeSyncMultiSection() and self.getTxTimeSyncRemainder() != " ":
+            self.setTxTimeSyncRemainder("")
           text = text + (' ' * (max_message_length - text_len))
 
       self.debug.info_message("encoding text: " + str(text))
@@ -4081,7 +4147,7 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
           tx_message_length = self.getTxMessageLength(message_text)
 
           #self.form_gui.window['combo_max_message_length'].update(value = str(tx_message_length))
-          self.form_gui.window['cb_truncate_to_max_msglength'].update(False)
+          #self.form_gui.window['cb_truncate_to_max_msglength'].update(False)
 
           kernel_action = ocn.KERNEL_TXRX_NOW
           self.sonic.pushKernelQueue(kernel_action)
@@ -4196,22 +4262,87 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
     #save_and_display = False
 
     try:
+
+        crc_filter_enabled = self.form_gui.window['cb_enable_crc_filter'].get()
+        crc_filter_type    = self.form_gui.window['combo_crc_filter_types'].get()
+
         """ erase existing display info """
         bypass_display_during_test = self.form_gui.window['cb_bypass_display_during_test'].get()
 
         if erase and bypass_display_during_test == False and save_and_display == True:
           self.form_gui.window['ml_txrx_recvtext'].update('')
 
+  
+
+        if self.crc_params[0] == ocn.CRC_VFEC or self.getCrcEnabled():
+          is_segmented_message = True
+        else:
+          is_segmented_message = False
+
+
+        if is_segmented_message == False:
+
+          original_message = self.modulation_object.translateInbound(message)
+          if bypass_display_during_test == False and save_and_display == True:
+            self.form_gui.window['ml_txrx_recvtext'].print(str(original_message), end="", text_color='purple', background_color = 'white')
+            self.form_gui.window['ml_txrx_recvtext'].print("\n\n", end="", text_color='orange', background_color = 'white')
+
+          timestamp = datetime.utcnow().strftime('%Y/%m/%d %H:%M')
+
+          sender_callsign = ""
+          if update and save_and_display:
+
+            timestamp = self.modulation_object.appendTableRow(original_message, sender_callsign)
+
+            if self.form_gui.window['cb_use_prod_modes'].get() == True:
+              mode = self.form_gui.window['combo_main_modem_prod_modes'].get()
+            else:
+              mode = self.form_gui.window['combo_main_modem_modes'].get()
+
+            self.storeMessageInMemory(self.getCenterFrequency(), mode, sender_callsign, timestamp, message)
+
+          return {}
+
+
+
+
+
+
+
+        contains_good_decodes = False
+
         message_struct = self.processFragmentedMessage(message)
         fragments = message_struct['fragments']
         pass_fail = message_struct['pass_fail']
 
+
+        for count in range(0, len(fragments)):
+          if pass_fail[count] == 'p':
+            contains_good_decodes = True
+
+        if crc_filter_enabled and contains_good_decodes == False and crc_filter_type!= "Non-CRC":
+          save_and_display = False
+
         if len(fragments) > 1:
           with_crc = True
-          if pass_fail[0] == 'p':
-            sender_callsign = fragments[0][4:-2].split(' ')[0].split(':')[0]
+          #if pass_fail[0] == 'p':
+
+
+          self.debug.info_message("sender_callsign test string: " + str(fragments[0][4:-2] + fragments[1][2:-2]))
+
+          if pass_fail[0] == 'p' and ': ' in fragments[0][4:-2]:
+            #sender_callsign = fragments[0][4:-2].split(' ')[0].split(':')[0]
+            sender_callsign = fragments[0][4:-2].split(': ')[0]
             sender_callsign = sender_callsign.upper()
-            self.debug.info_message("sender_callsign: " + str(sender_callsign))
+            self.debug.info_message("sender_callsign at 1: " + str(sender_callsign))
+            self.debug.info_message("fragments[0]: " + str(fragments[0]))
+          elif (pass_fail[0] == 'p' and pass_fail[1] == 'p' and ': ' in fragments[0][4:-2] + fragments[1][2:-2]):
+            #sender_callsign = fragments[0][4:-2].split(' ')[0].split(':')[0]
+            sender_callsign = (fragments[0][4:-2] + fragments[1][2:-2]).split(': ')[0]
+            sender_callsign = sender_callsign.upper()
+            self.debug.info_message("sender_callsign at 2: " + str(sender_callsign))
+            self.debug.info_message("fragments[0]: " + str(fragments[0]))
+            self.debug.info_message("fragments[1]: " + str(fragments[1]))
           else:
             sender_callsign = ''
         else:
@@ -4226,13 +4357,18 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
 
         last_position = 0
         #for count in range(0, len(xref)):
-        for count in range(0, len(fragments)):
+        for count in range(0, min(len(fragments), len(xref))):
           if with_crc:
             part_message = original_message[last_position:xref[count]]
           else:
             part_message = original_message
 
+          self.debug.info_message("part_message: " + str(part_message))
+          self.debug.info_message("bypass_display_during_test: " + str(bypass_display_during_test))
+          self.debug.info_message("save_and_display: " + str(save_and_display))
+
           if bypass_display_during_test == False and save_and_display == True:
+            self.debug.info_message("displaying message 1")
             if pass_fail[count] == 'p':
               self.form_gui.window['ml_txrx_recvtext'].print(str(part_message), end="", text_color='green', background_color = 'white')
             elif pass_fail[count] == 'f':
@@ -4241,9 +4377,11 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
               self.form_gui.window['ml_txrx_recvtext'].print(str(part_message), end="", text_color='purple', background_color = 'white')
 
           #self.form_gui.window['ml_txrx_recvtext'].print(str(part_message), end="", text_color='orange', background_color = 'white')
+          #if count < len(xref):
           last_position = xref[count]
 
         if bypass_display_during_test == False and save_and_display == True:
+          self.debug.info_message("displaying message 2")
           self.form_gui.window['ml_txrx_recvtext'].print("\n\n", end="", text_color='orange', background_color = 'white')
 
 
@@ -4258,7 +4396,10 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
           else:
             fragment = fragments[frag_count]
 
+          self.debug.info_message("fragment: " + str(fragment))
+
           if bypass_display_during_test == False and save_and_display == True:
+            self.debug.info_message("displaying message 3")
             if pass_fail[frag_count] == 'p':
               self.form_gui.window['ml_txrx_recvtext'].print(str(fragment), end="", text_color='green', background_color = 'white')
             elif pass_fail[frag_count] == 'f':
@@ -4267,10 +4408,12 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
               self.form_gui.window['ml_txrx_recvtext'].print(str(fragment), end="", text_color='purple', background_color = 'white')
 
         if bypass_display_during_test == False and save_and_display == True:
+          self.debug.info_message("displaying message 4")
           self.form_gui.window['ml_txrx_recvtext'].print("\n", end="", text_color='orange', background_color = 'white')
 
 
         if update:
+          self.debug.info_message("updating tables")
           timestamp = datetime.utcnow().strftime('%Y/%m/%d %H:%M')
 
           if save_and_display:
@@ -4282,8 +4425,8 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
             mode = self.form_gui.window['combo_main_modem_modes'].get()
 
           #callsign = "FIXME_TEST"
-          #if save_and_display:
-          self.storeMessageInMemory(self.getCenterFrequency(), mode, sender_callsign, timestamp, message)
+          if save_and_display:
+            self.storeMessageInMemory(self.getCenterFrequency(), mode, sender_callsign, timestamp, message)
 
 
           net_enabled = self.form_gui.window['cb_enable_osmod_net'].get()
@@ -4405,34 +4548,59 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
 
       offset = align_counter["max_index"]
       num_fragments = (len(message) - num_rotation_chars) // total_crc_fragment_size
+
+      num_fragments = min(4, num_fragments)
+
       self.debug.info_message("num_fragments: " + str(num_fragments))
       self.debug.info_message("message: " + str(message))
+
+
 
       #remainder = (len(message) - num_rotation_chars) - (num_fragments * total_crc_fragment_size)
       temp_strings = message[num_rotation_chars + 2 + (num_fragments * total_crc_fragment_size): ].split('|',1)
       self.debug.info_message("temp_strings: " + str(temp_strings))
       remainder = len(temp_strings[0]) 
+
+      if num_fragments == 4:
+        remainder = 0
+
       self.debug.info_message("remainder: " + str(remainder))
 
       fragments = []
       pass_fail = []
       for counter in range(0, num_fragments):
         location = offset + (counter * total_crc_fragment_size)
-        fragment = '|' + sequence_identifier[counter] + message[location + 2:location + total_crc_fragment_size]
-        fragments.append(fragment)
 
-        self.debug.info_message("checking CRC for: " + str(fragment[0:total_crc_fragment_size - 2]))
+        message_segment_text = message[location + 2:location + total_crc_fragment_size]
+        if '|' in message_segment_text:
+          text_part = message_segment_text.split('|')[0]
+          if len(text_part) > 0:
+            fragment = '|' + sequence_identifier[counter] + text_part
+            fragments.append(fragment)
+            self.debug.info_message("checking CRC for: " + str(fragment[0:len(fragment) - 2]))
+            checksum = self.modulation_object.calcFragmentCRC(fragment[0:len(fragment) - 2])
+ 
+            if checksum == fragment[len(fragment) - 2:len(fragment)]:
+              pass_fail.append('p')
+              self.debug.info_message("pass")
+            else:
+              pass_fail.append('f')
+              self.debug.info_message("fail")
 
-        checksum = self.modulation_object.calcFragmentCRC(fragment[0:total_crc_fragment_size - 2])
-        self.debug.info_message("checksum: " + str(checksum))
-        self.debug.info_message("checksum compare: " + str(fragment[total_crc_fragment_size - 2:total_crc_fragment_size]))
-
-        if checksum == fragment[total_crc_fragment_size - 2:total_crc_fragment_size]:
-          pass_fail.append('p')
-          self.debug.info_message("pass")
         else:
-          pass_fail.append('f')
-          self.debug.info_message("fail")
+          fragment = '|' + sequence_identifier[counter] + message_segment_text
+          fragments.append(fragment)
+          self.debug.info_message("checking CRC for: " + str(fragment[0:total_crc_fragment_size - 2]))
+          checksum = self.modulation_object.calcFragmentCRC(fragment[0:total_crc_fragment_size - 2])
+          self.debug.info_message("checksum: " + str(checksum))
+          self.debug.info_message("checksum compare: " + str(fragment[total_crc_fragment_size - 2:total_crc_fragment_size]))
+
+          if checksum == fragment[total_crc_fragment_size - 2:total_crc_fragment_size]:
+            pass_fail.append('p')
+            self.debug.info_message("pass")
+          else:
+            pass_fail.append('f')
+            self.debug.info_message("fail")
 
         self.debug.info_message("fragment: " + str(fragment))
 

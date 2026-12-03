@@ -233,8 +233,8 @@ class OsmodProdParams(object):
 
                     'fft_filter'            : (-0.234,0.359,-0.359,0.234),
                     'fft_interpolate'       : (-0.233,0.577,-0.577,0.233),
-                    'I3_parameters'         : (0.99, 0.99, 0.002, 'C-C', 0.104),
-                    'downconvert_shift'     : 0.941, 
+                    'I3_parameters'         : (0.99, 0.99, 0.002, 'B-D', 0.202),
+                    'downconvert_shift'     : 0.118, 
                     'parameters'            : (1500, 0.418, 0.969, 10000, 8, 98, 0.7072, 0.1, 0.1414, 0.01), 
 
                     'tx_filter'             : (ocn.FILTER_FFT, ocn.FILTER_BANDPASS_X2_SIG, 0),
@@ -2436,7 +2436,7 @@ class OsmodProdParams(object):
                     'text_encoder'         : self.osmod.mod_2fsk8psk.stringToTripletSegmentedFEC,
                     'text_decoder'         : self.osmod.demod_2fsk8psk.displayTextFromIntlistSegmentedFEC,
 
-                    'include_params'       : 'FEC_VITERBI_2_PARAM_GROUP',
+                    'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'rotation_table_name'  : 'LB28-1200-I3-FF40',
 
                     'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.20403999999985, 19.862626666666756, 0], # available, low freq relative center, hi freq relative center
@@ -2451,7 +2451,7 @@ class OsmodProdParams(object):
                     'text_encoder'         : self.osmod.mod_2fsk8psk.stringToTripletSegmentedFEC,
                     'text_decoder'         : self.osmod.demod_2fsk8psk.displayTextFromIntlistSegmentedFEC,
 
-                    'include_params'       : 'FEC_VITERBI_2_PARAM_GROUP',
+                    'include_params'       : 'FEC_VITERBI_PARAM_GROUP',
                     'crc_params'           : (ocn.CRC_VFEC, ocn.EXTRAPOLATE_NONE, 8, 21),      # enable, encode crc_segment_size, decode crc_segment_size  
 
                     'resample_params'      : [ocn.RESAMPLE_AVAILABLE,  -20.20403999999985, 19.862626666666756, 0], # available, low freq relative center, hi freq relative center

@@ -177,9 +177,12 @@ LB28-204800-2048-2-15-I,LB28-2048-2-15-I,LB28-2048-2-10-I'.split(',')
 
     #base_mode_ref = {3: [0, "LB28-480-I3-", ""], 4: [0, "LB28-560-I3-", ""], 5: [0, "LB28-700-I3-", ""], 6: [0, "LB28-800-I3-", ""], 8: [0, "LB28-700-I3-", "-VC"], 9: [0, "LB28-800-I3-", "-VCE"], 12: [1, "LB28-1600-I3-", ""], 14: [1, "LB28-1200-I3-", "-VCE"], 19: [1, "LB28-1600-I3-", "-VCE"], 25:[1, "LB28-3200-I3-", ""], 29: [2, "LB28-2400-I3-", "-VCE"], 37: [1, "LB28-4800-I3-", ""], 39: [1, "LB28-3200-I3-", "-VCE"], 51: [1, "LB28-6400-I3-", ""], 59: [1, "LB28-4800-I3-", "-VCE"], 79: [1, "LB28-6400-I3-", "-VCE"]}
 
-    self.combo_modem_prod_modes_rx_sync_20_sec    = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40'.split(',')
-    self.combo_modem_prod_modes_rx_sync_30_sec    = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE'.split(',')
-    self.combo_modem_prod_modes_rx_sync_1_min     = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40'.split(',')
+    #self.combo_modem_prod_modes_rx_sync_20_sec    = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40'.split(',')
+    self.combo_modem_prod_modes_rx_sync_20_sec    = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE'.split(',')
+    #self.combo_modem_prod_modes_rx_sync_30_sec    = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE'.split(',')
+    self.combo_modem_prod_modes_rx_sync_30_sec    = 'LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE'.split(',')
+    #self.combo_modem_prod_modes_rx_sync_1_min     = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40'.split(',')
+    self.combo_modem_prod_modes_rx_sync_1_min     = 'LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40'.split(',')
     self.combo_modem_prod_modes_rx_sync_2_min     = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40,LB28-4800-I3-FF40-VCE,LB28-6400-I3-FF40,LB28-6400-I3-FF40-VCE'.split(',')
 
     #self.combo_modem_prod_modes_rx_sync_20_sec    = 'LB28-600-I3-FF25,LB28-600-I3-FF25-HFM4,LB28-600-I3-FC38,LB28-600-I3-FF38,LB28-600-I3-FF38-HFM4,LB28-600-I3-FF38-VC,LB28-700-I3-FF20,LB28-700-I3-FF20-HFM4,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF20,LB28-800-I3-FF20-HFM4,LB28-800-I3-FF25,LB28-800-I3-FF25-HFM4,LB28-800-I3-FF38,LB28-800-I3-FF38-HFM4,LB28-800-I3-FF38-VC,LB28-960-I3-FF25,LB28-960-I3-FF25-HFM4,LB28-1200-I3-FF25,LB28-1200-I3-FF25-HFM4,LB28-1200-I3-FC38,LB28-1200-I3-FC38-VC,LB28-1200-I3-FF40'.split(',')
@@ -268,6 +271,8 @@ Pattern 44,Pattern 45,Pattern 46,Pattern 47,Pattern 48,Pattern 49,Pattern 50'.sp
     combo_modem_message_lengths = '16,32,64,128,256,512,1024'.split(',')
 
     combo_re_decode_selector = '0,1,2,3,4,5,6,7,8'.split(',')
+
+    combo_crc_filter_types = 'Non-CRC,VC Only,VCE Only'.split(',')
 
     #combo_searchspan_selector = 'Off,+- 50 Hz,+- 100 Hz,+- 250 Hz,+- 500 Hz,2500 Hz'.split(',')
     combo_searchspan_selector = 'Off,+- 50 Hz,+- 100 Hz'.split(',')
@@ -367,7 +372,7 @@ Pattern 44,Pattern 45,Pattern 46,Pattern 47,Pattern 48,Pattern 49,Pattern 50'.sp
 
 
     about_text = '\n\
-                      OSMOD de WH6GGO v0.4.2 Alpha - Open Source Modem Test and Reference Platform for LB28 Modulation.  \n\
+                      OSMOD de WH6GGO v0.4.3 Alpha - Open Source Modem Test and Reference Platform for LB28 Modulation.  \n\
 \n\
 \n\
 \n\
@@ -896,14 +901,14 @@ SOFTWARE.\n\
                             sg.CBox('Enable', key='cb_enable_fine_tune_resample', default=False, enable_events=True ),
                             sg.CBox('Auto Correct', key='cb_enable_resample_auto_correct', default=False, enable_events=True, disabled=True, visible = False )],
 
-                        ], size=(220, 60)),
+                        ], size=(110, 60)),
 
                         sg.Frame('Frequency Shift', [
                            [sg.Slider(range=(-4, 4), default_value = 0, orientation='h', resolution=0.01, expand_x = False, expand_y = True, enable_events = True, key='slider_freq_fine_tune'),
                             sg.CBox('Enable', key='cb_enable_fine_tune_frequency', default=False, enable_events=True ),
                             sg.CBox('Auto Correct', key='cb_enable_frequency_shift_auto_correct', default=False, enable_events=True, disabled=True, visible = False )],
 
-                        ], size=(220, 60)),
+                        ], size=(110, 60)),
 
 
                         sg.Frame('Auto Correct', [
@@ -934,6 +939,18 @@ SOFTWARE.\n\
                             sg.Combo(combo_re_decode_selector, key='combo_re_decode_selector', size=(4, 1), font=("Helvetica", 10), default_value=combo_re_decode_selector[0], enable_events=True, visible=False)],
 
                         ], size=(130, 60)),
+
+                        sg.Frame('Detect Sensitivity', [
+                           [sg.Slider(range=(1, 100), default_value = 10, orientation='h', resolution=1, expand_x = False, expand_y = True, enable_events = True, key='slider_signal_detect_sensitivity')],
+
+                        ], size=(110, 60)),
+
+                        sg.Frame('CRC Filter', [
+                            [sg.CBox('Enable', key='cb_enable_crc_filter', default=False )],
+
+                            [sg.Combo(combo_crc_filter_types, key='combo_crc_filter_types', size=(10, 1), font=("Helvetica", 10), default_value=combo_crc_filter_types[1], enable_events=True, visible=True)],
+
+                        ], size=(110, 60)),
 
 
                         sg.Frame('Frequency Bias', [
@@ -966,8 +983,11 @@ SOFTWARE.\n\
 
 
                             sg.Frame('Time Sync Messages', [
-                               [sg.CBox('Sync', key='cb_enable_sync_rx_processing_timing', font=("Helvetica", 12), default=False, enable_events=True ),
+                               [sg.CBox('Enable', key='cb_enable_sync_rx_processing_timing', font=("Helvetica", 12), default=False, enable_events=True ),
                                 sg.Combo(combo_syncmsg_timer_interval, default_value=combo_syncmsg_timer_interval[0], key='option_syncmsg_timer_interval', size=(17, 1), enable_events=True)],
+
+                               [sg.CBox('Multi Frame', key='cb_enable_multi_section_message', font=("Helvetica", 12), default=False, enable_events=True, disabled = True )],
+
                                 #sg.Slider(range=(-1, 1),size=(15, 25),  default_value = 0, orientation='h', resolution=0.1, expand_x = False, expand_y = False, enable_events = True, key='slider_listen_process_cycle')],
                                 #sg.Button('Send', size=(8, 1), key='btn_send_sync_message')],
 
@@ -1027,7 +1047,9 @@ SOFTWARE.\n\
                         [
                             sg.MLine('', size=(120, 2), font=("Courier New Bold", 11), key='ml_txrx_sendtext', text_color='black', background_color='white', expand_y=False, disabled = False, enable_events = True), 
 
-                            sg.CBox('Queue Message', key='cb_time_sync_queue_msg', default=False , visible=True, enable_events = True)],
+                            sg.CBox('EOM Callsign', key='cb_enable_eom_callsign', default=False ),
+
+                            sg.CBox('Queue', key='cb_time_sync_queue_msg', default=False , visible=True, enable_events = True)],
 
                             #sg.InputText('', key='ml_txrx_sendtext', size=(150, 1), font=("Courier New", 9), text_color='black', background_color='white', enable_events=True),
 
@@ -1051,10 +1073,10 @@ SOFTWARE.\n\
 
                            sg.Button('Stop Tx', size=(8, 1), key='btn_stop_tx', visible=True),
 
-                           sg.CBox('Truncate - Pad', key='cb_truncate_to_max_msglength', default=True ),
+                           sg.CBox('Truncate - Pad', key='cb_truncate_to_max_msglength', default=True, visible = False ),
 
-                           sg.Text('Msg Length: ', size=(13, 1) ) ,
-                           sg.Combo(combo_modem_message_lengths, key='combo_max_message_length', size=(4, 1), font=("Helvetica", 10), default_value=combo_modem_message_lengths[2], enable_events=True),
+                           sg.Text('Msg Length: ', size=(13, 1), visible = False ) ,
+                           sg.Combo(combo_modem_message_lengths, key='combo_max_message_length', size=(4, 1), font=("Helvetica", 10), default_value=combo_modem_message_lengths[2], enable_events=True, disabled=True, visible = False),
 
                            sg.CBox('Preset', key='cb_use_preset_message', default=True ),
 
@@ -1062,7 +1084,6 @@ SOFTWARE.\n\
 
                            sg.CBox('Extrapolate', key='cb_override_extrapolate', default=False ),
 
-                           sg.CBox('EOM Callsign', key='cb_enable_eom_callsign', default=False ),
 
                            #sg.Button('TEST', size=(5, 1), key='btn_testit'),
                            sg.CBox('Save Sampled Signal', key='cb_savesampledsignal', default=False, visible=False )],
@@ -1291,7 +1312,7 @@ SOFTWARE.\n\
                             ]
 
 
-    self.window = sg.Window("OSMOD de WH6GGO v0.4.2 Alpha - Live Modem + Test and Reference Code for LB28 Modulation", self.layout_main_tabs, default_element_size=(40, 1), grab_anywhere=False, disable_close=True,  size=(1500, 930))                       
+    self.window = sg.Window("OSMOD de WH6GGO v0.4.3 Alpha - Live Modem + Test and Reference Code for LB28 Modulation", self.layout_main_tabs, default_element_size=(40, 1), grab_anywhere=False, disable_close=True,  size=(1500, 930))                       
 
     self.osmod.osmod_net.window = self.window
     self.osmod.osmod_net_view.window = self.window
@@ -1400,15 +1421,26 @@ class ReceiveControlsProc(object):
         if triggered:
           sys.stdout.write("msg sync triggered\n")
           try:
-            #self.sync_trigger_time = self.getNextTimeIncrementSync(window, values, form_gui)
             send_text = form_gui.window['ml_txrx_sendtext'].get()
-            if send_text.strip() != '' and form_gui.window['cb_time_sync_queue_msg'].get():
+
+            sys.stdout.write("getTimeSyncMultiSection(): " + str(form_gui.osmod.getTimeSyncMultiSection()) + "\n")
+            sys.stdout.write("getTxTimeSyncRemainder(): " + str(form_gui.osmod.getTxTimeSyncRemainder()) + "\n")
+
+            #"""
+            if form_gui.osmod.getTimeSyncMultiSection() and form_gui.osmod.getTxTimeSyncRemainder() != "": # multi section TX remainder has priority
+              self.sync_trigger_time = self.getNextTimeIncrementSync(window, values, form_gui)
+              kernel_action = ocn.KERNEL_TX_NOW
+              form_gui.osmod.sonic.pushKernelQueue(kernel_action)
+              form_gui.osmod.sonic.send_threaded(window, values, form_gui)
+            elif send_text.strip() != '' and form_gui.window['cb_time_sync_queue_msg'].get():
+            #"""
+            #if send_text.strip() != '' and form_gui.window['cb_time_sync_queue_msg'].get():
+
               self.sync_trigger_time = self.getNextTimeIncrementSync(window, values, form_gui)
               kernel_action = ocn.KERNEL_TX_NOW
               form_gui.osmod.sonic.pushKernelQueue(kernel_action)
               form_gui.osmod.sonic.send_threaded(window, values, form_gui)
             else:
-              #self.sync_trigger_time = self.getNextTimeIncrementSync(window, values, form_gui)
               kernel_action = ocn.KERNEL_RX_TIME_SYNC
               form_gui.osmod.sonic.pushKernelQueue(kernel_action)
               form_gui.osmod.sonic.send_threaded(window, values, form_gui)
@@ -1484,7 +1516,8 @@ class ReceiveControlsProc(object):
       """ set some default values..."""
       form_gui.window['cb_use_prod_modes'].update(True)
       form_gui.osmod.useProdMode()
-      form_gui.osmod.setInitializationBlock('LB28-3200-I3')
+      #orm_gui.osmod.setInitializationBlock('LB28-3200-I3')
+      form_gui.osmod.setInitializationBlock('LB28-1200-I3-FF40')
 
       form_gui.osmod.setScreenOptions('LB28-4-2-40-N', form_gui, form_gui.osmod.opd.main_settings)  
 
@@ -1804,6 +1837,15 @@ class ReceiveControlsProc(object):
     amplitude = values['slider_amplitude']
     form_gui.osmod.setSliderAmplitude(amplitude)
 
+
+
+  def event_slider_signal_detect_sensitivity(self, window, values, form_gui):
+    sys.stdout.write("event_slider_signal_detect_sensitivity\n")
+
+    form_gui.osmod.setDetectSensitivity(values['slider_signal_detect_sensitivity'])
+
+
+
   def event_slider_carrier_separation(self, window, values, form_gui):
     sys.stdout.write("event_slider_carrier_separation\n")
     carrier_separation = values['slider_carrier_separation']
@@ -1998,6 +2040,7 @@ class ReceiveControlsProc(object):
 
     try:
       #timing = values['combo_select_timing_choice']
+      max_chars = 64
 
       beacon_mode_checked = form_gui.window['cb_enable_beacon_mode'].get()
       sync_mode_checked = form_gui.window['cb_enable_sync_rx_processing_timing'].get()
@@ -2045,7 +2088,9 @@ class ReceiveControlsProc(object):
 
       sys.stdout.write("mode: " + str(mode) + "\n")
       sys.stdout.write("max_chars: " + str(max_chars) + "\n")
-      form_gui.window['combo_max_message_length'].update(value = str(max_chars))
+
+      #form_gui.window['combo_max_message_length'].update(value = str(max_chars))
+
     except:
       sys.stdout.write("Exception in event_combomainmodemprodmodes: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
 
@@ -2085,6 +2130,19 @@ class ReceiveControlsProc(object):
 
       self.update_max_chars(window, values, form_gui, mode)
       self.updateBeaconOptions(window, values, form_gui, mode)
+
+      form_gui.osmod.setTxTimeSyncRemainder("")
+
+
+      if form_gui.window['cb_enable_squelch_rx_processing'].get(): 
+        mode_blocksize = int(mode.split('-')[1])
+        if mode_blocksize < 1200:
+          form_gui.osmod.setDetectSensitivity(2)
+          form_gui.window['slider_signal_detect_sensitivity'].update(2)
+        else:
+          form_gui.osmod.setDetectSensitivity(10)
+          form_gui.window['slider_signal_detect_sensitivity'].update(10)
+
 
       if form_gui.osmod.sonic.kernel_thread_initialized == True:
         form_gui.osmod.setDecoderRunning(False)
@@ -2382,6 +2440,17 @@ class ReceiveControlsProc(object):
       sys.stdout.write("Exception in getNextTimeIncrementSync: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
 
 
+  def event_cb_enable_multi_section_message(self, window, values, form_gui):
+    sys.stdout.write("event_cb_enable_multi_section_message\n")
+
+    enabled = form_gui.window['cb_enable_multi_section_message'].get()
+
+    form_gui.osmod.setTimeSyncMultiSection(enabled)
+
+    self.updateEOMCallsignCheckbox(window, values, form_gui, enabled)
+
+
+
   def event_cb_enable_crc(self, window, values, form_gui):
     sys.stdout.write("event_cb_enable_crc\n")
     crc_enabled = form_gui.window['cb_enable_crc'].get()
@@ -2406,21 +2475,29 @@ class ReceiveControlsProc(object):
   def event_option_syncmsg_timer_interval(self, window, values, form_gui):
     sys.stdout.write("event_option_syncmsg_timer_interval\n")
 
-    sync_enabled = form_gui.window['cb_enable_sync_rx_processing_timing'].get()
+    try:
+      sync_enabled = form_gui.window['cb_enable_sync_rx_processing_timing'].get()
 
-    if sync_enabled:
-      timer_interval = form_gui.window['option_syncmsg_timer_interval'].get()
-      if timer_interval == "20 Seconds":
-        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_20_sec)
-        window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_20_sec[6])
-      elif timer_interval == "30 Seconds":
-        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_30_sec)
-        window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_30_sec[8])
-      elif timer_interval == "1 Minute":
-        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_1_min)
-        window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_1_min[11])
+      if sync_enabled:
+        timer_interval = form_gui.window['option_syncmsg_timer_interval'].get()
+        self.updateTimeSyncModes(timer_interval, window, form_gui)
 
-      self.sync_trigger_time = self.getNextTimeIncrementSync(window, values, form_gui)
+        """
+        timer_interval = form_gui.window['option_syncmsg_timer_interval'].get()
+        if timer_interval == "20 Seconds":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_20_sec)
+          window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_20_sec[3])
+        elif timer_interval == "30 Seconds":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_30_sec)
+          window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_30_sec[0])
+        elif timer_interval == "1 Minute":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_1_min)
+          window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_1_min[0])
+        """
+
+        self.sync_trigger_time = self.getNextTimeIncrementSync(window, values, form_gui)
+    except:
+      sys.stdout.write("Exception in event_option_syncmsg_timer_interval: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
 
 
   def event_cb_enable_osmod_net(self, window, values, form_gui):
@@ -2455,6 +2532,36 @@ class ReceiveControlsProc(object):
         self.net_start_time = None
     except:
       sys.stdout.write("Exception in event_cb_enable_osmod_net: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
+
+
+  def updateTimeSyncModes(self, timer_interval, window, form_gui):
+
+    try:
+      default_mode = ""
+      if timer_interval == "20 Seconds":
+        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_20_sec)
+        default_mode = form_gui.combo_modem_prod_modes_rx_sync_20_sec[3]
+        form_gui.osmod.setDetectSensitivity(2)
+        form_gui.window['slider_signal_detect_sensitivity'].update(2)
+      elif timer_interval == "30 Seconds":
+        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_30_sec)
+        default_mode = form_gui.combo_modem_prod_modes_rx_sync_30_sec[0]
+        form_gui.osmod.setDetectSensitivity(10)
+        form_gui.window['slider_signal_detect_sensitivity'].update(10)
+      elif timer_interval == "1 Minute":
+        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_1_min)
+        default_mode = form_gui.combo_modem_prod_modes_rx_sync_1_min[0]
+        form_gui.osmod.setDetectSensitivity(10)
+        form_gui.window['slider_signal_detect_sensitivity'].update(10)
+
+      if default_mode != "":
+        window['combo_main_modem_prod_modes'].update(default_mode)
+        form_gui.osmod.setInitializationBlock(default_mode)
+
+    except:
+      sys.stdout.write("Exception in updateTimeSyncModes: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
 
 
   def updateBeaconModes(self, timer_interval, window, form_gui):
@@ -2499,6 +2606,13 @@ class ReceiveControlsProc(object):
       if enabled:
         sys.stdout.write("enabled\n")
 
+        form_gui.window['cb_enable_multi_section_message'].update(False)
+        form_gui.window['cb_enable_multi_section_message'].update(disabled = True)
+        form_gui.osmod.setTimeSyncMultiSection(False)
+        form_gui.osmod.setTxTimeSyncRemainder("")
+
+        self.updateEOMCallsignCheckbox(window, values, form_gui, False)
+
         window['combo_searchspan_selector'].update(values=form_gui.combo_searchspan_selector_beacon)
         window['combo_searchspan_selector'].update(form_gui.combo_searchspan_selector_beacon[2])
 
@@ -2538,21 +2652,25 @@ class ReceiveControlsProc(object):
       sys.stdout.write("Exception in event_cb_enable_beacon_mode: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
 
 
+  def updateEOMCallsignCheckbox(self, window, values, form_gui, enable):
+    sys.stdout.write("updateEOMCallsignCheckbox\n")
+    try:
+      if enable and form_gui.osmod.getTimeSyncMultiSection():
+        form_gui.window['cb_enable_eom_callsign'].update(True)
+        form_gui.window['cb_enable_eom_callsign'].update(disabled = True)
+      else:
+        form_gui.window['cb_enable_eom_callsign'].update(False)
+        form_gui.window['cb_enable_eom_callsign'].update(disabled = False)
+    except:
+      sys.stdout.write("Exception in updateEOMCallsignCheckbox: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
+
   def event_enable_sync_rx_processing_timing(self, window, values, form_gui):
     sys.stdout.write("event_enable_sync_rx_processing_timing\n")
 
     try:
       timer_interval = form_gui.window['option_syncmsg_timer_interval'].get()
-      if timer_interval == "20 Seconds":
-        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_20_sec)
-        window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_20_sec[6])
-      elif timer_interval == "30 Seconds":
-        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_30_sec)
-        window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_30_sec[8])
-      elif timer_interval == "1 Minute":
-        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_1_min)
-        window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_rx_sync_1_min[11])
-
+      self.updateTimeSyncModes(timer_interval, window, form_gui)
 
       form_gui.window['cb_enable_squelch_rx_processing'].update(False)
       form_gui.window['cb_enable_beacon_mode'].update(False)
@@ -2564,6 +2682,14 @@ class ReceiveControlsProc(object):
       enabled = form_gui.window['cb_enable_sync_rx_processing_timing'].get()
       if enabled:
         sys.stdout.write("enabled\n")
+
+        form_gui.window['cb_enable_multi_section_message'].update(True)
+        form_gui.window['cb_enable_multi_section_message'].update(disabled = False)
+        form_gui.osmod.setTimeSyncMultiSection(True)
+
+        self.updateEOMCallsignCheckbox(window, values, form_gui, True)
+
+        form_gui.window['cb_enable_crc_filter'].update(True)
 
         window['combo_searchspan_selector'].update(values=form_gui.combo_searchspan_selector_timesync)
         window['combo_searchspan_selector'].update(form_gui.combo_searchspan_selector_timesync[2])
@@ -2603,21 +2729,33 @@ class ReceiveControlsProc(object):
   def event_enable_squelch_rx_processing(self, window, values, form_gui):
     sys.stdout.write("event_enable_squelch_rx_processing\n")
 
-    window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes)
-    window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes[38])
-
     enabled = form_gui.window['cb_enable_squelch_rx_processing'].get()
     if enabled:
+      form_gui.window['cb_enable_multi_section_message'].update(False)
+      form_gui.window['cb_enable_multi_section_message'].update(disabled = True)
+      form_gui.osmod.setTimeSyncMultiSection(False)
+      form_gui.osmod.setTxTimeSyncRemainder("")
+
+      self.updateEOMCallsignCheckbox(window, values, form_gui, False)
+
       window['combo_searchspan_selector'].update(values=form_gui.combo_searchspan_selector_squelch)
       window['combo_searchspan_selector'].update(form_gui.combo_searchspan_selector_squelch[0])
+      form_gui.window['cb_enable_crc_filter'].update(False)
 
+      window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes)
+      default_squelch_mode = form_gui.osmod.getDefaultSquelchMode()
+      window['combo_main_modem_prod_modes'].update(default_squelch_mode)
+      form_gui.osmod.setInitializationBlock(default_squelch_mode)
 
-    form_gui.window['cb_enable_sync_rx_processing_timing'].update(False)
-    form_gui.window['cb_enable_beacon_mode'].update(False)
-    form_gui.window['cb_enable_osmod_net'].update(False)
-    form_gui.net_callback_redirect = form_gui.NetCallbackRedirectNull
+      form_gui.window['cb_enable_sync_rx_processing_timing'].update(False)
+      form_gui.window['cb_enable_beacon_mode'].update(False)
+      form_gui.window['cb_enable_osmod_net'].update(False)
+      form_gui.net_callback_redirect = form_gui.NetCallbackRedirectNull
+
     form_gui.window['tab_main_phase_charts2'].update(disabled=True)
-    window['combo_max_message_length'].update(disabled = False)
+
+    #window['combo_max_message_length'].update(disabled = False)
+
     self.beacon_trigger_time = None
     self.sync_trigger_time = None
     form_gui.window['beacon_clock'].update("--:--:--")
@@ -3160,6 +3298,8 @@ class ReceiveControlsProc(object):
       'option_syncmsg_timer_interval'         : event_option_syncmsg_timer_interval,
       'option_beacon_one_in_n'                : event_option_beacon_one_in_n,
       'cb_enable_crc'                         : event_cb_enable_crc,
+      'cb_enable_multi_section_message'       : event_cb_enable_multi_section_message,
+      'slider_signal_detect_sensitivity'      : event_slider_signal_detect_sensitivity,
 
       #'add_stn'          : self.osmod.osmod_net_dispatcher.event_addstn, 
 

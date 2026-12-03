@@ -1044,6 +1044,7 @@ class DemodulatorPSK(ModemCoreUtils):
       #segment_length = 21
       segment_length = int(self.osmod.crc_params[3])
 
+      self.debug.info_message("character_index : " + str(character_index) )
 
       self.debug.info_message("separator_locations_array : " + str(separator_locations_array) )
       self.debug.info_message("separator_locations_array % segment_length : " + str(separator_locations_array % segment_length) )
@@ -1054,6 +1055,12 @@ class DemodulatorPSK(ModemCoreUtils):
 
       num_segments = (character_index - predominant_value) // segment_length
       self.debug.info_message("num_segments : " + str(num_segments) )
+
+
+      remainder_segment_length = (character_index - predominant_value) % segment_length
+      self.debug.info_message("remainder_segment_length : " + str(remainder_segment_length) )
+
+
 
       sub_binary_string_pre_message = binary_string[0:predominant_value*6]
       sub_binary_array_pre_message = np.fromstring(sub_binary_string_pre_message, 'u1') - ord('0')
@@ -1076,6 +1083,24 @@ class DemodulatorPSK(ModemCoreUtils):
         binary_array_post_fec = np.append(binary_array_post_fec, segment_number_binary) # add the segment_number__binary
 
         binary_array_post_fec = np.append(binary_array_post_fec, sub_binary_array_post_fec)
+
+      if remainder_segment_length > 0:
+        offset = (predominant_value * 6) + (num_segments * segment_length * 6) + 6 # skip over the separator
+        sub_binary_string_message = binary_string[offset: offset + (segment_length * 6) - 6]
+        self.debug.info_message("sub_binary_string_message : " + str(sub_binary_string_message) )
+        sub_binary_array_pre_fec = np.fromstring(sub_binary_string_message, 'u1') - ord('0')
+        sub_binary_array_post_fec = self.osmod.fec.decodeFEC(sub_binary_array_pre_fec)
+        binary_array_post_fec = np.append(binary_array_post_fec, separator_binary) # add the separator
+
+        segment_number_index = self.b64_indexfromchar_dict[str(num_segments)]
+        segment_number_binary_string = format(segment_number_index, "06b")[0:6]
+        segment_number_binary = np.fromstring(segment_number_binary_string, 'u1') - ord('0')
+        self.debug.info_message("segment_number_binary : " + str(segment_number_binary) )
+        binary_array_post_fec = np.append(binary_array_post_fec, segment_number_binary) # add the segment_number__binary
+
+        binary_array_post_fec = np.append(binary_array_post_fec, sub_binary_array_post_fec)
+
+
 
 
       self.debug.info_message("binary_array_post_fec : " + str(binary_array_post_fec) )

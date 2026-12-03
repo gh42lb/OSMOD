@@ -867,6 +867,9 @@ class ModemCoreUtils(object):
       sent_triplets_1 = []
       sent_triplets_2 = []
 
+      crc_fragment_size = int(self.osmod.form_gui.window['in_crc_fragment_size'].get())
+      self.debug.info_message("crc_fragment_size : " + str(crc_fragment_size) )
+      segment_size = crc_fragment_size + 2 # crc checksum
 
       """ decimal index of character """
       separator_index = self.b64_indexfromchar_dict['|']
@@ -884,7 +887,10 @@ class ModemCoreUtils(object):
         if segment_string != '':
           if segment_count > 0:
             segment_string = segment_string[1:]
+
           self.debug.info_message("segment_string: " + str(segment_string) )
+          self.debug.info_message("len(segment_string): " + str(len(segment_string)) )
+
           for char in segment_string:
             self.debug.info_message("processing char: " + str(char) )
             self.osmod.form_gui.txwindowQueue.put(str(char))
@@ -897,6 +903,13 @@ class ModemCoreUtils(object):
             self.debug.info_message("binary : " + str(binary) )
 
             binary_string = binary_string + binary
+
+          if segment_count > 0 and len(segment_string) < segment_size:
+            #for padding_char_count in range (0, min(2, segment_size - len(segment_string))): 
+            for padding_char_count in range (0, segment_size - len(segment_string)): 
+              binary_string = binary_string + separator_binary_string
+
+
 
           self.debug.info_message("binary_string : " + str(binary_string) )
           binary_array_pre_fec = np.fromstring(binary_string, 'u1') - ord('0')
@@ -915,6 +928,11 @@ class ModemCoreUtils(object):
             binary_array_post_fec = np.append(binary_array_post_fec, binary_fec)
             binary_array_post_fec = np.append(binary_array_post_fec, separator_binary)
             self.debug.info_message("binary_array_post_fec : " + str(binary_array_post_fec) )
+
+            #if segment_count > 0 and len(segment_string) < segment_size:
+            #  binary_array_post_fec = np.append(binary_array_post_fec, separator_binary)
+
+
 
 
           #binary_array_post_fec = self.osmod.fec.encodeFEC(binary_array_pre_fec[self.osmod.extrapolate_seqlen * 6:])
@@ -3127,6 +3145,58 @@ class ModemCoreUtils(object):
 
     try:
 
+      crc_filter_enabled = self.osmod.form_gui.window['cb_enable_crc_filter'].get()
+      crc_filter_type =  self.osmod.form_gui.window['combo_crc_filter_types'].get()
+
+
+      if crc_filter_enabled:
+        if crc_filter_type == 'Non-CRC':
+          base_mode_ref = {3.0: [0.5, "LB28-480-I3-", "", 30720], 4.0: [0.5, "LB28-560-I3-", "", 35840], 5.0: [0.5, "LB28-700-I3-", "", 44800], 6.0: [0.5, "LB28-800-I3-", "", 51200], 9.0: [2, "LB28-1200-I3-", "", 76800], 12: [2, "LB28-1600-I3-", "", 102400], 19: [2, "LB28-2400-I3-", "", 153600], 24.96:[2, "LB28-3200-I3-", "", 204800], 37.95: [1, "LB28-4800-I3-", "", 307200], 50.94: [4, "LB28-6400-I3-", "", 409600]}
+        elif crc_filter_type == 'VC Only' or crc_filter_type == 'VCE Only':
+          base_mode_ref = {8.0: [0.8, "LB28-700-I3-", "-VC", 70000], 9.5: [1, "LB28-800-I3-", "-VCE", 80000], 14.5: [3, "LB28-1200-I3-", "-VCE", 120000], 19.44: [4, "LB28-1600-I3-", "-VCE", 160000], 29.5: [4, "LB28-2400-I3-", "-VCE", 240000], 39.5: [4, "LB28-3200-I3-", "-VCE", 320000], 59.5: [4, "LB28-4800-I3-", "-VCE", 480000], 79.5: [4, "LB28-6400-I3-", "-VCE", 640000]}
+      else: # mix of Non-CRC, VC and VCE modes
+        if self.osmod.form_gui.window['cb_enable_squelch_rx_processing'].get():
+          base_mode_ref = {3.0: [0.5, "LB28-480-I3-", "", 30720], 4.0: [0.5, "LB28-560-I3-", "", 35840], 5.0: [0.5, "LB28-700-I3-", "", 44800], 6.0: [0.5, "LB28-800-I3-", "", 51200], 9.0: [2, "LB28-1200-I3-", "", 76800], 12: [1, "LB28-1600-I3-", "", 102400], 14.5: [1, "LB28-1200-I3-", "-VCE", 120000], 19.54: [2, "LB28-1600-I3-", "-VCE", 160000], 24.96:[2, "LB28-3200-I3-", "", 204800], 29.45: [2, "LB28-2400-I3-", "-VCE", 240000], 37.95: [1, "LB28-4800-I3-", "", 307200], 39.5: [1, "LB28-3200-I3-", "-VCE", 320000], 50.94: [4, "LB28-6400-I3-", "", 409600], 59.48: [4, "LB28-4800-I3-", "-VCE", 480000], 79.5: [4, "LB28-6400-I3-", "-VCE", 640000]}
+
+        elif self.osmod.form_gui.window['cb_enable_sync_rx_processing_timing'].get():
+          time_sync_interval = self.osmod.form_gui.window['option_syncmsg_timer_interval'].get()
+          if time_sync_interval == '20 Seconds':
+            base_mode_ref = {3.0: [0.5, "LB28-480-I3-", "", 30720], 4.0: [0.5, "LB28-560-I3-", "", 35840], 5.0: [0.5, "LB28-700-I3-", "", 44800], 6.0: [0.5, "LB28-800-I3-", "", 51200], 8.0: [1, "LB28-700-I3-", "-VC", 70000], 9.44: [1, "LB28-800-I3-", "-VCE", 80000]}
+          elif time_sync_interval == '30 Seconds':
+            base_mode_ref = {12: [1, "LB28-1600-I3-", "", 102400], 14.5: [1, "LB28-1200-I3-", "-VCE", 120000], 19.54: [2, "LB28-1600-I3-", "-VCE", 160000], 24.96:[2, "LB28-3200-I3-", "", 204800], 29.45: [2, "LB28-2400-I3-", "-VCE", 240000], 37.95: [1, "LB28-4800-I3-", "", 307200], 39.5: [1, "LB28-3200-I3-", "-VCE", 320000], 50.94: [4, "LB28-6400-I3-", "", 409600], 59.48: [4, "LB28-4800-I3-", "-VCE", 480000], 79.5: [4, "LB28-6400-I3-", "-VCE", 640000]}
+          elif time_sync_interval == '1 Minute':
+            base_mode_ref = {12: [1, "LB28-1600-I3-", "", 102400], 14.5: [1, "LB28-1200-I3-", "-VCE", 120000], 19.54: [2, "LB28-1600-I3-", "-VCE", 160000], 24.96:[2, "LB28-3200-I3-", "", 204800], 29.45: [2, "LB28-2400-I3-", "-VCE", 240000], 37.95: [1, "LB28-4800-I3-", "", 307200], 39.5: [1, "LB28-3200-I3-", "-VCE", 320000], 50.94: [4, "LB28-6400-I3-", "", 409600], 59.48: [4, "LB28-4800-I3-", "-VCE", 480000], 79.5: [4, "LB28-6400-I3-", "-VCE", 640000]}
+
+        elif self.osmod.form_gui.window['cb_enable_beacon_mode'].get():
+          base_mode_ref = {3.0: [0.5, "LB28-480-I3-", "", 30720], 4.0: [0.5, "LB28-560-I3-", "", 35840], 5.0: [0.5, "LB28-700-I3-", "", 44800], 6.0: [0.5, "LB28-800-I3-", "", 51200], 8.0: [1, "LB28-700-I3-", "-VC", 70000], 9.44: [1, "LB28-800-I3-", "-VCE", 80000], 12: [1, "LB28-1600-I3-", "", 102400], 14.5: [1, "LB28-1200-I3-", "-VCE", 120000], 19.54: [2, "LB28-1600-I3-", "-VCE", 160000], 24.96:[2, "LB28-3200-I3-", "", 204800], 29.45: [2, "LB28-2400-I3-", "-VCE", 240000], 37.95: [1, "LB28-4800-I3-", "", 307200], 39.5: [1, "LB28-3200-I3-", "-VCE", 320000], 50.94: [4, "LB28-6400-I3-", "", 409600], 59.48: [4, "LB28-4800-I3-", "-VCE", 480000], 79.5: [4, "LB28-6400-I3-", "-VCE", 640000]}
+
+      """
+      if self.osmod.form_gui.window['cb_enable_squelch_rx_processing'].get():
+        if crc_filter_enabled:
+          if crc_filter_type == 'Non-CRC':
+            base_mode_ref = {8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+          elif crc_filter_type == ',VC Only':
+            base_mode_ref = {8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+          elif crc_filter_type == 'VCE Only':
+            base_mode_ref = {8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+        else:
+          #base_mode_ref = {3.8: [1, "LB28-480-I3-", "", 30720], 4.5: [0.5, "LB28-560-I3-", "", 35840], 5.6: [0.5, "LB28-700-I3-", "", 44800], 6.4: [0.5, "LB28-800-I3-", "", 51200], 8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 12.8: [1, "LB28-1600-I3-", "", 102400], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 25.6:[2, "LB28-3200-I3-", "", 204800], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 38.4: [1, "LB28-4800-I3-", "", 307200], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 51.2: [2, "LB28-6400-I3-", "", 409600], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+          base_mode_ref = {2.97: [1, "LB28-480-I3-", "", 30720], 3.98: [0.5, "LB28-560-I3-", "", 35840], 4.98: [0.5, "LB28-700-I3-", "", 44800], 5.98: [0.5, "LB28-800-I3-", "", 51200], 8.0: [0.5, "LB28-700-I3-", "-VC", 70000], 9.44: [1, "LB28-800-I3-", "-VCE", 80000], 10.05: [1, "LB28-1600-I3-", "", 102400], 14.49: [1, "LB28-1200-I3-", "-VCE", 120000], 14.41: [2, "LB28-1600-I3-", "-VCE", 160000], 24.96:[2, "LB28-3200-I3-", "", 204800], 29.45: [2, "LB28-2400-I3-", "-VCE", 240000], 37.95: [1, "LB28-4800-I3-", "", 307200], 39.5: [1, "LB28-3200-I3-", "-VCE", 320000], 50.94: [2, "LB28-6400-I3-", "", 409600], 59.48: [2, "LB28-4800-I3-", "-VCE", 480000], 79.5: [2, "LB28-6400-I3-", "-VCE", 640000]}
+
+      elif self.osmod.form_gui.window['cb_enable_sync_rx_processing_timing'].get():
+        if crc_filter_enabled:
+          base_mode_ref = {8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+        else:
+          base_mode_ref = {3.8: [0.3, "LB28-480-I3-", "", 30720], 4.5: [0.5, "LB28-560-I3-", "", 35840], 5.6: [0.5, "LB28-700-I3-", "", 44800], 6.4: [0.5, "LB28-800-I3-", "", 51200], 8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 12.8: [1, "LB28-1600-I3-", "", 102400], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 25.6:[2, "LB28-3200-I3-", "", 204800], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 38.4: [1, "LB28-4800-I3-", "", 307200], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 51.2: [2, "LB28-6400-I3-", "", 409600], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+
+      elif self.osmod.form_gui.window['cb_enable_beacon_mode'].get():
+        if crc_filter_enabled:
+          base_mode_ref = {8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+        else:
+          base_mode_ref = {3.8: [0.3, "LB28-480-I3-", "", 30720], 4.5: [0.5, "LB28-560-I3-", "", 35840], 5.6: [0.5, "LB28-700-I3-", "", 44800], 6.4: [0.5, "LB28-800-I3-", "", 51200], 8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 12.8: [1, "LB28-1600-I3-", "", 102400], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 25.6:[2, "LB28-3200-I3-", "", 204800], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 38.4: [1, "LB28-4800-I3-", "", 307200], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 51.2: [2, "LB28-6400-I3-", "", 409600], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+      """
+
+
       def getModeNameFromSignalLength(local_center_frequency, signal_length_seconds, local_signal_start, local_signal_end):
         self.debug.info_message("getModeNameFromSignalLength")
         # calculate mode for currently selected frequency only
@@ -3181,14 +3251,9 @@ class ModemCoreUtils(object):
         elif math.isclose(signal_width, 10, rel_tol = 0.0, abs_tol = 2):
           signal_mode_type = "FF10"
 
-        if self.osmod.form_gui.window['cb_enable_squelch_rx_processing'].get():
-          # based on 64 character message for non-fec
-          base_mode_ref = {3.8: [0.3, "LB28-480-I3-", "", 30720], 4.5: [0.5, "LB28-560-I3-", "", 35840], 5.6: [0.5, "LB28-700-I3-", "", 44800], 6.4: [0.5, "LB28-800-I3-", "", 51200], 8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 12.8: [1, "LB28-1600-I3-", "", 102400], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 25.6:[2, "LB28-3200-I3-", "", 204800], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 38.4: [1, "LB28-4800-I3-", "", 307200], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 51.2: [2, "LB28-6400-I3-", "", 409600], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
-          base_mode_ref_long = {46: [3, "LB28-12800-I3-", "", 371200], 93: [3, "LB28-25600-I3-", "", 742400], 186: [3, "LB28-51200-I3-", "", 1484800], 371: [3, "LB28-102400-I3-", "", 2969600]}
-        elif self.osmod.form_gui.window['cb_enable_sync_rx_processing_timing'].get():
-          base_mode_ref = {3.8: [0.3, "LB28-480-I3-", "", 30720], 4.5: [0.5, "LB28-560-I3-", "", 35840], 5.6: [0.5, "LB28-700-I3-", "", 44800], 6.4: [0.5, "LB28-800-I3-", "", 51200], 8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 12.8: [1, "LB28-1600-I3-", "", 102400], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 25.6:[2, "LB28-3200-I3-", "", 204800], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 38.4: [1, "LB28-4800-I3-", "", 307200], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 51.2: [2, "LB28-6400-I3-", "", 409600], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
-        elif self.osmod.form_gui.window['cb_enable_beacon_mode'].get():
-          base_mode_ref = {3.8: [0.3, "LB28-480-I3-", "", 30720], 4.5: [0.5, "LB28-560-I3-", "", 35840], 5.6: [0.5, "LB28-700-I3-", "", 44800], 6.4: [0.5, "LB28-800-I3-", "", 51200], 8.7: [0.5, "LB28-700-I3-", "-VC", 70000], 10: [1, "LB28-800-I3-", "-VCE", 80000], 12.8: [1, "LB28-1600-I3-", "", 102400], 15: [1, "LB28-1200-I3-", "-VCE", 120000], 20: [2, "LB28-1600-I3-", "-VCE", 160000], 25.6:[2, "LB28-3200-I3-", "", 204800], 30: [2, "LB28-2400-I3-", "-VCE", 240000], 38.4: [1, "LB28-4800-I3-", "", 307200], 40: [1, "LB28-3200-I3-", "-VCE", 320000], 51.2: [2, "LB28-6400-I3-", "", 409600], 60: [2, "LB28-4800-I3-", "-VCE", 480000], 80: [2, "LB28-6400-I3-", "-VCE", 640000]}
+        #if signal_mode_type == "":
+        #  ignore = True
+
 
         mode_name = ""
         self.debug.info_message("signal_length_seconds: " + str(signal_length_seconds))
@@ -3336,6 +3401,10 @@ class ModemCoreUtils(object):
         median_magnitude = np.median(strongest_magnitudes)
         self.debug.info_message("TEST median_magnitude: " + str(median_magnitude))
         magnitude_trigger = median_magnitude / 150.0
+
+        #magnitude_trigger = (magnitude_trigger * 10.0) / self.osmod.getDetectSensitivity()
+        magnitude_trigger = (magnitude_trigger * 2.5) / self.osmod.getDetectSensitivity()
+
         self.debug.info_message("TEST magnitude_trigger: " + str(magnitude_trigger))
 
 
@@ -3362,7 +3431,7 @@ class ModemCoreUtils(object):
             if current_magnitude > magnitude_trigger:
               signal_end_counter = 0
               signal_start_counter = signal_start_counter + 1
-              self.debug.info_message("signal_start_counter: " + str(signal_start_counter))
+              #self.debug.info_message("signal_start_counter: " + str(signal_start_counter))
 
               if signal_start_counter > 20:
                 signal_start_confirmed = True
@@ -3384,7 +3453,7 @@ class ModemCoreUtils(object):
 
                 if dict_signal_complete[center_frequency] == False and signal_start_confirmed:
                   dict_signal_end[center_frequency] = signal_scan / upconvert_factor
-                  self.debug.info_message("found signal end 1")
+                  #self.debug.info_message("found signal end 1")
             else:
 
               signal_start_counter = 0
@@ -3425,14 +3494,18 @@ class ModemCoreUtils(object):
 
         mode_name, ignore_it, ideal = getModeNameFromSignalLength(self.osmod.center_frequency, current_signal_length, signal_start, signal_end)
 
-        self.osmod.form_gui.window['text_input_detected_mode'].update(mode_name)
+        #self.osmod.form_gui.window['text_input_detected_mode'].update(mode_name)
 
         self.debug.info_message("dict_signal_candidates: " + str(dict_signal_candidates))
 
         self.osmod.form_gui.window['text_input_detected_block_start'].update(str(signal_start) + "," + str(current_signal_length))
 
-
         if ideal == 0 or self.osmod.getCurrentMode().split('-I3-')[0] != mode_name.split('-I3-')[0]:
+          if self.osmod.form_gui.window['cb_enable_squelch_rx_processing'].get():
+            self.osmod.form_gui.window['text_input_detected_mode'].update(self.osmod.getCurrentMode())
+          else:
+            self.osmod.form_gui.window['text_input_detected_mode'].update(mode_name)
+
           if self.osmod.resample_params[0] == ocn.RESAMPLE_AVAILABLE and self.osmod.resample_params[3] != 0:
             ideal = self.osmod.resample_params[3]
             modified_signal_1 = self.setExactMsglen(data, signal_start, ideal)
@@ -3442,6 +3515,7 @@ class ModemCoreUtils(object):
             self.debug.info_message("adjusted signal length at 5: ")
             return data[signal_start:signal_end], dict_signal_candidates
         else:
+          self.osmod.form_gui.window['text_input_detected_mode'].update(mode_name)
           modified_signal_1 = self.setExactMsglen(data, signal_start, ideal)
           self.debug.info_message("adjusted signal length at 6: ")
           return modified_signal_1, dict_signal_candidates
@@ -3768,51 +3842,82 @@ class ModemCoreUtils(object):
     try:
       sequence_identifier = "0123456789abcdefghijklmnopqrstuvwxyz"
       protected_string = ''
+      original_message = message_text
 
       crc_fragment_size = int(self.osmod.form_gui.window['in_crc_fragment_size'].get())
-
       addCallsignEOM = self.osmod.form_gui.window['cb_enable_eom_callsign'].get()
-      #addCallsignEOM = True
       callsign = self.getTranslatedCallsign()
       callsign_len = len(callsign)
 
       if truncate_to_max_msglength:
         if addCallsignEOM:
           num_fragments = (max_message_length - num_rotation_chars) // (crc_fragment_size + 4)
+          self.debug.info_message("num_fragments: " + str(num_fragments))
           remainder = (max_message_length - ((num_fragments * (crc_fragment_size + 4)) + num_rotation_chars)) - 4 - 3
           remainder = max(remainder, 0)
+          self.debug.info_message("remainder: " + str(remainder))
           additional_chars = (num_fragments * 4) + num_rotation_chars + callsign_len
+          self.debug.info_message("additional_chars: " + str(additional_chars))
           if remainder > 0:
             additional_chars = additional_chars + 4
           message_text = message_text[0: max_message_length - additional_chars - 3] + callsign
-          self.debug.info_message("addCallsignEOM: ")
           self.debug.info_message("message_text: " + str(message_text))
+
+
+          unprocessed_message_text = original_message[max_message_length - additional_chars - 3:]
+          self.debug.info_message("unprocessed_message_text: " + str(unprocessed_message_text))
+          if self.osmod.getTimeSyncMultiSection():
+            if len(unprocessed_message_text) > 0:
+              message_text = original_message[0: max_message_length - additional_chars - 3 + callsign_len]
+              self.debug.info_message("message_text: " + str(message_text))
+              unprocessed_message_text = original_message[max_message_length - additional_chars - 3 + callsign_len:]
+              self.debug.info_message("unprocessed_message_text: " + str(unprocessed_message_text))
+              if unprocessed_message_text != "":
+                self.osmod.setTxTimeSyncRemainder(unprocessed_message_text)
+              else:
+                self.osmod.setTxTimeSyncRemainder(" ")
+            elif self.osmod.getTxTimeSyncRemainder() == " ":
+              self.osmod.setTxTimeSyncRemainder("")
+          
 
         else:
           num_fragments = (max_message_length - num_rotation_chars) // (crc_fragment_size + 4)
           remainder = (max_message_length - ((num_fragments * (crc_fragment_size + 4)) + num_rotation_chars)) - 4 - 3
           remainder = max(remainder, 0)
+
+          unprocessed_message_text = message_text[(num_fragments * crc_fragment_size) + remainder:]
+          self.osmod.setTxTimeSyncRemainder(unprocessed_message_text)
+          self.debug.info_message("unprocessed message text: " + str(unprocessed_message_text))
+
       else:
         num_fragments = len(message_text) // crc_fragment_size
         remainder = len(message_text) - (num_fragments * crc_fragment_size)
       self.debug.info_message("remainder: " + str(remainder))
 
+      self.debug.info_message("num_fragments: " + str(num_fragments))
+
       for frag_count in range(0, num_fragments):
-        frag_string = '|' + sequence_identifier[frag_count] + message_text[frag_count * crc_fragment_size:(frag_count+1) * crc_fragment_size]
-        checksum = self.calcFragmentCRC(frag_string)
-        protected_string = protected_string + frag_string + checksum
-        self.debug.info_message("frag_string: " + str(frag_string))
+        if message_text[frag_count * crc_fragment_size:(frag_count+1) * crc_fragment_size] != "":
+          frag_string = '|' + sequence_identifier[frag_count] + message_text[frag_count * crc_fragment_size:(frag_count+1) * crc_fragment_size]
+          checksum = self.calcFragmentCRC(frag_string)
+          protected_string = protected_string + frag_string + checksum
+          self.debug.info_message("frag_string: " + str(frag_string))
 
       self.debug.info_message("processing remainder...")
 
       if remainder > 0:
         remainder_location = num_fragments * crc_fragment_size
-        frag_string = '|' + sequence_identifier[num_fragments] + message_text[remainder_location:remainder_location + remainder]
-        checksum = self.calcFragmentCRC(frag_string)
-        protected_string = protected_string + frag_string + checksum + '|||'
-        self.debug.info_message("frag_string: " + str(frag_string))
+        self.debug.info_message("message_text[remainder_location:remainder_location + remainder]: " + str(message_text[remainder_location:remainder_location + remainder]))
+        if message_text[remainder_location:remainder_location + remainder] != "":
+          frag_string = '|' + sequence_identifier[num_fragments] + message_text[remainder_location:remainder_location + remainder]
+          checksum = self.calcFragmentCRC(frag_string)
+          protected_string = protected_string + frag_string + checksum + '|||'
+          self.debug.info_message("frag_string: " + str(frag_string))
+        else:
+          protected_string = protected_string + '|||'
 
       self.debug.info_message("protected_string: " + str(protected_string))
+      self.debug.info_message("len(protected_string): " + str(len(protected_string)))
 
     except:
       self.debug.error_message("Exception in protectMessage: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
@@ -3958,7 +4063,7 @@ class ModemCoreUtils(object):
     try:
       callsign = self.osmod.form_gui.window['in_station_callsign'].get()
 
-      return ' =i' + callsign.lower()
+      return ' =i' + callsign.lower() + " "
 
     except:
       self.debug.error_message("Exception in getTranslatedCallsign: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))

@@ -95,6 +95,8 @@ class OsmodSonic(object):
         self.t1_decoder = threading.Thread(target=self.kernelLoop, args=(window, values, form_gui, ))
         self.t1_decoder.start()
         self.kernel_thread_initialized = True
+        self.osmod.startTimer('init')
+
     except:
       sys.stdout.write("Exception in send_threaded: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
 
