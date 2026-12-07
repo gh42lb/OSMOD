@@ -204,7 +204,7 @@ class PersistentData(object):
       self.has_rotation_table = False
       self.osmod.form_gui.window['cb_override_extrapolate'].update(disabled = True)
       self.osmod.form_gui.window['cb_override_extrapolate'].update(False)
-      self.debug.error_message("Exception in readRotationTablesFromFile: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+      self.debug.info_message("no extrapolation file - disabling extrapolate for mode - readRotationTablesFromFile: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
       return {}
 
 

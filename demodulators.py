@@ -1088,17 +1088,19 @@ class DemodulatorPSK(ModemCoreUtils):
         offset = (predominant_value * 6) + (num_segments * segment_length * 6) + 6 # skip over the separator
         sub_binary_string_message = binary_string[offset: offset + (segment_length * 6) - 6]
         self.debug.info_message("sub_binary_string_message : " + str(sub_binary_string_message) )
-        sub_binary_array_pre_fec = np.fromstring(sub_binary_string_message, 'u1') - ord('0')
-        sub_binary_array_post_fec = self.osmod.fec.decodeFEC(sub_binary_array_pre_fec)
-        binary_array_post_fec = np.append(binary_array_post_fec, separator_binary) # add the separator
 
-        segment_number_index = self.b64_indexfromchar_dict[str(num_segments)]
-        segment_number_binary_string = format(segment_number_index, "06b")[0:6]
-        segment_number_binary = np.fromstring(segment_number_binary_string, 'u1') - ord('0')
-        self.debug.info_message("segment_number_binary : " + str(segment_number_binary) )
-        binary_array_post_fec = np.append(binary_array_post_fec, segment_number_binary) # add the segment_number__binary
+        if sub_binary_string_message != '':
+          sub_binary_array_pre_fec = np.fromstring(sub_binary_string_message, 'u1') - ord('0')
+          sub_binary_array_post_fec = self.osmod.fec.decodeFEC(sub_binary_array_pre_fec)
+          binary_array_post_fec = np.append(binary_array_post_fec, separator_binary) # add the separator
 
-        binary_array_post_fec = np.append(binary_array_post_fec, sub_binary_array_post_fec)
+          segment_number_index = self.b64_indexfromchar_dict[str(num_segments)]
+          segment_number_binary_string = format(segment_number_index, "06b")[0:6]
+          segment_number_binary = np.fromstring(segment_number_binary_string, 'u1') - ord('0')
+          self.debug.info_message("segment_number_binary : " + str(segment_number_binary) )
+          binary_array_post_fec = np.append(binary_array_post_fec, segment_number_binary) # add the segment_number__binary
+
+          binary_array_post_fec = np.append(binary_array_post_fec, sub_binary_array_post_fec)
 
 
 

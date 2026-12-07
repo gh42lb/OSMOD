@@ -173,24 +173,23 @@ LB28-204800-2048-2-15-I,LB28-2048-2-15-I,LB28-2048-2-10-I'.split(',')
     """ TEST """
     #combo_modem_prod_modes  = 'LB28-400-I3,LB28-400-I3-FC10,LB28-800-I3,LB28-800-I3-FC10,LB28-800-I3-FC10-VFEC,LB28-800-I3-HFM,LB28-1600-I3,LB28-1600-I3-FC10,LB28-1600-I3-FC10-VFEC,LB28-1600-I3-FC10-LFEC,LB28-1600-I3-FC15,LB28-1600-I3-FC20,LB28-1600-I3-FC25,LB28-1600-I3-FC40,LB28-1600-I3-FC50,LB28-1600-I3-FC80,LB28-1600-I3-FC100,LB28-1600-I3-VFEC,LB28-3200-I3,LB28-3200-I3-FC10,LB28-3200-I3-FC40,LB28-3200-I3-FC50,LB28-3200-I3-FC40-VFEC,LB28-3200-I3-FC40-LFEC,LB28-3200-I3-FC10-VFEC,LB28-3200-I3-FC10-LFEC,LB28-3200-I3-VFEC,LB28-6400-I3,LB28-6400-I3-FC1,LB28-6400-I3-FC2,LB28-6400-I3-FC3,LB28-6400-I3-FC4,LB28-6400-I3-FC5,LB28-6400-I3-FC10,LB28-6400-I3-FC15,LB28-6400-I3-FC40,LB28-6400-I3-FC50,LB28-6400-I3-FC10-VFEC,LB28-6400-I3-DP,LB28-12800-I3,LB28-12800-I3-FC10,LB28-12800-I3-FC40,LB28-12800-I3-FC10-VFEC,LB28-25600-I3,LB28-25600-I3-FC10,LB28-25600-I3-FC40,LB28-51200-I3-FC40'.split(',')
     """ LIVE """
-    combo_modem_prod_modes  = 'LB28-240-I3-FF50-48K,LB28-300-I3-FF50-48K,LB28-360-I3-FF50-48K,LB28-420-I3-FF38-48K,LB28-480-I3-FF25,LB28-480-I3-FF38,LB28-480-I3-FF38-HFM4,LB28-560-I3-FF35,LB28-560-I3-FF38,LB28-560-I3-FF40,LB28-560-I3-FF42,LB28-560-I3-FF42-VC,LB28-600-I3-FF25,LB28-600-I3-FC38,LB28-600-I3-FF38,LB28-600-I3-FF38-HFM4,LB28-600-I3-FF38-VC,LB28-700-I3-FF20,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF20,LB28-800-I3-FF20-VC,LB28-800-I3-FF20-HFM4,LB28-800-I3-FF25,LB28-800-I3-FF25-VC,LB28-800-I3-FF25-VCE,LB28-800-I3-FF25-HFM4,LB28-800-I3-FF38,LB28-800-I3-FF38-HFM4,LB28-800-I3-FF38-VC,LB28-960-I3-FF25,LB28-960-I3-FF25-HFM4,LB28-1200-I3-FF25,LB28-1200-I3-FF25-HFM4,LB28-1200-I3-FC38,LB28-1200-I3-FC38-VC,LB28-1200-I3-FF40,LB28-1200-I3-FF40-VC,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FC10,LB28-1600-I3-FC20,LB28-1600-I3-FF25,LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VC,LB28-1600-I3-FF40-VCE,LB28-1600-I3-FF50,LB28-1600-I3-FF50-VCE,LB28-1800-I3-FC38,LB28-1800-I3-FC38-VC,LB28-1800-I3-FC38-VCE,LB28-2400-I3-FC38,LB28-2400-I3-FC38-VCE,LB28-2400-I3-FF40,LB28-2400-I3-FF40-VC,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FC10,LB28-3200-I3-FF10,LB28-3200-I3-FC16,LB28-3200-I3-FF16,LB28-3200-I3-FC20,LB28-3200-I3-FC25,LB28-3200-I3-FF25,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FC40,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VC,LB28-3200-I3-FF40-VCE,LB28-3200-I3-FC50,LB28-4800-I3-FF25,LB28-4800-I3-FF40,LB28-4800-I3-FF40-VC,LB28-4800-I3-FF40-VCE,LB28-6400-I3,LB28-6400-I3-FC10,LB28-6400-I3-FC16,LB28-6400-I3-FC20,LB28-6400-I3-FC25,LB28-6400-I3-FC25-CE,LB28-6400-I3-FC25-VCE,LB28-6400-I3-FC40,LB28-6400-I3-FF40,LB28-6400-I3-FF40-VC,LB28-6400-I3-FF40-VCE,LB28-6400-I3-FC50,LB28-12800-I3,LB28-12800-I3-FC5,LB28-12800-I3-FC10,LB28-12800-I3-FC20,LB28-12800-I3-FC40,LB28-12800-I3-FF40,LB28-25600-I3-FC5,LB28-25600-I3-FC10,LB28-25600-I3-FC20,LB28-25600-I3-FC40,LB28-25600-I3-FF40,LB28-51200-I3-FF40,LB28-102400-I3-FF40,LB28-204800-I3-FF40'.split(',')
+    combo_modem_prod_modes  = 'LB28-240-I3-FF50-48K,LB28-300-I3-FF50-48K,LB28-360-I3-FF50-48K,LB28-420-I3-FF38-48K,LB28-480-I3-FF25,LB28-480-I3-FF38,LB28-480-I3-FF38-VC,LB28-480-I3-FF38-HFM4,LB28-560-I3-FF35,LB28-560-I3-FF38,LB28-560-I3-FF40,LB28-560-I3-FF42,LB28-560-I3-FF42-VC,LB28-600-I3-FF25,LB28-600-I3-FC38,LB28-600-I3-FF38,LB28-600-I3-FF38-HFM4,LB28-600-I3-FF38-VC,LB28-700-I3-FF20,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF20,LB28-800-I3-FF20-VC,LB28-800-I3-FF20-HFM4,LB28-800-I3-FF25,LB28-800-I3-FF25-VC,LB28-800-I3-FF25-VCE,LB28-800-I3-FF25-HFM4,LB28-800-I3-FF38,LB28-800-I3-FF38-HFM4,LB28-800-I3-FF38-VC,LB28-960-I3-FF25,LB28-960-I3-FF25-HFM4,LB28-1200-I3-FF25,LB28-1200-I3-FF25-HFM4,LB28-1200-I3-FC38,LB28-1200-I3-FC38-VC,LB28-1200-I3-FF40,LB28-1200-I3-FF40-VC,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FC10,LB28-1600-I3-FC20,LB28-1600-I3-FF25,LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VC,LB28-1600-I3-FF40-VCE,LB28-1600-I3-FF50,LB28-1600-I3-FF50-VCE,LB28-1800-I3-FC38,LB28-1800-I3-FC38-VC,LB28-1800-I3-FC38-VCE,LB28-2400-I3-FC38,LB28-2400-I3-FC38-VCE,LB28-2400-I3-FF40,LB28-2400-I3-FF40-VC,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FC10,LB28-3200-I3-FF10,LB28-3200-I3-FC16,LB28-3200-I3-FF16,LB28-3200-I3-FC20,LB28-3200-I3-FC25,LB28-3200-I3-FF25,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FC40,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VC,LB28-3200-I3-FF40-VCE,LB28-3200-I3-FC50,LB28-4800-I3-FF25,LB28-4800-I3-FF40,LB28-4800-I3-FF40-VC,LB28-4800-I3-FF40-VCE,LB28-6400-I3,LB28-6400-I3-FC10,LB28-6400-I3-FC16,LB28-6400-I3-FC20,LB28-6400-I3-FC25,LB28-6400-I3-FC25-CE,LB28-6400-I3-FC25-VCE,LB28-6400-I3-FC40,LB28-6400-I3-FF40,LB28-6400-I3-FF40-VC,LB28-6400-I3-FF40-VCE,LB28-6400-I3-FC50,LB28-12800-I3,LB28-12800-I3-FC5,LB28-12800-I3-FC10,LB28-12800-I3-FC20,LB28-12800-I3-FC40,LB28-12800-I3-FF40,LB28-25600-I3-FC5,LB28-25600-I3-FC10,LB28-25600-I3-FC20,LB28-25600-I3-FC40,LB28-25600-I3-FF40,LB28-51200-I3-FF40,LB28-102400-I3-FF40,LB28-204800-I3-FF40'.split(',')
 
-    #base_mode_ref = {3: [0, "LB28-480-I3-", ""], 4: [0, "LB28-560-I3-", ""], 5: [0, "LB28-700-I3-", ""], 6: [0, "LB28-800-I3-", ""], 8: [0, "LB28-700-I3-", "-VC"], 9: [0, "LB28-800-I3-", "-VCE"], 12: [1, "LB28-1600-I3-", ""], 14: [1, "LB28-1200-I3-", "-VCE"], 19: [1, "LB28-1600-I3-", "-VCE"], 25:[1, "LB28-3200-I3-", ""], 29: [2, "LB28-2400-I3-", "-VCE"], 37: [1, "LB28-4800-I3-", ""], 39: [1, "LB28-3200-I3-", "-VCE"], 51: [1, "LB28-6400-I3-", ""], 59: [1, "LB28-4800-I3-", "-VCE"], 79: [1, "LB28-6400-I3-", "-VCE"]}
+    self.combo_modem_prod_modes_squelch_NonCRC    = 'LB28-240-I3-FF50-48K,LB28-300-I3-FF50-48K,LB28-360-I3-FF50-48K,LB28-420-I3-FF38-48K,LB28-480-I3-FF25,LB28-480-I3-FF38,LB28-480-I3-FF38-HFM4,LB28-560-I3-FF35,LB28-560-I3-FF38,LB28-560-I3-FF40,LB28-560-I3-FF42,LB28-600-I3-FF25,LB28-600-I3-FC38,LB28-600-I3-FF38,LB28-600-I3-FF38-HFM4,LB28-700-I3-FF20,LB28-700-I3-FF38,LB28-800-I3-FF20,LB28-800-I3-FF20-HFM4,LB28-800-I3-FF25,LB28-800-I3-FF25-HFM4,LB28-800-I3-FF38,LB28-800-I3-FF38-HFM4,LB28-960-I3-FF25,LB28-960-I3-FF25-HFM4,LB28-1200-I3-FF25,LB28-1200-I3-FF25-HFM4,LB28-1200-I3-FC38,LB28-1200-I3-FF40,LB28-1600-I3-FC10,LB28-1600-I3-FC20,LB28-1600-I3-FF25,LB28-1600-I3-FF40,LB28-1600-I3-FF50,LB28-1800-I3-FC38,LB28-2400-I3-FC38,LB28-2400-I3-FF40,LB28-3200-I3-FC10,LB28-3200-I3-FF10,LB28-3200-I3-FC16,LB28-3200-I3-FF16,LB28-3200-I3-FC20,LB28-3200-I3-FC25,LB28-3200-I3-FF25,LB28-3200-I3-FC40,LB28-3200-I3-FF40,LB28-3200-I3-FC50,LB28-4800-I3-FF25,LB28-4800-I3-FF40,LB28-6400-I3,LB28-6400-I3-FC10,LB28-6400-I3-FC16,LB28-6400-I3-FC20,LB28-6400-I3-FC25,LB28-6400-I3-FC40,LB28-6400-I3-FF40,LB28-6400-I3-FC50,LB28-12800-I3,LB28-12800-I3-FC5,LB28-12800-I3-FC10,LB28-12800-I3-FC20,LB28-12800-I3-FC40,LB28-12800-I3-FF40,LB28-25600-I3-FC5,LB28-25600-I3-FC10,LB28-25600-I3-FC20,LB28-25600-I3-FC40,LB28-25600-I3-FF40,LB28-51200-I3-FF40,LB28-102400-I3-FF40,LB28-204800-I3-FF40'.split(',')
+    self.combo_modem_prod_modes_squelch_VC   = 'LB28-480-I3-FF38-VC,LB28-560-I3-FF42-VC,LB28-600-I3-FF38-VC,LB28-700-I3-FF38-VC,LB28-800-I3-FF20-VC,LB28-800-I3-FF25-VC,LB28-800-I3-FF38-VC,LB28-1200-I3-FC38-VC,LB28-1200-I3-FF40-VC,LB28-1600-I3-FF40-VC,LB28-1800-I3-FC38-VC,LB28-2400-I3-FF40-VC,LB28-3200-I3-FF40-VC,LB28-4800-I3-FF40-VC,LB28-6400-I3-FF40-VC,'.split(',')
+    self.combo_modem_prod_modes_squelch_VCE  = 'LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40-VCE,LB28-1600-I3-FF50-VCE,LB28-1800-I3-FC38-VCE,LB28-2400-I3-FC38-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40-VCE,LB28-6400-I3-FC25-VCE,LB28-6400-I3-FF40-VCE,'.split(',')
 
-    #self.combo_modem_prod_modes_rx_sync_20_sec    = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40'.split(',')
+    self.combo_modem_prod_modes_rx_sync_VC        = 'LB28-700-I3-FF38-VC,LB28-800-I3-FF25-VC,LB28-1200-I3-FF40-VC,LB28-1600-I3-FF40-VC,LB28-2400-I3-FF40-VC,LB28-3200-I3-FF40-VC,LB28-4800-I3-FF40-VC,LB28-6400-I3-FF40-VC'.split(',')
+    self.combo_modem_prod_modes_rx_sync_VCE       = 'LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40-VCE,LB28-6400-I3-FF40-VCE'.split(',')
     self.combo_modem_prod_modes_rx_sync_20_sec    = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE'.split(',')
-    #self.combo_modem_prod_modes_rx_sync_30_sec    = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE'.split(',')
     self.combo_modem_prod_modes_rx_sync_30_sec    = 'LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE'.split(',')
-    #self.combo_modem_prod_modes_rx_sync_1_min     = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40'.split(',')
     self.combo_modem_prod_modes_rx_sync_1_min     = 'LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40'.split(',')
     self.combo_modem_prod_modes_rx_sync_2_min     = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40,LB28-4800-I3-FF40-VCE,LB28-6400-I3-FF40,LB28-6400-I3-FF40-VCE'.split(',')
 
-    #self.combo_modem_prod_modes_rx_sync_20_sec    = 'LB28-600-I3-FF25,LB28-600-I3-FF25-HFM4,LB28-600-I3-FC38,LB28-600-I3-FF38,LB28-600-I3-FF38-HFM4,LB28-600-I3-FF38-VC,LB28-700-I3-FF20,LB28-700-I3-FF20-HFM4,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF20,LB28-800-I3-FF20-HFM4,LB28-800-I3-FF25,LB28-800-I3-FF25-HFM4,LB28-800-I3-FF38,LB28-800-I3-FF38-HFM4,LB28-800-I3-FF38-VC,LB28-960-I3-FF25,LB28-960-I3-FF25-HFM4,LB28-1200-I3-FF25,LB28-1200-I3-FF25-HFM4,LB28-1200-I3-FC38,LB28-1200-I3-FC38-VC,LB28-1200-I3-FF40'.split(',')
-    #self.combo_modem_prod_modes_rx_sync_30_sec    = 'LB28-600-I3-FF25,LB28-600-I3-FF25-HFM4,LB28-600-I3-FC38,LB28-600-I3-FF38,LB28-600-I3-FF38-HFM4,LB28-600-I3-FF38-VC,LB28-700-I3-FF20,LB28-700-I3-FF20-HFM4,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF20,LB28-800-I3-FF20-HFM4,LB28-800-I3-FF25,LB28-800-I3-FF25-HFM4,LB28-800-I3-FF38,LB28-800-I3-FF38-HFM4,LB28-800-I3-FF38-VC,LB28-960-I3-FF25,LB28-960-I3-FF25-HFM4,LB28-1200-I3-FF25,LB28-1200-I3-FF25-HFM4,LB28-1200-I3-FC38,LB28-1200-I3-FC38-VC,LB28-1200-I3-FF40,LB28-1600-I3-FC10,LB28-1600-I3-FC20,LB28-1600-I3-FF25,LB28-1600-I3-FF40,LB28-1600-I3-FF50,LB28-1800-I3-FC38'.split(',')
-    #self.combo_modem_prod_modes_rx_sync_1_min     = 'LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FC38,LB28-2400-I3-FC38-VCE,LB28-3200-I3-FC10,LB28-3200-I3-FF10,LB28-3200-I3-FC16,LB28-3200-I3-FF16,LB28-3200-I3-FC20,LB28-3200-I3-FC25,LB28-3200-I3-FF25,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FC40,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-3200-I3-FC50,LB28-4800-I3-FF25,LB28-6400-I3,LB28-6400-I3-FC10,LB28-6400-I3-FC16,LB28-6400-I3-FC20,LB28-6400-I3-FC25,LB28-6400-I3-FC25-CE,LB28-6400-I3-FC40,LB28-6400-I3-FF40,LB28-6400-I3-FC50'.split(',')
+    #self.combo_modem_prod_modes_beacon_1_minute   = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40'.split(',')
 
-    #self.combo_modem_prod_modes_beacon_1_minute   = 'LB28-600-I3-FF25,LB28-600-I3-FF25-HFM4,LB28-600-I3-FC38,LB28-600-I3-FF38,LB28-600-I3-FF38-HFM4,LB28-600-I3-FF38-VC,LB28-700-I3-FF20,LB28-700-I3-FF20-HFM4,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF20,LB28-800-I3-FF20-HFM4,LB28-800-I3-FF25,LB28-800-I3-FF25-HFM4,LB28-800-I3-FF38,LB28-800-I3-FF38-HFM4,LB28-800-I3-FF38-VC,LB28-960-I3-FF25,LB28-960-I3-FF25-HFM4,LB28-1200-I3-FF25,LB28-1200-I3-FF25-HFM4,LB28-1200-I3-FC38,LB28-1200-I3-FC38-VC,LB28-1200-I3-FF40,LB28-1600-I3-FC10,LB28-1600-I3-FC20,LB28-1600-I3-FF25,LB28-1600-I3-FF40,LB28-1600-I3-FF50,LB28-1800-I3-FC38'.split(',')
-    self.combo_modem_prod_modes_beacon_1_minute   = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40'.split(',')
+    self.combo_modem_prod_modes_beacon_VC         = 'LB28-700-I3-FF38-VC,LB28-800-I3-FF25-VC,LB28-1200-I3-FF40-VC,LB28-1600-I3-FF40-VC,LB28-2400-I3-FF40-VC,LB28-3200-I3-FF40-VC'.split(',')
+    self.combo_modem_prod_modes_beacon_VCE        = 'LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40-VCE'.split(',')
     self.combo_modem_prod_modes_beacon_5_minutes  = 'LB28-480-I3-FF25,LB28-560-I3-FF42,LB28-700-I3-FF38,LB28-700-I3-FF38-VC,LB28-800-I3-FF25,LB28-800-I3-FF25-VCE,LB28-1200-I3-FF40-VCE,LB28-1600-I3-FF40,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FF40-VCE,LB28-3200-I3-FF40,LB28-3200-I3-FF40-VCE,LB28-4800-I3-FF40'.split(',')
     self.combo_modem_prod_modes_beacon_10_minutes = 'LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FC38-VCE,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FF40-VCE,LB28-6400-I3-FC25-VCE'.split(',')
     self.combo_modem_prod_modes_beacon_15_minutes = 'LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FC38-VCE,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FF40-VCE,LB28-6400-I3-FC25-VCE'.split(',')
@@ -199,17 +198,16 @@ LB28-204800-2048-2-15-I,LB28-2048-2-15-I,LB28-2048-2-10-I'.split(',')
     self.combo_modem_prod_modes_beacon_1_hour     = 'LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FC38-VCE,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FF40-VCE,LB28-6400-I3-FC25-VCE'.split(',')
     self.combo_modem_prod_modes_beacon_2_hours    = 'LB28-1600-I3-FF25-VCE,LB28-1600-I3-FF40-VCE,LB28-2400-I3-FC38-VCE,LB28-3200-I3-FF25-VCE,LB28-3200-I3-FF40-VCE,LB28-6400-I3-FC25-VCE'.split(',')
 
-    #self.combo_modem_prod_modes_beacon_30_minutes = 'LB28-6400-I3,LB28-12800-I3,LB28-25600-I3'.split(',')
-    #self.combo_modem_prod_modes_beacon_1_hour     = 'LB28-6400-I3,LB28-12800-I3,LB28-25600-I3'.split(',')
+
 
 
     self.combo_modem_prod_modes = combo_modem_prod_modes
 
-    self.combo_modem_prod_modes_15_seconds = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
-    self.combo_modem_prod_modes_30_seconds = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
-    self.combo_modem_prod_modes_1_minute   = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
-    self.combo_modem_prod_modes_2_minutes  = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
-    self.combo_modem_prod_modes_4_minutes  = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
+    #self.combo_modem_prod_modes_15_seconds = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
+    #self.combo_modem_prod_modes_30_seconds = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
+    #self.combo_modem_prod_modes_1_minute   = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
+    #self.combo_modem_prod_modes_2_minutes  = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
+    #self.combo_modem_prod_modes_4_minutes  = 'LB28-1600-I3,LB28-1600-I3E,LB28-1600-I3-FEC,LB28-1600-I3E-FEC,LB28-3200-I3'.split(',')
 
 
     combo_timing_choices = '15 Seconds,30 Seconds,1 Minute,2 Minutes,4 Minutes'.split(',')
@@ -272,7 +270,7 @@ Pattern 44,Pattern 45,Pattern 46,Pattern 47,Pattern 48,Pattern 49,Pattern 50'.sp
 
     combo_re_decode_selector = '0,1,2,3,4,5,6,7,8'.split(',')
 
-    combo_crc_filter_types = 'Non-CRC,VC Only,VCE Only'.split(',')
+    combo_crc_filter_types = 'Non-CRC,CRC,VC,VCE'.split(',')
 
     #combo_searchspan_selector = 'Off,+- 50 Hz,+- 100 Hz,+- 250 Hz,+- 500 Hz,2500 Hz'.split(',')
     combo_searchspan_selector = 'Off,+- 50 Hz,+- 100 Hz'.split(',')
@@ -372,7 +370,7 @@ Pattern 44,Pattern 45,Pattern 46,Pattern 47,Pattern 48,Pattern 49,Pattern 50'.sp
 
 
     about_text = '\n\
-                      OSMOD de WH6GGO v0.4.3 Alpha - Open Source Modem Test and Reference Platform for LB28 Modulation.  \n\
+                      OSMOD de WH6GGO v0.4.4 Alpha - Open Source Modem Test and Reference Platform for LB28 Modulation.  \n\
 \n\
 \n\
 \n\
@@ -946,9 +944,9 @@ SOFTWARE.\n\
                         ], size=(110, 60)),
 
                         sg.Frame('CRC Filter', [
-                            [sg.CBox('Enable', key='cb_enable_crc_filter', default=False )],
+                            [sg.CBox('Enable', key='cb_enable_crc_filter', default=False, enable_events = True )],
 
-                            [sg.Combo(combo_crc_filter_types, key='combo_crc_filter_types', size=(10, 1), font=("Helvetica", 10), default_value=combo_crc_filter_types[1], enable_events=True, visible=True)],
+                            [sg.Combo(combo_crc_filter_types, key='combo_crc_filter_types', size=(10, 1), font=("Helvetica", 10), default_value=combo_crc_filter_types[2], enable_events=True, visible=True)],
 
                         ], size=(110, 60)),
 
@@ -973,7 +971,7 @@ SOFTWARE.\n\
                             #sg.Text('Beacon Type:', size=(15, 1) ) ,
                             sg.Combo(combo_beacon_type, default_value=combo_beacon_type[0], key='option_beacon_type', size=(17, 1))],
 
-                           [sg.Text('Tx to Rx: ', size=(7, 1), font=("Helvetica", 12)),
+                           [#sg.Text('Tx to Rx: ', size=(7, 1), font=("Helvetica", 12)),
                             sg.Combo(combo_beacon_one_in_n, key='option_beacon_one_in_n', default_value=combo_beacon_one_in_n[0], enable_events=True, visible = False ),
                             sg.CBox('Randomized', key='cb_enable_beacon_seq_randomized', font=("Helvetica", 12), default=False, enable_events=True )],
                             #sg.CBox('1 in 20', key='cb_enable_beacon_one_in_ten', font=("Helvetica", 12), default=False, enable_events=True )],
@@ -983,10 +981,12 @@ SOFTWARE.\n\
 
 
                             sg.Frame('Time Sync Messages', [
-                               [sg.CBox('Enable', key='cb_enable_sync_rx_processing_timing', font=("Helvetica", 12), default=False, enable_events=True ),
+                               [sg.CBox('QSO', key='cb_enable_sync_rx_processing_timing', font=("Helvetica", 12), default=False, enable_events=True ),
                                 sg.Combo(combo_syncmsg_timer_interval, default_value=combo_syncmsg_timer_interval[0], key='option_syncmsg_timer_interval', size=(17, 1), enable_events=True)],
 
-                               [sg.CBox('Multi Frame', key='cb_enable_multi_section_message', font=("Helvetica", 12), default=False, enable_events=True, disabled = True )],
+                               [sg.CBox('Multi Frame', key='cb_enable_multi_section_message', font=("Helvetica", 12), default=False, enable_events=True, disabled = True ),
+
+                                sg.CBox('Net', key='cb_enable_osmod_net', font=("Helvetica", 12), default=False, enable_events=True, disabled = True )],
 
                                 #sg.Slider(range=(-1, 1),size=(15, 25),  default_value = 0, orientation='h', resolution=0.1, expand_x = False, expand_y = False, enable_events = True, key='slider_listen_process_cycle')],
                                 #sg.Button('Send', size=(8, 1), key='btn_send_sync_message')],
@@ -995,9 +995,9 @@ SOFTWARE.\n\
 
                            ], size=(180, 70)),
 
-                           sg.Frame('Net', [
-                           [sg.CBox('Enable', key='cb_enable_osmod_net', font=("Helvetica", 12), default=False, enable_events=True )],
-                           ], size=(80, 70)),
+                           #sg.Frame('Net', [
+                           #[sg.CBox('Enable', key='cb_enable_osmod_net', font=("Helvetica", 12), default=False, enable_events=True )],
+                           #], size=(80, 70)),
 
 
                            sg.Frame('Freestyle Messages', [
@@ -1045,11 +1045,18 @@ SOFTWARE.\n\
 
 
                         [
+                            sg.Text('Queue: ', size=(6, 1), font=("Helvetica", 12)),
+                            sg.Text('', size=(140, 1), font=("Helvetica", 12), key='text_multi_frame_remainder' )],
+
+
+                        [
                             sg.MLine('', size=(120, 2), font=("Courier New Bold", 11), key='ml_txrx_sendtext', text_color='black', background_color='white', expand_y=False, disabled = False, enable_events = True), 
 
                             sg.CBox('EOM Callsign', key='cb_enable_eom_callsign', default=False ),
 
-                            sg.CBox('Queue', key='cb_time_sync_queue_msg', default=False , visible=True, enable_events = True)],
+                            sg.CBox('Queue', key='cb_time_sync_queue_msg', default=False , visible=True, enable_events = True, disabled = True)],
+
+
 
                             #sg.InputText('', key='ml_txrx_sendtext', size=(150, 1), font=("Courier New", 9), text_color='black', background_color='white', enable_events=True),
 
@@ -1061,28 +1068,33 @@ SOFTWARE.\n\
                           [
                            sg.Button('Rx - Listen', size=(11, 1), key='btn_8pskdecoder', visible=True),
                            sg.CBox('Continuous', key='cb_continuous_decode', default=True , visible=False, enable_events = True),
-                           sg.Button('Stop Rx', size=(11, 1), key='btn_stop8pskdecoder', visible=True),
+                           sg.Button('Stop Rx', size=(11, 1), key='btn_stop8pskdecoder', visible=False),
                            #sg.Button('init output stream', size=(18, 1), key='btn_init_ostream'),
                            #sg.Button('draw plot', size=(11, 1), key='btn_canvasdrawplotwaveform'),
                            #sg.Button('Tx / Rx', size=(11, 1), key='btn_txrx', visible=False),
                            sg.Button('TxRx 1', size=(6, 1), key='btn_txrx_c_code', visible=False),
+                           sg.Button('Tx / Rx', size=(8, 1), key='btn_txrx_c_code_2', visible=False),
 
-                           sg.Button('Tx / Rx', size=(8, 1), key='btn_txrx_c_code_2'),
+                           sg.Button('Tx - Send', size=(11, 1), key='btn_init_test', visible=True),
+                           sg.CBox('TX + RX', key='cb_send_tx_plus_rx', default=True, visible = True ),
 
-                           sg.Button('Tx Send', size=(8, 1), key='btn_init_test', visible=True),
-
-                           sg.Button('Stop Tx', size=(8, 1), key='btn_stop_tx', visible=True),
 
                            sg.CBox('Truncate - Pad', key='cb_truncate_to_max_msglength', default=True, visible = False ),
 
                            sg.Text('Msg Length: ', size=(13, 1), visible = False ) ,
                            sg.Combo(combo_modem_message_lengths, key='combo_max_message_length', size=(4, 1), font=("Helvetica", 10), default_value=combo_modem_message_lengths[2], enable_events=True, disabled=True, visible = False),
 
-                           sg.CBox('Preset', key='cb_use_preset_message', default=True ),
-
                            sg.CBox('CRC', key='cb_enable_crc', default=False, enable_events=True ),
 
                            sg.CBox('Extrapolate', key='cb_override_extrapolate', default=False ),
+
+                           sg.Text('                           '),
+
+                           sg.Button('Cancel', size=(11, 1), key='btn_stop_tx', visible=True),
+
+                           sg.Text('', expand_x = True),
+
+                           sg.CBox('Preset', key='cb_use_preset_message', default=True ),
 
 
                            #sg.Button('TEST', size=(5, 1), key='btn_testit'),
@@ -1200,7 +1212,7 @@ SOFTWARE.\n\
 
                           [sg.CBox('Enable Combination Decodes', key='cb_enable_combination_decodes', font=("Helvetica", 12), default=True, enable_events=True, visible=True )],
 
-                          [sg.Text('Max Combinations: ', size=(9, 1) ) ,
+                          [sg.Text('Max Combinations: ', size=(14, 1) ) ,
                            sg.InputText('10', key='in_decode_max_combinations', size=(24, 1), enable_events=True)],
 
                           #[sg.Text('Tx: ', size=(9, 1) ) ,
@@ -1312,7 +1324,7 @@ SOFTWARE.\n\
                             ]
 
 
-    self.window = sg.Window("OSMOD de WH6GGO v0.4.3 Alpha - Live Modem + Test and Reference Code for LB28 Modulation", self.layout_main_tabs, default_element_size=(40, 1), grab_anywhere=False, disable_close=True,  size=(1500, 930))                       
+    self.window = sg.Window("OSMOD de WH6GGO v0.4.4 Alpha - Live Modem + Test and Reference Code for LB28 Modulation", self.layout_main_tabs, default_element_size=(40, 1), grab_anywhere=False, disable_close=True,  size=(1500, 930))                       
 
     self.osmod.osmod_net.window = self.window
     self.osmod.osmod_net_view.window = self.window
@@ -1390,7 +1402,6 @@ class ReceiveControlsProc(object):
         delta = self.beacon_trigger_time - nowTimeUtc
         triggered, hours = displayDeltaTime(delta)
         if triggered:
-          #self.beacon_trigger_time = self.getNextTimeIncrementBeacon(window, values, form_gui)
 
           try:
             if form_gui.window['cb_enable_beacon_seq_randomized'].get():
@@ -1401,11 +1412,10 @@ class ReceiveControlsProc(object):
 
             if self.beacon_trigger_counter % self.beacon_modulo == self.seq_randomized:
               self.beacon_trigger_time = self.getNextTimeIncrementBeacon(window, values, form_gui)
-              kernel_action = ocn.KERNEL_TX_BEACON_GENERAL
-              form_gui.osmod.sonic.pushKernelQueue(kernel_action)
-              form_gui.osmod.sonic.send_threaded(window, values, form_gui)
+
+              form_gui.osmod.send_TX_TXRX_Beacon(window, values, form_gui)
+
             else:
-              #self.beacon_trigger_time = self.getNextTimeIncrementBeacon(window, values, form_gui)
               kernel_action = ocn.KERNEL_RX_BEACON
               form_gui.osmod.sonic.pushKernelQueue(kernel_action)
               form_gui.osmod.sonic.send_threaded(window, values, form_gui)
@@ -1426,21 +1436,28 @@ class ReceiveControlsProc(object):
             sys.stdout.write("getTimeSyncMultiSection(): " + str(form_gui.osmod.getTimeSyncMultiSection()) + "\n")
             sys.stdout.write("getTxTimeSyncRemainder(): " + str(form_gui.osmod.getTxTimeSyncRemainder()) + "\n")
 
-            #"""
             if form_gui.osmod.getTimeSyncMultiSection() and form_gui.osmod.getTxTimeSyncRemainder() != "": # multi section TX remainder has priority
-              self.sync_trigger_time = self.getNextTimeIncrementSync(window, values, form_gui)
-              kernel_action = ocn.KERNEL_TX_NOW
-              form_gui.osmod.sonic.pushKernelQueue(kernel_action)
-              form_gui.osmod.sonic.send_threaded(window, values, form_gui)
-            elif send_text.strip() != '' and form_gui.window['cb_time_sync_queue_msg'].get():
-            #"""
-            #if send_text.strip() != '' and form_gui.window['cb_time_sync_queue_msg'].get():
+              form_gui.window['text_multi_frame_remainder'].update(form_gui.osmod.getTxTimeSyncRemainder() + form_gui.osmod.modulation_object.getTranslatedCallsign())
 
               self.sync_trigger_time = self.getNextTimeIncrementSync(window, values, form_gui)
-              kernel_action = ocn.KERNEL_TX_NOW
-              form_gui.osmod.sonic.pushKernelQueue(kernel_action)
-              form_gui.osmod.sonic.send_threaded(window, values, form_gui)
+
+              form_gui.osmod.send_TX_TXRX(window, values, form_gui)
+
+              #kernel_action = ocn.KERNEL_TX_NOW
+              #form_gui.osmod.sonic.pushKernelQueue(kernel_action)
+              #form_gui.osmod.sonic.send_threaded(window, values, form_gui)
+
+            elif send_text.strip() != '' and form_gui.window['cb_time_sync_queue_msg'].get():
+              self.sync_trigger_time = self.getNextTimeIncrementSync(window, values, form_gui)
+
+              form_gui.osmod.send_TX_TXRX(window, values, form_gui)
+
+              #kernel_action = ocn.KERNEL_TX_NOW
+              #form_gui.osmod.sonic.pushKernelQueue(kernel_action)
+              #form_gui.osmod.sonic.send_threaded(window, values, form_gui)
+
             else:
+              form_gui.window['text_multi_frame_remainder'].update("")
               kernel_action = ocn.KERNEL_RX_TIME_SYNC
               form_gui.osmod.sonic.pushKernelQueue(kernel_action)
               form_gui.osmod.sonic.send_threaded(window, values, form_gui)
@@ -1674,6 +1691,9 @@ class ReceiveControlsProc(object):
     sys.stdout.write("event_inittest\n")
     """ start encoder / modulator """
     try:
+      form_gui.osmod.send_TX_TXRX(window, values, form_gui)
+
+      """
       kernel_action = ocn.KERNEL_TX_NOW
       form_gui.osmod.sonic.pushKernelQueue(kernel_action)
       form_gui.osmod.sonic.send_threaded(window, values, form_gui)
@@ -1684,7 +1704,7 @@ class ReceiveControlsProc(object):
       kernel_action = ocn.KERNEL_RX_SQUELCH
       form_gui.osmod.sonic.pushKernelQueue(kernel_action)
       form_gui.osmod.sonic.send_threaded(window, values, form_gui)
- 
+      """
 
     except:
       sys.stdout.write("Exception in event_inittest: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
@@ -1716,9 +1736,14 @@ class ReceiveControlsProc(object):
       form_gui.osmod.sonic.pushKernelQueue(kernel_action)
       form_gui.osmod.sonic.send_threaded(window, values, form_gui)
 
-      #form_gui.osmod.stopEncoder()
-      #while form_gui.osmod.isDataQueueEmpty() == False:
-      #  form_gui.osmod.popDataQueue()
+      #"""
+      form_gui.osmod.setDecoderRunning(False)
+
+      kernel_action = ocn.KERNEL_RX_STOP
+      form_gui.osmod.sonic.pushKernelQueue(kernel_action)
+      form_gui.osmod.sonic.send_threaded(window, values, form_gui)
+      #"""
+
     except:
       sys.stdout.write("Exception in event_stoptx: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
 
@@ -2129,16 +2154,19 @@ class ReceiveControlsProc(object):
       mode = values['combo_main_modem_prod_modes']
 
       self.update_max_chars(window, values, form_gui, mode)
-      self.updateBeaconOptions(window, values, form_gui, mode)
+      #self.updateBeaconOptions(window, values, form_gui, mode)
 
       form_gui.osmod.setTxTimeSyncRemainder("")
 
 
       if form_gui.window['cb_enable_squelch_rx_processing'].get(): 
         mode_blocksize = int(mode.split('-')[1])
-        if mode_blocksize < 1200:
+        if mode_blocksize < 2400:
           form_gui.osmod.setDetectSensitivity(2)
           form_gui.window['slider_signal_detect_sensitivity'].update(2)
+        elif mode_blocksize <= 6400:
+          form_gui.osmod.setDetectSensitivity(8)
+          form_gui.window['slider_signal_detect_sensitivity'].update(8)
         else:
           form_gui.osmod.setDetectSensitivity(10)
           form_gui.window['slider_signal_detect_sensitivity'].update(10)
@@ -2538,8 +2566,30 @@ class ReceiveControlsProc(object):
   def updateTimeSyncModes(self, timer_interval, window, form_gui):
 
     try:
+      crc_filter_enabled = window['cb_enable_crc_filter'].get()
+      crc_filter_type    = window['combo_crc_filter_types'].get()
+
+      currently_selected_mode = window['combo_main_modem_prod_modes'].get()
+      default_timesync_mode = currently_selected_mode
+      sys.stdout.write("currently_selected_mode: " + str(currently_selected_mode) + "\n")
+
       default_mode = ""
-      if timer_interval == "20 Seconds":
+
+      if crc_filter_enabled:
+        if crc_filter_type == "VC":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_VC)
+          if currently_selected_mode not in form_gui.combo_modem_prod_modes_rx_sync_VC:
+            default_timesync_mode = form_gui.osmod.getDefaultTimeSyncMode("VC")
+
+        elif crc_filter_type == "VCE":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_VCE)
+          if currently_selected_mode not in form_gui.combo_modem_prod_modes_rx_sync_VCE:
+            default_timesync_mode = form_gui.osmod.getDefaultTimeSyncMode("VCE")
+
+        window['combo_main_modem_prod_modes'].update(default_timesync_mode)
+        form_gui.osmod.setInitializationBlock(default_timesync_mode)
+
+      elif timer_interval == "20 Seconds":
         window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_rx_sync_20_sec)
         default_mode = form_gui.combo_modem_prod_modes_rx_sync_20_sec[3]
         form_gui.osmod.setDetectSensitivity(2)
@@ -2567,9 +2617,28 @@ class ReceiveControlsProc(object):
   def updateBeaconModes(self, timer_interval, window, form_gui):
 
     try:
-      if timer_interval == "1 Minute":
-        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_beacon_1_minute)
-        window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_beacon_1_minute[5])
+
+      crc_filter_enabled = window['cb_enable_crc_filter'].get()
+      crc_filter_type    = window['combo_crc_filter_types'].get()
+
+      currently_selected_mode = window['combo_main_modem_prod_modes'].get()
+      default_beacon_mode = currently_selected_mode
+      sys.stdout.write("currently_selected_mode: " + str(currently_selected_mode) + "\n")
+
+      if crc_filter_enabled:
+        if crc_filter_type == "VC":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_beacon_VC)
+          if currently_selected_mode not in form_gui.combo_modem_prod_modes_beacon_VC:
+            default_beacon_mode = form_gui.osmod.getDefaultBeaconMode("VC")
+
+        elif crc_filter_type == "VCE":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_beacon_VCE)
+          if currently_selected_mode not in form_gui.combo_modem_prod_modes_beacon_VCE:
+            default_beacon_mode = form_gui.osmod.getDefaultBeaconMode("VCE")
+
+        window['combo_main_modem_prod_modes'].update(default_beacon_mode)
+        form_gui.osmod.setInitializationBlock(default_beacon_mode)
+
       elif timer_interval == "5 Minutes":
         window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_beacon_5_minutes)
         window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_beacon_5_minutes[5])
@@ -2591,6 +2660,10 @@ class ReceiveControlsProc(object):
       elif timer_interval == "2 Hours":
         window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_beacon_2_hours)
         window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_beacon_2_hours[5])
+      else:
+        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_beacon_5_minutes)
+        window['combo_main_modem_prod_modes'].update(form_gui.combo_modem_prod_modes_beacon_5_minutes[5])
+
     except:
       sys.stdout.write("Exception in updateBeaconModes: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
 
@@ -2599,12 +2672,20 @@ class ReceiveControlsProc(object):
     sys.stdout.write("event_cb_enable_beacon_mode\n")
 
     try:
-      timer_interval = form_gui.window['combo_settings_beacon_timer_interval'].get()
-      self.updateBeaconModes(timer_interval, window, form_gui)
 
       enabled = form_gui.window['cb_enable_beacon_mode'].get()
       if enabled:
         sys.stdout.write("enabled\n")
+
+        self.beacon_trigger_counter = 0
+
+        form_gui.window['cb_enable_crc_filter'].update(True)
+
+        timer_interval = form_gui.window['combo_settings_beacon_timer_interval'].get()
+        self.updateBeaconModes(timer_interval, window, form_gui)
+
+        form_gui.window['cb_time_sync_queue_msg'].update(disabled = True)
+        form_gui.window['cb_time_sync_queue_msg'].update(False)
 
         form_gui.window['cb_enable_multi_section_message'].update(False)
         form_gui.window['cb_enable_multi_section_message'].update(disabled = True)
@@ -2631,7 +2712,7 @@ class ReceiveControlsProc(object):
         form_gui.window['btn_stop8pskdecoder'].update(disabled = True)
         form_gui.window['btn_txrx_c_code_2'].update(disabled = True)
         form_gui.window['btn_init_test'].update(disabled = True)
-        form_gui.window['btn_stop_tx'].update(disabled = True)
+        #form_gui.window['btn_stop_tx'].update(disabled = True)
       else:
         sys.stdout.write("disabled\n")
         self.beacon_trigger_time = None
@@ -2683,6 +2764,9 @@ class ReceiveControlsProc(object):
       if enabled:
         sys.stdout.write("enabled\n")
 
+        form_gui.window['cb_time_sync_queue_msg'].update(disabled = False)
+        form_gui.window['cb_time_sync_queue_msg'].update(False)
+
         form_gui.window['cb_enable_multi_section_message'].update(True)
         form_gui.window['cb_enable_multi_section_message'].update(disabled = False)
         form_gui.osmod.setTimeSyncMultiSection(True)
@@ -2690,6 +2774,8 @@ class ReceiveControlsProc(object):
         self.updateEOMCallsignCheckbox(window, values, form_gui, True)
 
         form_gui.window['cb_enable_crc_filter'].update(True)
+
+        self.updateModeSelections(window, form_gui)
 
         window['combo_searchspan_selector'].update(values=form_gui.combo_searchspan_selector_timesync)
         window['combo_searchspan_selector'].update(form_gui.combo_searchspan_selector_timesync[2])
@@ -2709,7 +2795,7 @@ class ReceiveControlsProc(object):
         form_gui.window['btn_stop8pskdecoder'].update(disabled = True)
         form_gui.window['btn_txrx_c_code_2'].update(disabled = True)
         form_gui.window['btn_init_test'].update(disabled = True)
-        form_gui.window['btn_stop_tx'].update(disabled = True)
+        #form_gui.window['btn_stop_tx'].update(disabled = True)
 
         #self.beacon_trigger_time = None
 
@@ -2726,11 +2812,92 @@ class ReceiveControlsProc(object):
 
 
 
+
+  def event_cb_enable_crc_filter(self, window, values, form_gui):
+    sys.stdout.write("event_cb_enable_crc_filter\n")
+    
+    self.updateModeSelections(window, form_gui)
+
+
+  def event_combo_crc_filter_types(self, window, values, form_gui):
+    sys.stdout.write("event_combo_crc_filter_types\n")
+    
+    self.updateModeSelections(window, form_gui)
+
+
+  def updateModeSelections(self, window, form_gui):
+    try:
+
+      beacon_enabled = form_gui.window['cb_enable_beacon_mode'].get()
+      timesync_enabled = form_gui.window['cb_enable_sync_rx_processing_timing'].get()
+      squelch_enabled = form_gui.window['cb_enable_squelch_rx_processing'].get()
+
+      if squelch_enabled:
+        self.updateSquelchModes(window, form_gui)
+      elif beacon_enabled:
+        timer_interval = form_gui.window['combo_settings_beacon_timer_interval'].get()
+        self.updateBeaconModes(timer_interval, window, form_gui)
+      elif timesync_enabled:
+        timer_interval = form_gui.window['option_syncmsg_timer_interval'].get()
+        self.updateTimeSyncModes(timer_interval, window, form_gui)
+
+    except:
+      sys.stdout.write("Exception in updateModeSelections: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
+
+  def updateSquelchModes(self, window, form_gui):
+
+    try:
+      crc_filter_enabled = window['cb_enable_crc_filter'].get()
+      crc_filter_type    = window['combo_crc_filter_types'].get()
+
+      currently_selected_mode = window['combo_main_modem_prod_modes'].get()
+      default_squelch_mode = currently_selected_mode
+      sys.stdout.write("currently_selected_mode: " + str(currently_selected_mode) + "\n")
+
+      if crc_filter_enabled:
+        if crc_filter_type == "VC":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_squelch_VC)
+          if currently_selected_mode not in form_gui.combo_modem_prod_modes_squelch_VC:
+            default_squelch_mode = form_gui.osmod.getDefaultSquelchMode("VC")
+
+        elif crc_filter_type == "VCE":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_squelch_VCE)
+          if currently_selected_mode not in form_gui.combo_modem_prod_modes_squelch_VCE:
+            default_squelch_mode = form_gui.osmod.getDefaultSquelchMode("VCE")
+
+        elif crc_filter_type == "CRC":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes)
+          if currently_selected_mode not in form_gui.combo_modem_prod_modes:
+            default_squelch_mode = form_gui.osmod.getDefaultSquelchMode("CRC")
+
+        elif crc_filter_type == "Non-CRC":
+          window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes_squelch_NonCRC)
+          if currently_selected_mode not in form_gui.combo_modem_prod_modes_squelch_NonCRC:
+            default_squelch_mode = form_gui.osmod.getDefaultSquelchMode("Non-CRC")
+
+
+        window['combo_main_modem_prod_modes'].update(default_squelch_mode)
+        form_gui.osmod.setInitializationBlock(default_squelch_mode)
+
+      else:
+        window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes)
+        default_squelch_mode = form_gui.osmod.getDefaultSquelchMode("")
+        window['combo_main_modem_prod_modes'].update(default_squelch_mode)
+        form_gui.osmod.setInitializationBlock(default_squelch_mode)
+
+    except:
+      sys.stdout.write("Exception in updateSquelchModes: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
+
   def event_enable_squelch_rx_processing(self, window, values, form_gui):
     sys.stdout.write("event_enable_squelch_rx_processing\n")
 
     enabled = form_gui.window['cb_enable_squelch_rx_processing'].get()
     if enabled:
+      form_gui.window['cb_time_sync_queue_msg'].update(disabled = True)
+      form_gui.window['cb_time_sync_queue_msg'].update(False)
+
       form_gui.window['cb_enable_multi_section_message'].update(False)
       form_gui.window['cb_enable_multi_section_message'].update(disabled = True)
       form_gui.osmod.setTimeSyncMultiSection(False)
@@ -2740,12 +2907,12 @@ class ReceiveControlsProc(object):
 
       window['combo_searchspan_selector'].update(values=form_gui.combo_searchspan_selector_squelch)
       window['combo_searchspan_selector'].update(form_gui.combo_searchspan_selector_squelch[0])
+      #form_gui.window['cb_enable_crc_filter'].update(False)
+
+      #self.updateModeSelections(window, form_gui)
       form_gui.window['cb_enable_crc_filter'].update(False)
 
-      window['combo_main_modem_prod_modes'].update(values=form_gui.combo_modem_prod_modes)
-      default_squelch_mode = form_gui.osmod.getDefaultSquelchMode()
-      window['combo_main_modem_prod_modes'].update(default_squelch_mode)
-      form_gui.osmod.setInitializationBlock(default_squelch_mode)
+      self.updateSquelchModes(window, form_gui)
 
       form_gui.window['cb_enable_sync_rx_processing_timing'].update(False)
       form_gui.window['cb_enable_beacon_mode'].update(False)
@@ -2913,6 +3080,20 @@ class ReceiveControlsProc(object):
     form_gui.window['cb_use_preset_message'].update(False)
     form_gui.window['cb_time_sync_queue_msg'].update(False)
 
+
+
+
+
+  def event_cb_time_sync_queue_msg(self, window, values, form_gui):
+    sys.stdout.write("event_cb_time_sync_queue_msg\n")
+
+    enabled = form_gui.window['cb_time_sync_queue_msg'].get()
+    if enabled and form_gui.osmod.getTimeSyncMultiSection():
+      send_text = form_gui.window['ml_txrx_sendtext'].get()
+      if send_text != "":
+        form_gui.window['text_multi_frame_remainder'].update(form_gui.osmod.modulation_object.translateOutbound(send_text.strip()) + form_gui.osmod.modulation_object.getTranslatedCallsign())
+    else:
+      form_gui.window['text_multi_frame_remainder'].update("")
 
   def event_tbl_frequency_mode_message(self, window, values, form_gui):
     sys.stdout.write("event_tbl_frequency_mode_message\n")
@@ -3300,6 +3481,9 @@ class ReceiveControlsProc(object):
       'cb_enable_crc'                         : event_cb_enable_crc,
       'cb_enable_multi_section_message'       : event_cb_enable_multi_section_message,
       'slider_signal_detect_sensitivity'      : event_slider_signal_detect_sensitivity,
+      'cb_time_sync_queue_msg'                : event_cb_time_sync_queue_msg,
+      'combo_crc_filter_types'                : event_combo_crc_filter_types,
+      'cb_enable_crc_filter'                  : event_cb_enable_crc_filter,
 
       #'add_stn'          : self.osmod.osmod_net_dispatcher.event_addstn, 
 

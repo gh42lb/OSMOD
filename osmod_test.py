@@ -740,8 +740,8 @@ class OsmodTest(object):
 
         # start, end, resolution. i.e.  0.01 to 7.00 resolution 0.01
         if self.osmod.symbol_block_size <= 700: 
-          range_fft_filter        = [[8000, 21000, 1000], []] # 1600
-          range_fft_interpolate   = [[8000, 21000, 1000], []]
+          range_fft_filter        = [[3000, 21000, 1000], []] # 1600
+          range_fft_interpolate   = [[3000, 21000, 1000], []]
         elif self.osmod.symbol_block_size == 800: 
           range_fft_filter        = [[4000, 16000, 1000], []] # 800 
           range_fft_interpolate   = [[4000, 16000, 1000], []]
@@ -1244,8 +1244,10 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
       persistent_lower[16]  = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 46, 47, 48, 49, 50]
       persistent_higher[16] = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]
 
+      persistent_lower[17]  = [0, 1, 5]
+      persistent_higher[17] =  [3, 4]
 
-      test_index = 16 - self.osmod.test_counter
+      test_index = 17 - (self.osmod.test_counter % 18)
       self.debug.info_message("test_index: " + str(test_index))
 
       #test_index = 13
@@ -1690,6 +1692,8 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
 
 
       self.debug.info_message("encoding text: " + str(text))
+      self.debug.info_message("len text: " + str(len(text)))
+
 
       if self.osmod.FDM == "yes":
         bit_groups, sent_bitstring, binary_array_pre_fec = self.osmod.text_encoder(text)

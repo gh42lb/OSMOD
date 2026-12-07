@@ -1761,8 +1761,45 @@ message formats...
   def setDetectSensitivity(self, new_value):
     self.detect_sensitivity = new_value
 
-  def getDefaultSquelchMode(self):
-    return "LB28-1200-I3-FF40"
+
+
+  def getDefaultTimeSyncMode(self, filter):
+    if filter == "":
+      return "LB28-1200-I3-FF40"
+    elif filter == "VC":
+      return "LB28-1200-I3-FF40-VC"
+    elif filter == "VCE":
+      return "LB28-1200-I3-FF40-VCE"
+    elif filter == "CRC":
+      return "LB28-1200-I3-FF40"
+    elif filter == "Non-CRC":
+      return "LB28-1200-I3-FF40"
+
+
+  def getDefaultBeaconMode(self, filter):
+    if filter == "":
+      return "LB28-1200-I3-FF40"
+    elif filter == "VC":
+      return "LB28-1200-I3-FF40-VC"
+    elif filter == "VCE":
+      return "LB28-1200-I3-FF40-VCE"
+    elif filter == "CRC":
+      return "LB28-1200-I3-FF40"
+    elif filter == "Non-CRC":
+      return "LB28-1200-I3-FF40"
+
+
+  def getDefaultSquelchMode(self, filter):
+    if filter == "":
+      return "LB28-1200-I3-FF40"
+    elif filter == "VC":
+      return "LB28-1200-I3-FF40-VC"
+    elif filter == "VCE":
+      return "LB28-1200-I3-FF40-VCE"
+    elif filter == "CRC":
+      return "LB28-1200-I3-FF40"
+    elif filter == "Non-CRC":
+      return "LB28-1200-I3-FF40"
 
   def setSliderAwgn(self, new_value):
     self.slider_awgn = new_value
@@ -2153,10 +2190,10 @@ message formats...
 
 
 
-      #"""
       if self.symbol_block_size <= 1600 and self.sample_rate == 8000:
         self.form_gui.window['cb_enable_automatic_mode_detection'].update(True)
-      #"""
+      elif self.sample_rate == 48000:
+        self.form_gui.window['cb_enable_automatic_mode_detection'].update(False)
 
       override_carrier_separation = self.form_gui.window['cb_enable_separation_override'].get()
       if override_carrier_separation:
@@ -2466,9 +2503,9 @@ message formats...
           self.filtRRC_twohundredfiftysixth_wave[i] = np.append(self.filtRRC_twohundredfiftysixth_wave[i], np.zeros(int((self.symbol_block_size*(divisor-i-1))/divisor)))
         self.filtRRC_twohundredfiftysixth_wave[divisor-1] = np.append(np.zeros(int((self.symbol_block_size*(divisor-1))/divisor)), self.filtRRC_coef_main)
 
-        self.debug.info_message("self.filtRRC_coef_pre: " + str(self.filtRRC_coef_pre))
-        self.debug.info_message("self.filtRRC_coef_main: " + str(self.filtRRC_coef_main))
-        self.debug.info_message("self.filtRRC_coef_post: " + str(self.filtRRC_coef_post))
+        #self.debug.info_message("self.filtRRC_coef_pre: " + str(self.filtRRC_coef_pre))
+        #self.debug.info_message("self.filtRRC_coef_main: " + str(self.filtRRC_coef_main))
+        #self.debug.info_message("self.filtRRC_coef_post: " + str(self.filtRRC_coef_post))
 
       elif self.pulses_per_block == 512:
         """ calculate the RRC coefficients for 512ths carrier"""
@@ -2482,9 +2519,9 @@ message formats...
           self.filtRRC_fivehundredtwelfth_wave[i] = np.append(self.filtRRC_fivehundredtwelfth_wave[i], np.zeros(int((self.symbol_block_size*(divisor-i-1))/divisor)))
         self.filtRRC_fivehundredtwelfth_wave[divisor-1] = np.append(np.zeros(int((self.symbol_block_size*(divisor-1))/divisor)), self.filtRRC_coef_main)
 
-        self.debug.info_message("self.filtRRC_coef_pre: " + str(self.filtRRC_coef_pre))
-        self.debug.info_message("self.filtRRC_coef_main: " + str(self.filtRRC_coef_main))
-        self.debug.info_message("self.filtRRC_coef_post: " + str(self.filtRRC_coef_post))
+        #self.debug.info_message("self.filtRRC_coef_pre: " + str(self.filtRRC_coef_pre))
+        #self.debug.info_message("self.filtRRC_coef_main: " + str(self.filtRRC_coef_main))
+        #self.debug.info_message("self.filtRRC_coef_post: " + str(self.filtRRC_coef_post))
 
       else:
         self.debug.info_message("pulses_per_block: " + str(self.pulses_per_block))
@@ -2492,9 +2529,9 @@ message formats...
         divisor = int(self.pulses_per_block)
         self.filtRRC_coef_pre, self.filtRRC_coef_main, self.filtRRC_coef_post = self.demod_2fsk8psk.filterSpanRRC( int(self.symbol_block_size/divisor), rrc_alpha, rrc_T, self.sample_rate)
 
-        self.debug.info_message("self.filtRRC_coef_pre: " + str(self.filtRRC_coef_pre))
-        self.debug.info_message("self.filtRRC_coef_main: " + str(self.filtRRC_coef_main))
-        self.debug.info_message("self.filtRRC_coef_post: " + str(self.filtRRC_coef_post))
+        #self.debug.info_message("self.filtRRC_coef_pre: " + str(self.filtRRC_coef_pre))
+        #self.debug.info_message("self.filtRRC_coef_main: " + str(self.filtRRC_coef_main))
+        #self.debug.info_message("self.filtRRC_coef_post: " + str(self.filtRRC_coef_post))
 
       """ initialize the sin cosine optimization lookup tables"""
       self.radTablesInitialize()
@@ -3686,6 +3723,10 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
       text_examples[15] = "the queen of hearts she made some tarts all on a summers day the knave of hearts he stole the tarts and took them clean away the king of hearts called for the tarts and beat the knave full sore the knave of hearts brought back the tarts and vowed hed steal no more"
       text_examples[16] = "The Queen Of Hearts SHE MADE SOME TARTS all on a summer's day. The Knave Of Hearts HE STOLE THE TARTS and took them clean away. The King Of Hearts CALLED FOR THE TARTS and beat the knave full sore. The Knave Of Hearts BROUGTH BACK THE TARTS and vowed he'd steal no more."
 
+
+      padding_character = ' '
+      #padding_character = '|'
+
       if use_preset:
         message_text = text_examples[int(text_num)]
       else:
@@ -3746,21 +3787,17 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
         if addCallsignEOM:
           callsign =self.modulation_object.getTranslatedCallsign()
           callsign_len = len(callsign)
-          #if self.getTimeSyncMultiSection() == False:
           if self.getTimeSyncMultiSection() == False and is_crc_enabled == False:
             text = text[:max_message_length - callsign_len - 1] + callsign
           else: 
-            #if first_section == False:
             if not is_crc_enabled:
               if text_len < max_message_length - callsign_len:
                 text = text[:text_len - 1] + callsign
                 self.setTxTimeSyncRemainder("")
-              #else:
               elif text_len <= max_message_length and self.getTxTimeSyncRemainder() == "":
                 text = text + (padding_character * (max_message_length - text_len))
                 text_len = len(text)
                 self.setTxTimeSyncRemainder(" ")
-
 
         self.debug.info_message("truncate_to_max_msglength text_len: " + str(text_len))
         self.debug.info_message("text: " + str(text))
@@ -3770,13 +3807,13 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
 
           text = text[:max_message_length]
         elif text_len <  max_message_length:
-          #if self.getTimeSyncMultiSection():
           if self.getTimeSyncMultiSection() and self.getTxTimeSyncRemainder() != " ":
             self.setTxTimeSyncRemainder("")
-          text = text + (' ' * (max_message_length - text_len))
+          #text = text + (' ' * (max_message_length - text_len))
+          text = text + (padding_character * (max_message_length - text_len))
 
       self.debug.info_message("encoding text: " + str(text))
-
+      self.debug.info_message("text len : " + str(len(text)))
 
       if self.FDM == "yes":
         bit_groups, sent_bitstring, binary_array_pre_fec = self.text_encoder(text)
@@ -4256,6 +4293,42 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
 
 
 
+
+  def parseIt(self, crc_validated_message, split_1, split_2, split_3):
+    try:
+      self.debug.info_message("parseIt")
+
+      sub_text = crc_validated_message.split(split_1)[1].split(split_2)[0]
+      msg_parts = sub_text.split(split_3)
+      for msg_part_count in range(0, len(msg_parts)):
+        self.debug.info_message("msg_parts[n]: " + str(msg_parts[msg_part_count]))
+
+      return msg_parts
+
+    except:
+      self.debug.error_message("Exception in parseIt: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+      return []
+
+
+  def parseValidatedBeaconMessage(self, crc_validated_message):
+    self.debug.info_message("parseValidatedBeaconMessage")
+    try:
+      self.debug.info_message("crc_validated_message: " + str(crc_validated_message))
+
+      sub_text = []
+
+      if 'BG(' in crc_validated_message:
+        sub_text = self.parseIt(crc_validated_message, 'BG(', ')', ',')
+
+      elif 'BEAC(' in crc_validated_message:
+        sub_text = self.parseIt(crc_validated_message, 'BEAC(', ')', ',')
+
+      return sub_text
+
+    except:
+      self.debug.error_message("Exception in parseValidatedBeaconMessage: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+
+
   def displayReceivedMessage(self, message, update, erase, save_and_display):
     self.debug.info_message("displayReceivedMessage")
 
@@ -4292,7 +4365,7 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
           sender_callsign = ""
           if update and save_and_display:
 
-            timestamp = self.modulation_object.appendTableRow(original_message, sender_callsign)
+            timestamp = self.modulation_object.appendTableRow(original_message, sender_callsign, "")
 
             if self.form_gui.window['cb_use_prod_modes'].get() == True:
               mode = self.form_gui.window['combo_main_modem_prod_modes'].get()
@@ -4308,6 +4381,7 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
 
 
 
+        rcvd_locator = ''
 
         contains_good_decodes = False
 
@@ -4325,7 +4399,13 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
 
         if len(fragments) > 1:
           with_crc = True
-          #if pass_fail[0] == 'p':
+
+
+
+          crc_validated_message = ""
+          for fragment_count in range(0, len(fragments)):
+            if pass_fail[fragment_count] == 'p':
+              crc_validated_message = crc_validated_message + fragments[fragment_count]
 
 
           self.debug.info_message("sender_callsign test string: " + str(fragments[0][4:-2] + fragments[1][2:-2]))
@@ -4352,6 +4432,17 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
         reconstituted_message = message_struct['reconstituted_message']
         original_message = self.modulation_object.translateInbound(reconstituted_message)
         #original_message = reconstituted_message #self.modulation_object.translateInbound(message_struct['reconstituted_message'])
+
+        if len(fragments) > 1:
+          beacon_enabled = self.form_gui.window['cb_enable_beacon_mode'].get()
+          if beacon_enabled:
+            parsed_beacon_msg = self.parseValidatedBeaconMessage(original_message)
+            self.debug.info_message("parsed_beacon_msg: " + str(parsed_beacon_msg))
+
+            if parsed_beacon_msg != []:
+              rcvd_locator = parsed_beacon_msg[0]
+
+
 
         xref = self.createMessageXref(reconstituted_message)
 
@@ -4417,7 +4508,7 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
           timestamp = datetime.utcnow().strftime('%Y/%m/%d %H:%M')
 
           if save_and_display:
-            timestamp = self.modulation_object.appendTableRow(original_message, sender_callsign)
+            timestamp = self.modulation_object.appendTableRow(original_message, sender_callsign, rcvd_locator)
 
           if self.form_gui.window['cb_use_prod_modes'].get() == True:
             mode = self.form_gui.window['combo_main_modem_prod_modes'].get()
@@ -4874,3 +4965,66 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
 
     except:
       self.debug.error_message("Exception in loadSolveData: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+
+
+  def send_TX_TXRX(self, window, values, form_gui):
+    self.debug.info_message("send_TX_TXRX")
+
+    squelch_mode_enabled = self.form_gui.window['cb_enable_squelch_rx_processing'].get()
+
+    try:
+      if self.form_gui.window['cb_send_tx_plus_rx'].get():
+
+        if squelch_mode_enabled:
+          if form_gui.osmod.getDecoderRunning() == True:
+            form_gui.osmod.setDecoderRunning(False)
+
+        self.debug.info_message("KERNEL_TXRX_NOW")
+        kernel_action = ocn.KERNEL_TXRX_NOW
+        self.sonic.pushKernelQueue(kernel_action)
+        self.sonic.send_threaded(window, values, form_gui)
+      else:
+        self.debug.info_message("KERNEL_TX_NOW")
+        kernel_action = ocn.KERNEL_TX_NOW
+        self.sonic.pushKernelQueue(kernel_action)
+        self.sonic.send_threaded(window, values, form_gui)
+
+        #"""
+        if squelch_mode_enabled:
+          if form_gui.osmod.getDecoderRunning() == True:
+            form_gui.osmod.setDecoderRunning(False)
+
+          self.debug.info_message("KERNEL_RX_SQUELCH")
+
+          kernel_action = ocn.KERNEL_RX_SQUELCH
+          form_gui.osmod.sonic.pushKernelQueue(kernel_action)
+          form_gui.osmod.sonic.send_threaded(window, values, form_gui)
+        #"""
+
+
+    except:
+      self.debug.error_message("Exception in send_TX_TXRX: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+
+
+
+  def send_TX_TXRX_Beacon(self, window, values, form_gui):
+    self.debug.info_message("send_TX_TXRX_Beacon")
+
+    try:
+      if self.form_gui.window['cb_send_tx_plus_rx'].get():
+
+        self.debug.info_message("KERNEL_TXRX_BEACON_GENERAL")
+        kernel_action = ocn.KERNEL_TXRX_BEACON_GENERAL
+        self.sonic.pushKernelQueue(kernel_action)
+        self.sonic.send_threaded(window, values, form_gui)
+      else:
+        self.debug.info_message("KERNEL_TX_BEACON_GENERAL")
+        kernel_action = ocn.KERNEL_TX_BEACON_GENERAL
+        self.sonic.pushKernelQueue(kernel_action)
+        self.sonic.send_threaded(window, values, form_gui)
+
+
+    except:
+      self.debug.error_message("Exception in send_TX_TXRX_Beacon: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+
+

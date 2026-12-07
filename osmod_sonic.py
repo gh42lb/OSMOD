@@ -219,6 +219,11 @@ class OsmodSonic(object):
             gc.enable()
             gc.collect()
 
+            #if form_gui.osmod.getTimeSyncMultiSection() and form_gui.osmod.getTxTimeSyncRemainder() != "":
+            if form_gui.osmod.getTimeSyncMultiSection() and form_gui.osmod.getTxTimeSyncRemainder() != "":
+              form_gui.window['text_multi_frame_remainder'].update(form_gui.osmod.getTxTimeSyncRemainder() + form_gui.osmod.modulation_object.getTranslatedCallsign())
+            else:
+              form_gui.window['text_multi_frame_remainder'].update("")
 
             #if resume_decode_after_transmit == True:             
             #if True: #always start listening after Tx
@@ -234,28 +239,32 @@ class OsmodSonic(object):
 
             gc.disable()
 
-            self.osmod.form_gui.TxStatusActive()
-
             mode = form_gui.window['combo_main_modem_prod_modes'].get()
             locator = form_gui.window['in_locator_grid_square'].get().strip().upper()
-
             send_text = "BG(" + locator + ")"
-            txblocks = self.osmod.createTxBlocks(mode, values, self.osmod.getSliderAwgn(),int(form_gui.window['combo_text_options'].get().split(':')[0]),self.osmod.getSliderCarrierSeparation(), self.osmod.getSliderAmplitude(), False, send_text)
-            txblocks = txblocks * (2**3 - 1) / np.max(np.abs(txblocks))
-            txblocks = txblocks.astype(np.float32)
-            txblocks = txblocks * self.osmod.getOutputGain()
-            #self.debug.info_message("getOutputGain() : " + str(self.osmod.getOutputGain()))
-            self.sendTxBuffer(txblocks)
-            num_sd_blocks = int(math.ceil(len(txblocks) / self.osmod.get_sd_blocksize_tx()))
-
-            self.startOutputStream()
-            time.sleep(num_sd_blocks + 1)
-            self.stopOutputStream()
-
-            self.osmod.form_gui.TxStatusInactive()
+            self.tx_message(send_text, mode, window, values, form_gui, False)
 
             gc.enable()
             gc.collect()
+
+
+          elif kernel_action == ocn.KERNEL_TXRX_BEACON_GENERAL:
+
+            if self.continuous: 
+              spectralDensityDisplayEnabled = True
+
+            gc.disable()
+
+            mode = form_gui.window['combo_main_modem_prod_modes'].get()
+            locator = form_gui.window['in_locator_grid_square'].get().strip().upper()
+            send_text = "BG(" + locator + ")"
+            self.tx_message(send_text, mode, window, values, form_gui, True)
+
+            gc.enable()
+            gc.collect()
+
+
+
 
           elif kernel_action == ocn.KERNEL_RX_SQUELCH:
 
@@ -294,6 +303,11 @@ class OsmodSonic(object):
             gc.enable()
             gc.collect()
 
+            if form_gui.osmod.getTimeSyncMultiSection() and form_gui.osmod.getTxTimeSyncRemainder() != "":
+              form_gui.window['text_multi_frame_remainder'].update(form_gui.osmod.getTxTimeSyncRemainder() + form_gui.osmod.modulation_object.getTranslatedCallsign())
+            else:
+              form_gui.window['text_multi_frame_remainder'].update("")
+
             #if True: #always start listening after Tx
             if form_gui.window['cb_enable_squelch_rx_processing'].get():
               self.pushKernelQueue(ocn.KERNEL_RX_SQUELCH)
@@ -326,15 +340,15 @@ class OsmodSonic(object):
 
             timer_interval = form_gui.window['combo_settings_beacon_timer_interval'].get()
             if timer_interval == "5 Minutes":
-              rxData, fdd = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 30) 
+              rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 30) 
             elif timer_interval == "10 Minutes":
-              rxData, fdd = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 85) 
+              rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 85) 
             elif timer_interval == "15 Minutes":
-              rxData, fdd = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 30) 
+              rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 30) 
             elif timer_interval == "30 Minutes":
-              rxData, fdd = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 85) 
+              rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 85) 
             elif timer_interval == "45 Minutes":
-              rxData, fdd = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 30) 
+              rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 30) 
 
             self.decodeData(form_gui, values, rxData, fdd)
 
@@ -361,11 +375,11 @@ class OsmodSonic(object):
 
             timer_interval = form_gui.window['option_syncmsg_timer_interval'].get()
             if timer_interval == "20 Seconds":
-              rxData, fdd = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 15) 
+              rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 15) 
             elif timer_interval == "30 Seconds":
-              rxData, fdd = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 22) 
+              rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 22) 
             elif timer_interval == "1 Minute":
-              rxData, fdd = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 45) 
+              rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, 45) 
 
             self.decodeData(form_gui, values, rxData, fdd)
 
@@ -399,6 +413,61 @@ class OsmodSonic(object):
 
     except:
       sys.stdout.write("Exception in kernelLoop: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
+
+  def tx_message(self, send_text, mode, window, values, form_gui, receive):
+    self.debug.info_message("tx_message()")
+    try:
+      #cancelled = False
+      self.osmod.form_gui.TxStatusActive()
+
+      txblocks = self.osmod.createTxBlocks(mode, values, self.osmod.getSliderAwgn(),int(form_gui.window['combo_text_options'].get().split(':')[0]),self.osmod.getSliderCarrierSeparation(), self.osmod.getSliderAmplitude(), False, send_text)
+
+      txblocks = txblocks * (2**3 - 1) / np.max(np.abs(txblocks))
+      txblocks = txblocks.astype(np.float32)
+      txblocks = txblocks * self.osmod.getOutputGain()
+
+      self.sendTxBuffer(txblocks)
+      num_sd_blocks = int(math.ceil(len(txblocks) / self.osmod.get_sd_blocksize_tx()))
+
+      self.startOutputStream()
+
+      if receive:
+        if self.continuous: 
+          bufferStart = self.getRxBufferStart()
+          #self.startOutputStream()
+        #else:
+        #  self.startStream()
+
+        rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, num_sd_blocks)
+        #form_gui.TxStatusInactive()
+
+        if not cancelled:
+          self.decodeData(form_gui, values, rxData, fdd)
+      else:
+
+        #"""
+        for _ in range(num_sd_blocks):
+
+          if self.isKernelQueueEmpty():
+            time.sleep(1)
+          else:
+            kernel_action = self.popKernelQueue()
+            if kernel_action == ocn.KERNEL_TX_STOP:
+              #cancelled = True
+              break
+            time.sleep(1)
+        #"""
+        #time.sleep(num_sd_blocks + 1)
+
+
+      self.stopOutputStream()
+
+      self.osmod.form_gui.TxStatusInactive()
+
+    except:
+      sys.stdout.write("Exception in tx_message: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
+
 
 
   def tx_now(self, window, values, form_gui):
@@ -456,15 +525,20 @@ class OsmodSonic(object):
 
       num_sd_blocks = self.tx_now(window, values, form_gui)
 
+      form_gui.window['ml_txrx_sendtext'].update(value="")
+      form_gui.window['cb_time_sync_queue_msg'].update(False)
+
       if self.continuous: 
         bufferStart = self.getRxBufferStart()
         self.startOutputStream()
       else:
         self.startStream()
 
-      rxData, fdd = self.rx_fixed_block_count(window, values, form_gui, bufferStart, num_sd_blocks)
+      rxData, fdd, cancelled = self.rx_fixed_block_count(window, values, form_gui, bufferStart, num_sd_blocks)
       form_gui.TxStatusInactive()
-      self.decodeData(form_gui, values, rxData, fdd)
+
+      if not cancelled:
+        self.decodeData(form_gui, values, rxData, fdd)
 
     except:
       sys.stdout.write("Exception in tx_now: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
@@ -546,17 +620,26 @@ class OsmodSonic(object):
     self.debug.info_message("rx_fixed_block_count()")
 
     try:
+      cancelled = False
 
       form_gui.RxStatusActive()
 
       for _ in range(num_sd_blocks):
         block = self.getLastSdBlock()
-        #present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.watch_frequency + 0.5, 5)
         present_freq, present_mag, fft_output, data_len, fdd = self.osmod.modulation_object.getIsSignalPresent(block, self.osmod.getCenterFrequency(), 20)
         self.osmod.form_gui.window['text_input_signal_magnitude_passband'].update(f"Magnitude: {present_mag:.3f}")
-
         self.osmod.form_gui.spectralDensityQueue.put(fdd)
-        time.sleep(1)
+
+        if self.isKernelQueueEmpty():
+          time.sleep(1)
+        else:
+          kernel_action = self.popKernelQueue()
+          if kernel_action == ocn.KERNEL_TX_STOP:
+            cancelled = True
+            break
+
+          time.sleep(1)
+
 
       form_gui.RxStatusInactive()
 
@@ -567,7 +650,7 @@ class OsmodSonic(object):
 
       self.debug.info_message("getRxBuffer complete" )
 
-      return rxData, fdd
+      return rxData, fdd, cancelled
 
     except:
       sys.stdout.write("Exception in send: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
