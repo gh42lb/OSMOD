@@ -102,8 +102,10 @@ DATA_FFT_INTERPOLATE        = 35
 DATA_FEC_PUNCTURE_CODE      = 36
 DATA_LDPC_SNR               = 37
 DATA_DWS_SKEW               = 38
-DATA_CALC_1                 = 39
-DATA_CALC_2                 = 40
+DATA_LDS_PARAMS             = 39
+DATA_NUM_CRC_CORRECT        = 40
+DATA_CALC_1                 = 41
+DATA_CALC_2                 = 42
 
 
 
@@ -310,6 +312,7 @@ KERNEL_RX_STOP                  = 10
 KERNEL_REINITIALIZE             = 11
 KERNEL_SDD_START                = 12
 KERNEL_SDD_STOP                 = 13
+KERNEL_RE_DECODE                = 14
 
 RCV_PRE_FILTER_DISABLE          = 0
 RCV_PRE_FILTER_ENABLE           = 1

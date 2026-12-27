@@ -388,6 +388,10 @@ class OsmodSonic(object):
 
             form_gui.form_events.sync_trigger_time = form_gui.form_events.getNextTimeIncrementSync(window, values, form_gui)
 
+          elif kernel_action == ocn.KERNEL_RE_DECODE:
+            self.debug.info_message("KERNEL_RE_DECODE")
+
+            self.re_decode(window, values, form_gui)
 
 
           elif kernel_action == ocn.KERNEL_REINITIALIZE:
@@ -827,13 +831,154 @@ class OsmodSonic(object):
 
     try:
 
+
       def decode_it(mode):
         nonlocal multi_block
 
-        #if "-VCE" in mode: 
-        #  self.osmod.form_gui.window['cb_enable_crc'].update(True)
-        #else:
-        #  self.osmod.form_gui.window['cb_enable_crc'].update(False)
+        saved_multi_block_decodes = multi_block.copy()
+
+        self.osmod.crc_decode_history = []
+
+        decode_it_inner(mode)
+
+        auto_correct_1 = self.osmod.form_gui.window['cb_enable_block_level_resample_auto_correct'].get()
+        auto_correct_2 = self.osmod.form_gui.window['cb_enable_auto_correct_frequency_only'].get()
+        auto_correct_alternative_enabled = self.osmod.form_gui.window['cb_enable_auto_correct_alternative'].get()
+
+        self.debug.info_message("auto_correct_1: " + str(auto_correct_1))
+        self.debug.info_message("auto_correct_2: " + str(auto_correct_2))
+        self.debug.info_message("decode_failed_crc_check: " + str(self.osmod.decode_failed_crc_check))
+        self.debug.info_message("resample_params_2: " + str(self.osmod.resample_params_2))
+
+        saved_crc_segments = 0
+        max_segments = max(1, self.osmod.decode_max_segments)
+        saved_params = (0,0)
+        saved_message = ""
+
+        if auto_correct_1 or auto_correct_2:
+          if auto_correct_alternative_enabled and (self.osmod.decode_failed_crc_check == True or self.osmod.decode_num_segments_passed_crc_check != max_segments) and self.osmod.resample_params_2 != []:
+            if self.osmod.decode_failed_crc_check == False:
+              saved_params = (self.osmod.resample_params[1], self.osmod.resample_params[2])
+              saved_crc_segments = self.osmod.decode_num_segments_passed_crc_check
+              saved_message = self.osmod.last_received_message
+
+            lds_converge_option = self.osmod.form_gui.window['combo_lds_converge_options'].get()
+            continue_loop = True
+            time_a = time.perf_counter() 
+            calc_lds_params = self.osmod.form_gui.window['cb_calc_lds_params'].get()
+            if calc_lds_params:
+              continue_loop = False
+
+            while continue_loop and self.osmod.decode_num_segments_passed_crc_check != max_segments:
+
+              for decode_count in range (0, len(self.osmod.resample_params_2)):
+                first_param = self.osmod.resample_params_2[decode_count][0]
+                second_param = self.osmod.resample_params_2[decode_count][1]
+                self.osmod.resample_params = [ocn.RESAMPLE_AVAILABLE, first_param, second_param, self.osmod.resample_params[3]]
+
+                multi_block = saved_multi_block_decodes.copy()
+
+                try:
+                   decode_it_inner("")
+                except:
+                  self.debug.error_message("Ignore error: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+                  self.osmod.decode_failed_crc_check = True
+                  self.osmod.decode_max_segments = 0
+
+                max_segments = max(1, self.osmod.decode_max_segments)
+
+                self.debug.info_message("decode_count: " + str(decode_count))
+
+
+                if self.osmod.decode_failed_crc_check == False:
+                  if self.osmod.decode_num_segments_passed_crc_check == max_segments:
+                    break
+
+                  if self.osmod.decode_num_segments_passed_crc_check > saved_crc_segments:
+                    saved_crc_segments = self.osmod.decode_num_segments_passed_crc_check
+                    saved_params = (first_param, second_param)
+                    saved_message = self.osmod.last_received_message
+
+                  if lds_converge_option == "25%":
+                    self.debug.info_message("testing 25%")
+                    if self.osmod.decode_num_segments_passed_crc_check == max_segments * 0.25:
+                      continue_loop = False
+                      break
+                  elif lds_converge_option == "50%":
+                    self.debug.info_message("testing 50%")
+                    if self.osmod.decode_num_segments_passed_crc_check == max_segments * 0.50:
+                      continue_loop = False
+                      break
+                  elif lds_converge_option == "75%":
+                    self.debug.info_message("testing 75%")
+                    if self.osmod.decode_num_segments_passed_crc_check == max_segments * 0.75:
+                      continue_loop = False
+                      break
+
+
+                time_b = time.perf_counter()
+                elapsed = time_b - time_a
+                if lds_converge_option == "5 Seconds":
+                  self.debug.info_message("testing 5 Seconds")
+                  if elapsed > 5:
+                    continue_loop = False
+                    break
+                elif lds_converge_option == "10 Seconds":
+                  self.debug.info_message("testing 10 Seconds")
+                  if elapsed > 10:
+                    continue_loop = False
+                    break
+                elif lds_converge_option == "30 Seconds":
+                  self.debug.info_message("testing 30 Seconds")
+                  if elapsed > 30:
+                    continue_loop = False
+                    break
+
+
+                if self.osmod.decode_failed_crc_check == False:
+                  if self.osmod.decode_num_segments_passed_crc_check == max_segments:
+                    continue_loop = False
+                    break
+
+                  if self.osmod.decode_num_segments_passed_crc_check > saved_crc_segments:
+                    saved_crc_segments = self.osmod.decode_num_segments_passed_crc_check
+                    saved_params = (first_param, second_param)
+                    saved_message = self.osmod.last_received_message
+
+
+                self.debug.info_message("getConvergeOptionsLDS: " + str(self.osmod.getConvergeOptionsLDS() ))
+                if self.osmod.getConvergeOptionsLDS() == "Stop":
+                  self.debug.info_message("terminating loop")
+                  continue_loop = False
+                  break
+
+
+            self.debug.info_message("max_segments: " + str(max_segments))
+            self.debug.info_message("saved_params: " + str(saved_params))
+            if self.osmod.decode_num_segments_passed_crc_check != max_segments and saved_params != (0,0):
+              self.debug.info_message("redisplay best result")
+
+              self.debug.info_message("self.osmod.best_fragments: " + str(self.osmod.best_fragments))
+
+              reconstituted_message = ''
+              fragments = self.osmod.best_fragments
+              for frag_count in range(0, len(fragments)):
+                fragment = fragments[frag_count]
+                reconstituted_message = reconstituted_message + fragment
+
+              self.osmod.displayReceivedMessage(reconstituted_message, True, True, True)
+
+            self.osmod.test_signal = []
+
+            self.debug.info_message("solve history: " + str(self.osmod.crc_decode_history ))
+            self.debug.info_message("lds_ratio_history: " + str(self.osmod.lds_ratio_history ))
+            self.debug.info_message("fs_history: " + str(self.osmod.fs_history ))
+
+
+
+
+      def decode_it_inner(mode):
+        nonlocal multi_block
 
         """ adjust for doppler shift """
         multi_block = self.osmod.modulation_object.adjustFrequencyShiftAndDopplerShiftSR(multi_block, values, self.osmod.center_frequency, self.osmod.getTxSampleRate())
@@ -850,6 +995,7 @@ class OsmodSonic(object):
         if use_hifi_rx == True:
           multi_block = scipy_signal.resample(multi_block, int(len(multi_block) * 1/6))
 
+
         """ reset the remainder """
         self.osmod.resetDecoder()
 
@@ -858,13 +1004,17 @@ class OsmodSonic(object):
         except:
           self.debug.info_message("Exception in decodeProcessing: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
 
+
         SNR_db = self.osmod.mod_2fsk8psk.calculateSNR(multi_block, frequency)
         self.osmod.form_gui.window['text_snr_value_new'].update("SNR dB (est.): "f"{SNR_db:.3f}")
 
 
 
       if True:
-        self.osmod.modulation_object.writeFileWavSR("sampled_audio.wav", multi_block, self.osmod.getRxSampleRate())
+        #self.osmod.modulation_object.writeFileWavSR("sampled_audio.wav", multi_block, self.osmod.getRxSampleRate())
+
+        self.osmod.best_fragments = []
+        self.osmod.best_fragments_pass_fail = []
 
         save_sampled_signal_checked = self.osmod.form_gui.window['cb_savesampledsignal'].get()
         if save_sampled_signal_checked:
@@ -918,7 +1068,12 @@ class OsmodSonic(object):
             self.osmod.form_gui.window['slider_frequency'].update(value=saved_frequency)
             self.osmod.center_frequency = saved_frequency
           else: # squelch... decode as currently selected mode
+
             multi_block, dict_signal_candidates = self.osmod.modulation_object.findDecodeCandidates(multi_block, original_center_frequency)
+            #_, dict_signal_candidates = self.osmod.modulation_object.findDecodeCandidates(multi_block, original_center_frequency)
+
+            self.osmod.modulation_object.writeFileWavSR("sampled_audio.wav", multi_block, self.osmod.getRxSampleRate())
+
             mode = self.osmod.form_gui.window['combo_main_modem_prod_modes'].get()
 
             for key, value in dict_signal_candidates.items():
@@ -939,5 +1094,56 @@ class OsmodSonic(object):
       sys.stdout.write("Exception in processRxData: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
 
 
+  def re_decode(self, window, values, form_gui):
+    try:
+      #lds_selector = int(values['combo_re_decode_selector'])
+      #form_gui.osmod.override_resample_params = True
+      #form_gui.osmod.lds_selector = lds_selector
 
+
+      form_gui.window['cb_test_routine_use_audio_sample'].update(True)
+      form_gui.window['combo_audio_sample_name'].update(value = 'sampled_audio.wav')
+    
+      test = form_gui.osmod.test  #OsmodTest(form_gui.osmod, window)
+      #mode = values['combo_main_modem_modes']
+      #noise = values['btn_slider_awgn']
+      #text_num = values['combo_text_options'].split(':')[0]
+      chunk_num = values['combo_chunk_options'].split(':')[0]
+      amplitude = values['slider_amplitude']
+      carrier_separation_override = values['slider_carrier_separation']
+
+      #form_gui.osmod.writeModeToCache(mode, form_gui, values)
+
+      #if values['cb_use_prod_modes'] == True:
+      #  form_gui.osmod.useProdMode()
+      #  mode = values['combo_main_modem_prod_modes']
+      #else:
+      #  form_gui.osmod.useTestMode()
+      #  mode = values['combo_main_modem_modes']
+
+      #test.testRoutine2(mode, form_gui, values, noise, text_num, chunk_num, carrier_separation_override, amplitude, True)
+      center_frequency = form_gui.osmod.getCenterFrequency()
+      audio_array = form_gui.osmod.modulation_object.readFileWav('sampled_audio.wav')
+      audio_array = audio_array * 0.00001 * float(amplitude)
+
+      frequency = form_gui.osmod.calcCarrierFrequenciesSR(center_frequency, carrier_separation_override, form_gui.osmod.getRxSampleRate())
+
+      test.values = values
+      test.test_decode(audio_array, frequency, center_frequency, False, False, "", chunk_num, True)
+
+      form_gui.window['cb_test_routine_use_audio_sample'].update(False)
+
+
+
+
+
+      #auto_correct_lds = form_gui.window['cb_enable_block_level_resample_auto_correct'].get()
+      #auto_correct_fs  = form_gui.window['cb_enable_auto_correct_frequency_only'].get()
+      #if auto_correct_lds or auto_correct_fs:
+      #  form_gui.window['combo_re_decode_selector'].update(value = str((lds_selector + 1) % 2 ))
+      #form_gui.osmod.override_resample_params = False
+
+
+    except:
+      sys.stdout.write("Exception in re_decode: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ) + "\n")
 

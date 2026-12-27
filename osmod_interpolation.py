@@ -150,32 +150,34 @@ class OsmodInterpolator(object):
         interpolated_higher = self.interpolate_contiguous_items(interpolated_higher)
 
       def removeDuplicatesInBothLists():
-        nonlocal pulse_train
+        nonlocal interpolated_lower
+        nonlocal interpolated_higher
         in_both_lists = []
-        for i in pulse_train[0]:
-          if i in pulse_train[1] and i not in in_both_lists:
+
+        for i in interpolated_lower:
+          if i in interpolated_higher and i not in in_both_lists:
             in_both_lists.append(i)
-        for i in pulse_train[1]:
-          if i in pulse_train[0] and i not in in_both_lists:
+        for i in interpolated_higher:
+          if i in interpolated_lower and i not in in_both_lists:
             in_both_lists.append(i)
         self.debug.info_message("in_both_lists: " + str(in_both_lists))
-
         for i in in_both_lists:
-          pulse_train[0].remove(i)
-          pulse_train[1].remove(i)
+          interpolated_lower.remove(i)
+          interpolated_higher.remove(i)
 
-      def calcShiftAmountLower():
+      def calcShiftAmountLower(outerOnly):
+        self.debug.info_message("calcShiftAmountLower")
         shift_amount_lower = 0
         completed = False
         for i in range(self.osmod.pulses_per_block - 1, half -1, -1):
-          if i in interpolated_lower:
+          if i in interpolated_lower and i not in interpolated_higher:
             shift_amount_lower = shift_amount_lower + 1
             completed = True
             self.debug.info_message("completed at 1")
           else:
             break
 
-        if completed == False:
+        if completed == False and outerOnly == False:
           for i in range(half, self.osmod.pulses_per_block):
             if i in interpolated_lower:
               shift_amount_lower = shift_amount_lower - 1
@@ -184,6 +186,7 @@ class OsmodInterpolator(object):
             else:
               break
 
+        """
         if completed == False:
           for i in range(half, self.osmod.pulses_per_block):
             if i in interpolated_lower:
@@ -191,6 +194,7 @@ class OsmodInterpolator(object):
               completed = True
               self.debug.info_message("completed at 3")
               break
+        """
 
         if completed == False:
           for i in range(0, half):
@@ -200,90 +204,119 @@ class OsmodInterpolator(object):
               self.debug.info_message("completed at 4")
               break
 
-        if interpolated_lower[0] < half:
+        #if interpolated_lower[0] < half:
+        #if interpolated_lower[0] < half and interpolated_lower[0] != 0:
+        if interpolated_lower[0] != 0:
           return min(shift_amount_lower, 0-interpolated_lower[0])
         else:
           return shift_amount_lower
 
-      def calcShiftAmountHigher():
+      def calcShiftAmountHigher(outerOnly):
+        self.debug.info_message("calcShiftAmountHigher")
         shift_amount_higher = 0
         completed = False
-        for i in range(half -1, -1, -1):
-          if i in interpolated_higher:
-            shift_amount_higher = shift_amount_higher + 1
-            completed = True
-          else:
-            break
+
+        if outerOnly == False:
+          for i in range(half -1, -1, -1):
+            if i in interpolated_higher:
+              shift_amount_higher = shift_amount_higher + 1
+              completed = True
+              self.debug.info_message("completed at 1")
+            else:
+              break
 
         if completed == False:
           for i in range(0, half -1):
             if i in interpolated_higher:
               shift_amount_higher = shift_amount_higher - 1
               completed = True
+              self.debug.info_message("completed at 2")
             else:
               break
 
         if completed == False:
           for i in range(0, half):
             if i in interpolated_higher:
-              shift_amount_higher = 0 - i - half
+              #shift_amount_higher = 0 - i - half
+              shift_amount_higher = 0 - i - 1
               completed = True
+              self.debug.info_message("completed at 3")
               break
 
-        if completed == False:
+        if completed == False and outerOnly == False:
           for i in range(half, self.osmod.pulses_per_block):
             if i in interpolated_higher:
               shift_amount_higher = half - i
               completed = True
+              self.debug.info_message("completed at 4")
               break
 
-        if interpolated_higher[0] >= half:
+        if interpolated_higher[0] >= half and outerOnly == False:
           return min(shift_amount_higher, half-interpolated_higher[0])
         else:
           return shift_amount_higher
 
-      def getShiftAmount():
-        lower  = calcShiftAmountLower()
-        higher = calcShiftAmountHigher()
+      def getShiftAmount(outerOnly):
+        self.debug.info_message("getShiftAmount")
+        lower  = calcShiftAmountLower(outerOnly)
+        higher = calcShiftAmountHigher(outerOnly)
         self.debug.info_message("shift_amount lower: " + str(lower))
         self.debug.info_message("shift_amount higher: " + str(higher))
         return max(lower,higher)
 
-      def rebaseInterpolatedLower(shift_amount):
+      def rebaseInterpolatedLower(shift_amount, half_test):
         rebased_interpolated_lower = []
         for i in interpolated_lower:
           rebased_item = (i + shift_amount + self.osmod.pulses_per_block) % self.osmod.pulses_per_block
-          if rebased_item <= half:
+          if half_test or rebased_item <= half:
             rebased_interpolated_lower.append(rebased_item)
         return rebased_interpolated_lower
 
-      def rebaseInterpolatedHigher(shift_amount):
+      def rebaseInterpolatedHigher(shift_amount, half_test):
         rebased_interpolated_higher = []
         for i in interpolated_higher:
           rebased_item = (i + shift_amount + self.osmod.pulses_per_block) % self.osmod.pulses_per_block
-          if rebased_item >= half:
+          if half_test or rebased_item >= half:
             rebased_interpolated_higher.append(rebased_item)
         return rebased_interpolated_higher
 
-      def rebaseInterpolated(shift_amount):
+      def rebaseInterpolated(shift_amount, half_test):
         nonlocal interpolated_lower
         nonlocal interpolated_higher
-        interpolated_lower  = rebaseInterpolatedLower(shift_amount)
-        interpolated_higher = rebaseInterpolatedHigher(shift_amount)
+        interpolated_lower  = rebaseInterpolatedLower(shift_amount, half_test)
+        interpolated_higher = rebaseInterpolatedHigher(shift_amount, half_test)
 
 
       self.debug.info_message("Start Interpolate")
       self.debug.info_message("pulse_train[0]: " + str(pulse_train[0]))
       self.debug.info_message("pulse_train[1]: " + str(pulse_train[1]))
 
-      removeDuplicatesInBothLists()
-      self.debug.info_message("removeDuplicatesInBothLists")
-      self.debug.info_message("pulse_train[0]: " + str(pulse_train[0]))
-      self.debug.info_message("pulse_train[1]: " + str(pulse_train[1]))
-
 
       interpolated_lower  = pulse_train[0]
       interpolated_higher = pulse_train[1]
+
+
+      # pre-shift
+      initial_shift_amount = 0
+      if self.osmod.pulses_per_block <= 8:
+      #if False:
+        initial_shift_amount = getShiftAmount(True)
+        self.debug.info_message("getShiftAmount")
+        self.debug.info_message("shift_amount: "  + str(initial_shift_amount))
+
+        if initial_shift_amount != 0:
+          rebaseInterpolated(initial_shift_amount, True)
+          self.debug.info_message("rebaseInterpolated")
+          self.debug.info_message("interpolated_lower: "  + str(interpolated_lower))
+          self.debug.info_message("interpolated_higher: " + str(interpolated_higher))
+
+
+      removeDuplicatesInBothLists()
+      self.debug.info_message("removeDuplicatesInBothLists")
+      self.debug.info_message("interpolated_lower: "  + str(interpolated_lower))
+      self.debug.info_message("interpolated_higher: " + str(interpolated_higher))
+
+
       interpolateContiguous()
       self.debug.info_message("interpolateContiguous")
       self.debug.info_message("interpolated_lower: "  + str(interpolated_lower))
@@ -306,6 +339,22 @@ class OsmodInterpolator(object):
       self.debug.info_message("interpolateCorrespondingListItems")
       self.debug.info_message("interpolated_lower: "  + str(interpolated_lower))
       self.debug.info_message("interpolated_higher: " + str(interpolated_higher))
+
+
+
+      if self.osmod.pulses_per_block <= 8:
+      #if False:
+        new_shift_amount = getShiftAmount(True)
+        initial_shift_amount =  initial_shift_amount + new_shift_amount
+        self.debug.info_message("getShiftAmount")
+        self.debug.info_message("new_shift_amount: "  + str(new_shift_amount))
+
+        if new_shift_amount != 0:
+          rebaseInterpolated(new_shift_amount, True)
+          self.debug.info_message("rebaseInterpolated")
+          self.debug.info_message("interpolated_lower: "  + str(interpolated_lower))
+          self.debug.info_message("interpolated_higher: " + str(interpolated_higher))
+
 
 
 
@@ -340,18 +389,32 @@ class OsmodInterpolator(object):
       self.debug.info_message("interpolated_lower: "  + str(interpolated_lower))
       self.debug.info_message("interpolated_higher: " + str(interpolated_higher))
 
-      shift_amount = getShiftAmount()
+      shift_amount = getShiftAmount(False)
       self.debug.info_message("getShiftAmount")
       self.debug.info_message("shift_amount: "  + str(shift_amount))
 
-      rebaseInterpolated(shift_amount)
+      rebaseInterpolated(shift_amount, False)
       self.debug.info_message("rebaseInterpolated")
       self.debug.info_message("interpolated_lower: "  + str(interpolated_lower))
       self.debug.info_message("interpolated_higher: " + str(interpolated_higher))
 
 
+      if len(interpolated_lower) == 2:
+        self.debug.info_message("adjusting lower to min of 3")
+        interpolated_lower.append(interpolated_lower[-1]+1)
+        #shift_amount = shift_amount + 1
+      if len(interpolated_higher) == 2:
+        self.debug.info_message("adjusting higher to min of 3")
+        interpolated_higher.append(interpolated_higher[-1]+1)
 
-      return interpolated_lower, interpolated_higher, shift_amount
+      self.debug.info_message("interpolated_lower: "  + str(interpolated_lower))
+      self.debug.info_message("interpolated_higher: " + str(interpolated_higher))
+
+
+      self.debug.info_message("shift_amount + initial_shift_amount: "  + str(shift_amount + initial_shift_amount))
+
+      #return interpolated_lower, interpolated_higher, shift_amount
+      return interpolated_lower, interpolated_higher, shift_amount + initial_shift_amount
 
     except:
       self.debug.error_message("Exception in receive_pre_filters_interpolate: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))

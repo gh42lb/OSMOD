@@ -81,6 +81,9 @@ class osModem(object):
   input_gain = 1.0
   output_gain = 0.1
 
+  param_1 = 0.0
+  param_2 = 0.0
+
   slider_awgn = 0.0
   slider_amplitude = 1.0
   slider_carrier_separation = 37
@@ -97,6 +100,35 @@ class osModem(object):
   solve_data_dict = {}
 
   test_mode_enabled = True
+
+  test_signal = []
+
+  decode_failed_crc_check = False
+  decode_num_segments_passed_crc_check = 0
+  decode_max_segments = 0
+  post_message_padding = 0
+  pre_message_padding = 0
+
+  best_fragments = []
+  best_fragments_pass_fail = []
+
+  crc_decode_history = []
+
+  lds_ratio_history = []
+  fs_history = []
+
+  lds_ratio_lo = 0.0
+  lds_ratio_hi = 0.0
+  fs_lo = 0.0
+  fs_hi = 0.0
+
+
+  current_lds_ratio = 0
+  current_fs = 0
+
+  converge_options_lds = "100%"
+
+  last_received_message = ""
 
   received_data_table = None
   received_data_table_callsign = None
@@ -1727,6 +1759,7 @@ message formats...
                                     'rx_filter2'           : (ocn.FILTER_NONE, ocn.FILTER_NONE, 0, 0, 0),  #type, width, repeats, order
                                     'tx_filter2'           : (ocn.FILTER_NONE, ocn.FILTER_NONE, 0, 0, 0),  #type, width, repeats, order
                                     'resample_params'      : [ocn.RESAMPLE_UNAVAILABLE, 0, 0, 0], # available, low freq, hi freq
+                                    'resample_params_2'    : [],
                                     'resample_params_48k'  : [ocn.RESAMPLE_UNAVAILABLE, 0, 0, 0], # available, low freq, hi freq
                                     'dcs_type'             : ocn.DCS_GENERAL,
                                     'dcs_by_frequency'     : {},
@@ -1800,6 +1833,12 @@ message formats...
       return "LB28-1200-I3-FF40"
     elif filter == "Non-CRC":
       return "LB28-1200-I3-FF40"
+
+  def getConvergeOptionsLDS(self):
+    return self.converge_options_lds
+
+  def setConvergeOptionsLDS(self, newValue):
+    self.converge_options_lds = newValue
 
   def setSliderAwgn(self, new_value):
     self.slider_awgn = new_value
@@ -2159,6 +2198,7 @@ message formats...
       self.rx_filter2          = self.getParam(mode, 'rx_filter2')
       self.tx_filter2          = self.getParam(mode, 'tx_filter2')
       self.resample_params     = self.getParam(mode, 'resample_params')
+      self.resample_params_2   = self.getParam(mode, 'resample_params_2')
       self.resample_params_48k = self.getParam(mode, 'resample_params_48k')
       self.dcs_type            = self.getParam(mode, 'dcs_type')
       self.dcs_by_frequency    = self.getParam(mode, 'dcs_by_frequency')
@@ -2169,6 +2209,19 @@ message formats...
       self.dcs_lpf             = self.getParam(mode, 'dcs_lpf')
       self.dws_skew            = self.getParam(mode, 'dws_skew')
       #self.lds_per_awgn        = self.getParam(mode, 'lds_per_awgn')
+
+      self.decode_failed_crc_check = True
+
+
+      if self.resample_params_2 != []:
+        self.form_gui.window['cb_enable_auto_correct_alternative'].update(True)
+        self.form_gui.window['cb_enable_auto_correct_alternative'].update(disabled = False)
+        #self.form_gui.window['cb_enable_lds_crc_solve_all'].update(disabled = False)
+      else:
+        self.form_gui.window['cb_enable_auto_correct_alternative'].update(False)
+        self.form_gui.window['cb_enable_auto_correct_alternative'].update(disabled = True)
+        #self.form_gui.window['cb_enable_lds_crc_solve_all'].update(disabled = True)
+
 
 
       if self.resample_params[0] == ocn.RESAMPLE_AVAILABLE and abs(self.carrier_separation -  (self.resample_params[2] - self.resample_params[1])) < 9.0:
@@ -2192,8 +2245,8 @@ message formats...
 
       if self.symbol_block_size <= 1600 and self.sample_rate == 8000:
         self.form_gui.window['cb_enable_automatic_mode_detection'].update(True)
-      elif self.sample_rate == 48000:
-        self.form_gui.window['cb_enable_automatic_mode_detection'].update(False)
+      #elif self.sample_rate == 48000:
+      #  self.form_gui.window['cb_enable_automatic_mode_detection'].update(False)
 
       override_carrier_separation = self.form_gui.window['cb_enable_separation_override'].get()
       if override_carrier_separation:
@@ -3690,15 +3743,10 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
       self.startTimer('init')
 
       """ initialize the block"""
-      #self.setInitializationBlock(mode)
       self.setInitializationBlockSR(mode, self.getTxSampleRate(), self.getTxSymbolBlockSize())
 
       """ figure out the carrier frequencies"""
-      #center_frequency = values['slider_frequency']
-
-      #frequency = self.calcCarrierFrequencies(center_frequency, carrier_separation_override)
       frequency = self.calcCarrierFrequenciesSR(self.center_frequency, carrier_separation_override, self.getTxSampleRate())
-
 
       self.debug.info_message("center frequency: " + str(self.center_frequency))
       self.debug.info_message("carrier frequencies: " + str(frequency))
@@ -3725,7 +3773,6 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
 
 
       padding_character = ' '
-      #padding_character = '|'
 
       if use_preset:
         message_text = text_examples[int(text_num)]
@@ -3774,7 +3821,6 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
       elif self.start_seq == '2_of_7':
         text = '       ' + message_text + ' '
       elif self.start_seq == '2_of_8':
-        #text = '        ' + message_text + ' '
         text = '        ' + message_text
       else:
         text = '   ' + message_text + ' '
@@ -3809,7 +3855,6 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
         elif text_len <  max_message_length:
           if self.getTimeSyncMultiSection() and self.getTxTimeSyncRemainder() != " ":
             self.setTxTimeSyncRemainder("")
-          #text = text + (' ' * (max_message_length - text_len))
           text = text + (padding_character * (max_message_length - text_len))
 
       self.debug.info_message("encoding text: " + str(text))
@@ -3820,13 +3865,6 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
         bit_groups_2, sent_bitstring_2, binary_array_pre_fec_2 = self.text_encoder("        how now brown cow. hey diddle diddle the cat and the fiddle the cow jumped over the moon.")
 
         data2 = self.modulation_object.modulate(frequency, [bit_groups[0], bit_groups[1], bit_groups_2[0], bit_groups_2[1]], self.getTxSampleRate(), self.getTxSymbolBlockSize())
-
-        #self.debug.info_message("FDM len(sent_bitstring[0]): " + str(len(sent_bitstring[0])))
-
-        # TEST CODE ONLY
-        #sent_bitstring[0] = sent_bitstring[0][0:60]
-        #sent_bitstring[1] = sent_bitstring[1][0:60]
-        #self.debug.info_message("FDM len(sent_bitstring[0]): " + str(len(sent_bitstring[0])))
 
         for item in sent_bitstring_2[0]:
           sent_bitstring[0].append(item)
@@ -3858,12 +3896,40 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
       total_audio_length = len(audio_array)
 
 
-      """ normalize magnitude """
-      #audio_array = audio_array * (2**3 - 1) / np.max(np.abs(audio_array[8000:-8000]))
-
-
       """ add noise for testing..."""
       noise_free_signal = audio_array*0.00001 * float(amplitude)   
+
+
+
+      """ de-tune """
+      enable_tx_detune = self.form_gui.window['cb_enable_tx_detune'].get()
+      if enable_tx_detune:
+
+        sample_rate = self.getTxSampleRate()
+        if sample_rate == 8000:
+          upconvert_factor = 2
+        elif sample_rate == 48000:
+          upconvert_factor = 1
+
+        if upconvert_factor != 1:
+          noise_free_signal = noise_free_signal.astype(np.complex128)
+          noise_free_signal = scipy_signal.resample(noise_free_signal, len(noise_free_signal) * upconvert_factor)
+
+        tx_detune_ratio = float(self.form_gui.window['in_tx_detune_ratio'].get())
+
+        noise_free_signal = scipy_signal.resample(noise_free_signal, int(len(noise_free_signal) * tx_detune_ratio))
+
+        frequency_shift_value = float(self.form_gui.window['in_tx_detune_fs'].get())
+        noise_free_signal = self.modulation_object.shiftAllFrequencies(noise_free_signal, frequency_shift_value / upconvert_factor, self.getTxSampleRate())
+
+
+        if upconvert_factor != 1:
+          new_signal_len = len(noise_free_signal)
+          noise_free_signal = scipy_signal.resample(noise_free_signal, int(new_signal_len / upconvert_factor))
+          noise_free_signal = noise_free_signal.astype(np.float64)
+
+
+
 
       self.debug.info_message("noise mode: " + str(noise_mode))
       value = float(noise_mode)
@@ -3877,15 +3943,11 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
         audio_array = self.modulation_object.addPhaseNoise2(audio_array)
 
       self.debug.info_message("size of noise data: " + str(len(audio_array)))
-      #self.modulation_object.writeFileWavSR(mode + "_with_noise.wav", audio_array, self.getTxSampleRate())
       self.modulation_object.writeFileWavSR(mode + "_with_noise.wav", audio_array, self.getTxSampleRate())
 
       audio_array_with_unfiltered_noise = audio_array.copy()
 
 
-
-
-      #return noise_free_signal * output_signal_gain
       return noise_free_signal
 
     except:
@@ -4332,6 +4394,7 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
   def displayReceivedMessage(self, message, update, erase, save_and_display):
     self.debug.info_message("displayReceivedMessage")
 
+    self.last_received_message = message
     #save_and_display = False
 
     try:
@@ -4389,10 +4452,73 @@ LB28-6400-64-2-15-I3,-0.9624270747393336,-24.42755728573219,0.07716049382716049,
         fragments = message_struct['fragments']
         pass_fail = message_struct['pass_fail']
 
+        self.decode_max_segments = len(fragments)
+
+        if self.best_fragments == []:
+          self.best_fragments = fragments
+          self.best_fragments_pass_fail = pass_fail
+        elif len(self.best_fragments) < len(fragments):
+          #for count in range(0, len(fragments) - len(self.best_fragments) ):
+          for count in range(len(self.best_fragments), len(fragments)):
+            self.best_fragments.append(fragments[count])
+            self.best_fragments_pass_fail.append(pass_fail[count])
 
         for count in range(0, len(fragments)):
           if pass_fail[count] == 'p':
             contains_good_decodes = True
+            self.best_fragments[count] = fragments[count]
+            self.best_fragments_pass_fail[count] = pass_fail[count]
+
+        self.decode_num_segments_passed_crc_check = 0
+
+        for count in range(0, len(self.best_fragments)):
+          if self.best_fragments_pass_fail[count] == 'p':
+            self.decode_num_segments_passed_crc_check = self.decode_num_segments_passed_crc_check + 1
+          #else:
+          #  self.best_fragments[count] = "  ....  "
+
+
+        if contains_good_decodes == False:
+          self.decode_failed_crc_check = True
+        else:
+          self.decode_failed_crc_check = False
+
+        self.debug.info_message("self.decode_failed_crc_check: " + str(self.decode_failed_crc_check))
+        self.debug.info_message("self.decode_num_segments_passed_crc_check: " + str(self.decode_num_segments_passed_crc_check))
+        self.debug.info_message("self.decode_max_segments: " + str(self.decode_max_segments))
+
+
+        if contains_good_decodes:
+          self.crc_decode_history.append(str(self.param_1 ) + ":" + str(self.param_2 ) + ":" + str(self.resample_params[1]) + ":" + str(self.resample_params[2]) + ":" + str(self.post_message_padding) + ":" + str(self.pre_message_padding) + ":" + str(self.decode_num_segments_passed_crc_check))
+          self.lds_ratio_history.append(float(self.current_lds_ratio))
+          self.fs_history.append(float(self.current_fs))
+
+          fine_tune_resample_enabled = self.form_gui.window['cb_enable_fine_tune_resample'].get()
+          if fine_tune_resample_enabled == False:
+            self.form_gui.window['slider_resample_fine_tune'].update(float(self.current_lds_ratio))
+
+          fine_tune_frequency_enabled = self.form_gui.window['cb_enable_fine_tune_frequency'].get()
+          if fine_tune_frequency_enabled == False:
+            self.form_gui.window['slider_freq_fine_tune'].update(float(self.current_fs))
+
+          #converge_amount_fs = (1.0 - (len(self.fs_history) / (len(self.fs_history) + 1.0))) * 0.2
+          converge_amount_fs = (1.0 - (len(self.fs_history) / (len(self.fs_history) + 1.0))) * 0.2
+          converge_amount_lds = (1.0 - (len(self.fs_history) / (len(self.fs_history) + 1.0))) * 0.01
+          fs_total = 0.0
+          ratio_total = 0.0
+          for converge_count in range(0,len(self.fs_history)):
+            fs_total = fs_total + self.fs_history[converge_count]
+            ratio_total = ratio_total + self.lds_ratio_history[converge_count]
+
+          avg_fs = fs_total / len(self.fs_history)
+          avg_ratio = ratio_total / len(self.fs_history)
+          self.lds_ratio_lo = float(avg_ratio) * (1 - converge_amount_lds)
+          self.lds_ratio_hi = float(avg_ratio) * (1 + converge_amount_lds)
+          #self.fs_lo = float(avg_fs) * (1 - converge_amount_fs)
+          #self.fs_hi = float(avg_fs) * (1 + converge_amount_fs)
+          self.fs_lo = float(avg_fs) - converge_amount_fs
+          self.fs_hi = float(avg_fs) + converge_amount_fs
+
 
         if crc_filter_enabled and contains_good_decodes == False and crc_filter_type!= "Non-CRC":
           save_and_display = False

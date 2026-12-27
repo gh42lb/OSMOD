@@ -1190,8 +1190,8 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
   def testInterpolate(self, mode):
     self.debug.info_message("testInterpolate")
     try:
-      persistent_lower  = [0] * 20
-      persistent_higher = [0] * 20
+      persistent_lower  = [0] * 30
+      persistent_higher = [0] * 30
 
       persistent_lower[0]  = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
       persistent_higher[0] = [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
@@ -1244,10 +1244,35 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
       persistent_lower[16]  = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 46, 47, 48, 49, 50]
       persistent_higher[16] = [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]
 
+      # for 6 pulses per block...600-I3-FF38
       persistent_lower[17]  = [0, 1, 5]
       persistent_higher[17] =  [3, 4]
 
-      test_index = 17 - (self.osmod.test_counter % 18)
+      # for 6 pulses per block....480-I3-FF38-VC
+      persistent_lower[18]   = [0, 1, 2, 3]
+      persistent_higher[18]  = [4, 5]
+
+      # 800-I3-FF38-VC
+      persistent_lower[19]  = [0, 6, 7]
+      persistent_higher[19] = [2, 3]
+
+      # 800-I3-FF38-VC
+      persistent_lower[20]       = [0, 2, 6, 7]
+      persistent_higher[20]      = [4, 5, 6, 7]
+ 
+      # 800-I3-FF38-VC
+      persistent_lower[21]       = [2, 3, 4, 5, 6, 7]
+      persistent_higher[21]      = [0, 1]
+
+      # 800-I3-FF38-VC
+      persistent_lower[22]       = [0, 7]
+      persistent_higher[22]      = [1, 2]
+
+      # 800-I3-FF38-VC
+      persistent_lower[23]  = [4, 5, 6]
+      persistent_higher[23] = [0, 1]
+
+      test_index = 23  - (self.osmod.test_counter)
       self.debug.info_message("test_index: " + str(test_index))
 
       #test_index = 13
@@ -1753,6 +1778,15 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
       #self.osmod.modulation_object.writeFileWav(mode + ".wav", data2)
       self.osmod.modulation_object.writeFileWavSR(mode + ".wav", data2, self.osmod.getTxSampleRate())
 
+
+      # used for re-decode
+      #self.osmod.modulation_object.writeFileWavSR("sampled_audio.wav", data2, self.osmod.getTxSampleRate())
+
+
+      override_re_decode = self.osmod.form_gui.window['cb_override_re_decode'].get()
+      if override_re_decode:
+        is_re_decode = True
+
       """ read file """
       use_audio_sample = self.osmod.form_gui.window['cb_test_routine_use_audio_sample'].get()
       if use_audio_sample:
@@ -1785,6 +1819,56 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
       noise_free_signal = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, 8000 / adjust_ratio, 8000)
       self.osmod.modulation_object.getStrongestFrequency(noise_free_signal, 1380, 1385)
       """
+
+      """ de-tune """
+      enable_tx_detune = self.osmod.form_gui.window['cb_enable_tx_detune'].get()
+      if enable_tx_detune:
+
+        #upconvert_factor = 4
+        upconvert_factor = 2
+        #upconvert_factor = 60
+        if upconvert_factor != 1:
+          noise_free_signal = noise_free_signal.astype(np.complex128)
+          noise_free_signal = scipy_signal.resample(noise_free_signal, len(noise_free_signal) * upconvert_factor)
+
+        tx_detune_ratio = float(self.osmod.form_gui.window['in_tx_detune_ratio'].get())
+
+        fs = 8000
+
+        #tx_detune_ratio = tx_detune_ratio / upconvert_factor
+        #tx_detune_ratio = 1 - ((1 - tx_detune_ratio) / upconvert_factor)
+
+
+        noise_free_signal = scipy_signal.resample(noise_free_signal, int(len(noise_free_signal) * tx_detune_ratio))
+
+        #new_signal_part, diff = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, fs / tx_detune_ratio, fs)
+
+        #new_signal_part, diff = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, fs, fs * tx_detune_ratio)
+
+        #orig_signal_len = len(noise_free_signal)    
+        #new_signal = np.zeros((orig_signal_len+diff,), dtype = noise_free_signal.dtype)
+        #new_signal[0:] = new_signal_part
+        #noise_free_signal = new_signal
+
+        #noise_free_signal = new_signal_part
+
+
+        if upconvert_factor != 1:
+          new_signal_len = len(noise_free_signal)
+          noise_free_signal = scipy_signal.resample(noise_free_signal, int(new_signal_len / upconvert_factor))
+          noise_free_signal = noise_free_signal.astype(np.float64)
+
+
+        frequency_shift_value = float(self.osmod.form_gui.window['in_tx_detune_fs'].get())
+        noise_free_signal = self.osmod.modulation_object.shiftAllFrequencies(noise_free_signal, frequency_shift_value, self.osmod.getTxSampleRate())
+
+
+
+      # used for re-decode
+
+      if not use_audio_sample:
+        self.osmod.modulation_object.writeFileWavSR("sampled_audio.wav", noise_free_signal, self.osmod.getTxSampleRate())
+
 
 
       self.debug.info_message("noise mode: " + str(noise_mode))
@@ -1901,23 +1985,17 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
 
 
       """ add and correct for doppler shift """
-      self.debug.info_message("processing doppler shift and downconvert...")
-      audio_array = self.osmod.modulation_object.adjustFrequencyShiftAndDopplerShiftSR(audio_array, self.values, center_frequency, self.osmod.getTxSampleRate())
-      #audio_array = self.osmod.modulation_object.adjustFrequencyShiftAndDopplerShiftSR(audio_array, self.values, center_frequency, self.osmod.sample_rate)
+      #self.debug.info_message("processing doppler shift and downconvert...")
+      #audio_array = self.osmod.modulation_object.adjustFrequencyShiftAndDopplerShiftSR(audio_array, self.values, center_frequency, self.osmod.getTxSampleRate())
 
 
 
       """ DEBUG CODE ONLY"""
-      #audio_array = self.osmod.modulation_object.alignTimePointT0(audio_array, self.osmod.getRxSampleRate(), self.osmod.getRxSymbolBlockSize())
-      #self.osmod.modulation_object.alignTimePointT0(audio_array, self.osmod.getRxSampleRate(), self.osmod.getRxSymbolBlockSize())
       original_center_frequency = self.osmod.center_frequency
 
       automatic_mode_detection = self.osmod.form_gui.window['cb_enable_automatic_mode_detection'].get()
       if automatic_mode_detection:
         audio_array, dict_signal_candidates = self.osmod.modulation_object.findDecodeCandidates(audio_array, original_center_frequency)
-
-      """ TEST CODE ONLY debug code for FFT analysis"""
-      #self.osmod.detector.detectStandingWavePulseNew([audio_array, audio_array], frequency, 0, 0, ocn.FFT_ANALYSIS)
 
 
 
@@ -1978,95 +2056,25 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
 
       """ receive section """
 
-      """ filter the input signal """
-      audio_array = self.osmod.modulation_object.apply_filterSR(audio_array, self.osmod.rx_filter, center_frequency, self.osmod.getRxSampleRate())
-      audio_array = self.osmod.modulation_object.apply_filterSR(audio_array, self.osmod.rx_filter2, center_frequency, self.osmod.getRxSampleRate())
-
-      if use_hifi_tx == True and use_hifi_rx == True:
-        audio_array = scipy_signal.resample(audio_array, int(len(audio_array) * 1/6))
-
-      """ THIS IS TEST CODE """
-      #frequency_test = self.osmod.modulation_object.getStrongestFrequencyCZT(np.append(audio_array, np.zeros((len(audio_array)*20,), dtype = audio_array.dtype)).copy(), 1380, 1385, self.osmod.sample_rate, 50000)
-      #self.debug.info_message("FREQUENCY AFTER FILTER: " + str(frequency_test))
-      """ END OF TEST CODE"""
-
-      """ reset the remainder"""
-      self.osmod.demod_2fsk8psk.remainder = np.array([])
-
-      """ split into blocks for testing..."""
-      #self.osmod.startTimer('test12_demod_timer')
-
-      rcvd_bitstring_1 = []
-      rcvd_bitstring_2 = []
-
-      how_many_blocks = max(1, int(len(text) // int(chunk_num)))
-
-      simulate_random_phase_shift = self.osmod.form_gui.window['cb_simulatephaseshift'].get()
-      simulate_random_phase_shift_add = self.osmod.form_gui.window['cb_simulatephaseshift_add'].get()
-      simulate_random_phase_shift_remove = self.osmod.form_gui.window['cb_simulatephaseshift_remove'].get()
-      simulate_mid_signal_phase_delay_thirds = self.osmod.form_gui.window['cb_simulatemidsignalphasedelatthirds'].get()
-
-      mid_signal_phase_shift_amount = int(self.osmod.form_gui.window['in_midsignalphaseshiftamount'].get())
-
-      third = int(len(audio_array) / 3)
-      first_delay_location  = third 
-      second_delay_location = third * 2
-
-      #delay_samples = 20
-      delay_samples = mid_signal_phase_shift_amount #3
-      phase_delay = np.zeros(delay_samples, dtype = audio_array.dtype)
-
-      if simulate_random_phase_shift:
-        self.debug.info_message("simulating random phase shift")
-
-        if simulate_mid_signal_phase_delay_thirds:
-          self.debug.info_message("mid signal phase shift")
-          first_part  = audio_array[0:first_delay_location]
-          second_part = audio_array[first_delay_location:second_delay_location]
-          third_part  = audio_array[second_delay_location:]
-          new_array = audio_array.copy()
-          new_array[0:first_delay_location] = first_part
-          new_array[first_delay_location:first_delay_location+delay_samples]      = phase_delay
-          new_array[first_delay_location+delay_samples:second_delay_location+delay_samples]   = second_part
-          new_array[second_delay_location+delay_samples:second_delay_location+(delay_samples * 2)] = phase_delay
-          new_array[second_delay_location+(delay_samples * 2):]   = third_part[0:(delay_samples * -2)]
-          audio_array = new_array
-
-        random_start_index1 = 0
-        if simulate_random_phase_shift_remove:
-          random_start_index1 = random.randint(0,1000)
-          self.debug.info_message("additive random phase shift")
-          audio_array = audio_array[random_start_index1:]
-
-        random_start_index2 = 0
-        if simulate_random_phase_shift_add:
-          random_start_index2 = random.randint(0,1000)
-          self.debug.info_message("subtractive random phase shift")
-          audio_array = np.concatenate((np.zeros(random_start_index2, dtype = audio_array.dtype), audio_array))
-
-        pulse_length = int((self.osmod.symbol_block_size / self.osmod.pulses_per_block))
-        self.debug.info_message("random offset modulo pulse_length: " + str((random_start_index2 - random_start_index1 + pulse_length) % pulse_length) )
-        self.debug.info_message("random offset modulo 3*pulse_length: " + str((random_start_index2 - random_start_index1 + (3*pulse_length)) % (3*pulse_length)) ) 
- 
-      how_many_blocks = 1
-      audio_block = np.array_split( audio_array , how_many_blocks, axis=0)
-      for block_count in range (how_many_blocks):
-        self.debug.info_message("num_divisor: " + str(how_many_blocks))
-        self.debug.info_message("calling demodulate_2fsk_8psk. block count: " + str(block_count))
-        decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec = self.osmod.demodulation_object.demodulate_2fsk_8psk(audio_block[block_count], frequency)
-
-        self.debug.info_message("appending bitstrings")
-        rcvd_bitstring_1.append(decoded_bitstring_1)
-        rcvd_bitstring_2.append(decoded_bitstring_2)
-
-      self.debug.info_message("complete")
+      decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec, rcvd_bitstring_1, rcvd_bitstring_2 = self.test_decode(audio_array, frequency, center_frequency, use_hifi_tx, use_hifi_rx, text, chunk_num, False)
 
 
+      """
+      self.write_to_csv(text, total_audio_length, sent_bitstring, binary_array_pre_fec, binary_array_post_fec, decoded_bitstring_1, decoded_bitstring_2, rcvd_bitstring_1, rcvd_bitstring_2, audio_array_with_unfiltered_noise, frequency, noise_free_signal, center_frequency, noise_mode, mode, padding_character, fft_filter_string, fft_interpolate_string, file_append, audio_array)
 
 
+    except:
+      self.debug.error_message("Exception in test1: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
 
 
+  def write_to_csv(self, text, total_audio_length, sent_bitstring, binary_array_pre_fec, binary_array_post_fec, decoded_bitstring_1, decoded_bitstring_2, rcvd_bitstring_1, rcvd_bitstring_2, audio_array_with_unfiltered_noise, frequency, noise_free_signal, center_frequency, noise_mode, mode, padding_character, fft_filter_string, fft_interpolate_string, file_append, audio_array):
 
+    self.debug.info_message("write_to_csv")
+
+    try:
+      """
+
+      #decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec = decode_it_inner()
 
       #self.debug.info_message("elapsed time: " + str(self.osmod.getDuration('test12_demod_timer')))
       self.debug.info_message("text len: " + str(len(text)))
@@ -2292,21 +2300,330 @@ Info: persistent_higher: [33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
       rotation_lo = self.osmod.detector.rotation_angles[0]
       rotation_hi = self.osmod.detector.rotation_angles[1]
 
+
+      first_resample_param  = self.osmod.resample_params[1]
+      second_resample_param = self.osmod.resample_params[2]
+      ressample_string = str(first_resample_param) + ":" + str(second_resample_param)
+
       disposition = self.osmod.detector.disposition
 
       pulse_train_length = self.osmod.detector.pulse_train_length
 
-      csv_data = [mode, ebn0_db, SNR_equiv_db, ber, characters_per_second, bits_per_second, noise_factor, standingwave_pattern, standingwave_location, preset_sw_pattern, chunk_size, rrc_alpha, rrc_t, extract_type, pulse_train_sigma, detector_threshold_1, detector_threshold_2, basebandconv_freq_delta, costas_damping, costas_loop_bandwidth, costas_k1, costas_k2, rotation_lo, rotation_hi, pulse_train_length, disposition, downconvert_shift,gp1,gp2, gpdepth, fdmsep, pulse_start_sigma, pulse_start_envelope_sigma,"'" + padding_character + "'", fft_filter_string, fft_interpolate_string, puncture_code, ldpc_snr, dws_skew]
+      csv_data = [mode, ebn0_db, SNR_equiv_db, ber, characters_per_second, bits_per_second, noise_factor, standingwave_pattern, standingwave_location, preset_sw_pattern, chunk_size, rrc_alpha, rrc_t, extract_type, pulse_train_sigma, detector_threshold_1, detector_threshold_2, basebandconv_freq_delta, costas_damping, costas_loop_bandwidth, costas_k1, costas_k2, rotation_lo, rotation_hi, pulse_train_length, disposition, downconvert_shift,gp1,gp2, gpdepth, fdmsep, pulse_start_sigma, pulse_start_envelope_sigma,"'" + padding_character + "'", fft_filter_string, fft_interpolate_string, puncture_code, ldpc_snr, dws_skew, ressample_string, self.osmod.decode_num_segments_passed_crc_check]
       #csv_data = [mode, ebn0_db, SNR_equiv_db, ber, characters_per_second, bits_per_second, noise_factor, standingwave_pattern, standingwave_location]
       self.osmod.analysis.writeDataToFile(csv_data, file_append)
 
-      self.debug.info_message("strongest frequency is: " + str(self.osmod.modulation_object.getStrongestFrequency(audio_array, 500, 2000)))
-      self.debug.info_message("strongest frequencies over range is: " + str(self.osmod.modulation_object.getStrongestFrequencies(audio_array, 20, 500, 2000)))
+      #self.debug.info_message("strongest frequency is: " + str(self.osmod.modulation_object.getStrongestFrequency(audio_array, 500, 2000)))
+      #self.debug.info_message("strongest frequencies over range is: " + str(self.osmod.modulation_object.getStrongestFrequencies(audio_array, 20, 500, 2000)))
 
       #timestamp = datetime.utcnow().strftime('%y%m%d%H%M%S')
       timestamp = datetime.utcnow().strftime('%Y/%m/%d %H:%M')
       self.debug.info_message("timestamp UTC: " + str(timestamp))
 
+      self.debug.info_message("param 1: " + str(self.osmod.param_1) )
+      self.debug.info_message("param 2: " + str(self.osmod.param_2) )
+
 
     except:
       self.debug.error_message("Exception in test1: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+
+
+
+  #(audio_array, total_audio_length, sent_bitstring, binary_array_pre_fec, decoded_bitstring_1, decoded_bitstring_2, rcvd_bitstring_1, rcvd_bitstring_2, audio_array_with_unfiltered_noise, frequency, noise_free_signal, center_frequency, noise_mode, mode, padding_character, fft_filter_string, fft_interpolate_string, file_append, use_hifi_tx, use_hifi_rx, chunk_num, is_re_decode)
+
+  def test_decode(self, audio_array, frequency, center_frequency, use_hifi_tx, use_hifi_rx, text, chunk_num, is_re_decode):
+
+    self.debug.info_message("test_decode")
+
+    try:
+
+      rcvd_bitstring_1 = []
+      rcvd_bitstring_2 = []
+
+      use_audio_sample = self.osmod.form_gui.window['cb_test_routine_use_audio_sample'].get()
+      if use_audio_sample == False and is_re_decode == False:
+        audio_array = self.osmod.form_gui.osmod.modulation_object.readFileWav('sampled_audio.wav')
+        audio_array = audio_array * 0.00001 * float(self.osmod.getSliderAmplitude())
+
+      if is_re_decode == False:
+        self.osmod.lds_ratio_history = []
+        self.osmod.fs_history = []
+
+
+      def decode_it_inner():
+        nonlocal audio_array
+        nonlocal rcvd_bitstring_1
+        nonlocal rcvd_bitstring_2
+
+        """ add and correct for doppler shift """
+        self.debug.info_message("processing doppler shift and downconvert...")
+        audio_array = self.osmod.modulation_object.adjustFrequencyShiftAndDopplerShiftSR(audio_array, self.values, center_frequency, self.osmod.getTxSampleRate())
+
+        """ filter the input signal """
+        audio_array = self.osmod.modulation_object.apply_filterSR(audio_array, self.osmod.rx_filter, center_frequency, self.osmod.getRxSampleRate())
+        audio_array = self.osmod.modulation_object.apply_filterSR(audio_array, self.osmod.rx_filter2, center_frequency, self.osmod.getRxSampleRate())
+
+        if use_hifi_tx == True and use_hifi_rx == True:
+          audio_array = scipy_signal.resample(audio_array, int(len(audio_array) * 1/6))
+
+        """ THIS IS TEST CODE """
+        #frequency_test = self.osmod.modulation_object.getStrongestFrequencyCZT(np.append(audio_array, np.zeros((len(audio_array)*20,), dtype = audio_array.dtype)).copy(), 1380, 1385, self.osmod.sample_rate, 50000)
+        #self.debug.info_message("FREQUENCY AFTER FILTER: " + str(frequency_test))
+        """ END OF TEST CODE"""
+
+        """ reset the remainder"""
+        self.osmod.demod_2fsk8psk.remainder = np.array([])
+
+        """ split into blocks for testing..."""
+
+        rcvd_bitstring_1 = []
+        rcvd_bitstring_2 = []
+
+        how_many_blocks = 1 #max(1, int(len(text) // int(chunk_num)))
+
+        simulate_random_phase_shift = self.osmod.form_gui.window['cb_simulatephaseshift'].get()
+        simulate_random_phase_shift_add = self.osmod.form_gui.window['cb_simulatephaseshift_add'].get()
+        simulate_random_phase_shift_remove = self.osmod.form_gui.window['cb_simulatephaseshift_remove'].get()
+        simulate_mid_signal_phase_delay_thirds = self.osmod.form_gui.window['cb_simulatemidsignalphasedelatthirds'].get()
+
+        mid_signal_phase_shift_amount = int(self.osmod.form_gui.window['in_midsignalphaseshiftamount'].get())
+
+        third = int(len(audio_array) / 3)
+        first_delay_location  = third 
+        second_delay_location = third * 2
+
+        #delay_samples = 20
+        delay_samples = mid_signal_phase_shift_amount #3
+        phase_delay = np.zeros(delay_samples, dtype = audio_array.dtype)
+
+        if simulate_random_phase_shift:
+          self.debug.info_message("simulating random phase shift")
+
+          if simulate_mid_signal_phase_delay_thirds:
+            self.debug.info_message("mid signal phase shift")
+            first_part  = audio_array[0:first_delay_location]
+            second_part = audio_array[first_delay_location:second_delay_location]
+            third_part  = audio_array[second_delay_location:]
+            new_array = audio_array.copy()
+            new_array[0:first_delay_location] = first_part
+            new_array[first_delay_location:first_delay_location+delay_samples]      = phase_delay
+            new_array[first_delay_location+delay_samples:second_delay_location+delay_samples]   = second_part
+            new_array[second_delay_location+delay_samples:second_delay_location+(delay_samples * 2)] = phase_delay
+            new_array[second_delay_location+(delay_samples * 2):]   = third_part[0:(delay_samples * -2)]
+            audio_array = new_array
+
+          random_start_index1 = 0
+          if simulate_random_phase_shift_remove:
+            random_start_index1 = random.randint(0,1000)
+            self.debug.info_message("additive random phase shift")
+            audio_array = audio_array[random_start_index1:]
+
+          random_start_index2 = 0
+          if simulate_random_phase_shift_add:
+            random_start_index2 = random.randint(0,1000)
+            self.debug.info_message("subtractive random phase shift")
+            audio_array = np.concatenate((np.zeros(random_start_index2, dtype = audio_array.dtype), audio_array))
+
+          pulse_length = int((self.osmod.symbol_block_size / self.osmod.pulses_per_block))
+          self.debug.info_message("random offset modulo pulse_length: " + str((random_start_index2 - random_start_index1 + pulse_length) % pulse_length) )
+          self.debug.info_message("random offset modulo 3*pulse_length: " + str((random_start_index2 - random_start_index1 + (3*pulse_length)) % (3*pulse_length)) ) 
+ 
+        how_many_blocks = 1
+        audio_block = np.array_split( audio_array , how_many_blocks, axis=0)
+        for block_count in range (how_many_blocks):
+          self.debug.info_message("num_divisor: " + str(how_many_blocks))
+          self.debug.info_message("calling demodulate_2fsk_8psk. block count: " + str(block_count))
+          decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec = self.osmod.demodulation_object.demodulate_2fsk_8psk(audio_block[block_count], frequency)
+
+          self.debug.info_message("appending bitstrings")
+          rcvd_bitstring_1.append(decoded_bitstring_1)
+          rcvd_bitstring_2.append(decoded_bitstring_2)
+
+        self.debug.info_message("complete")
+
+        return decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec
+
+
+      def decode_it():
+        nonlocal audio_array
+
+        saved_audio_array_decodes = audio_array.copy()
+
+        if is_re_decode == False:
+          self.osmod.crc_decode_history = []
+          self.osmod.lds_ratio_history = []
+          self.osmod.fs_history = []
+          self.osmod.best_fragments = []
+          self.osmod.best_fragments_pass_fail = []
+
+        self.osmod.test_signal = []
+
+        decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec = decode_it_inner()
+
+        auto_correct_1 = self.osmod.form_gui.window['cb_enable_block_level_resample_auto_correct'].get()
+        auto_correct_2 = self.osmod.form_gui.window['cb_enable_auto_correct_frequency_only'].get()
+        auto_correct_alternative_enabled = self.osmod.form_gui.window['cb_enable_auto_correct_alternative'].get()
+
+        self.debug.info_message("auto_correct_1: " + str(auto_correct_1))
+        self.debug.info_message("auto_correct_2: " + str(auto_correct_2))
+        self.debug.info_message("decode_failed_crc_check: " + str(self.osmod.decode_failed_crc_check))
+        self.debug.info_message("resample_params_2: " + str(self.osmod.resample_params_2))
+
+        self.debug.info_message("solve history: " + str(self.osmod.crc_decode_history ))
+        self.debug.info_message("lds_ratio_history: " + str(self.osmod.lds_ratio_history ))
+        self.debug.info_message("fs_history: " + str(self.osmod.fs_history ))
+
+        saved_crc_segments = 0
+        max_segments = max(1, self.osmod.decode_max_segments)
+        saved_params = (0,0)
+        saved_message = ""
+
+        if auto_correct_1 or auto_correct_2:
+          if auto_correct_alternative_enabled and (self.osmod.decode_failed_crc_check == True or self.osmod.decode_num_segments_passed_crc_check != max_segments) and self.osmod.resample_params_2 != []:
+            if self.osmod.decode_failed_crc_check == False:
+              saved_params = (self.osmod.resample_params[1], self.osmod.resample_params[2])
+              saved_crc_segments = self.osmod.decode_num_segments_passed_crc_check
+              saved_message = self.osmod.last_received_message
+
+            lds_converge_option = self.osmod.form_gui.window['combo_lds_converge_options'].get()
+            continue_loop = True
+            time_a = time.perf_counter() 
+            calc_lds_params = self.osmod.form_gui.window['cb_calc_lds_params'].get()
+
+            if calc_lds_params:
+              continue_loop = False
+
+            while continue_loop and self.osmod.decode_num_segments_passed_crc_check != max_segments:
+
+              for decode_count in range (0, len(self.osmod.resample_params_2)):
+
+                self.debug.info_message("max_segments: " + str(max_segments ))
+                self.debug.info_message("saved_crc_segments: " + str(saved_crc_segments))
+
+                first_param = self.osmod.resample_params_2[decode_count][0]
+                second_param = self.osmod.resample_params_2[decode_count][1]
+                self.osmod.resample_params = [ocn.RESAMPLE_AVAILABLE, first_param, second_param, self.osmod.resample_params[3]]
+
+                audio_array = saved_audio_array_decodes.copy()
+
+                try:
+                  decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec = decode_it_inner()
+                except:
+                  self.debug.error_message("Ignore error: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+                  self.osmod.decode_failed_crc_check = True
+                  self.osmod.decode_max_segments = 0
+
+                max_segments = max(max_segments, self.osmod.decode_max_segments)
+
+                self.debug.info_message("decode_count: " + str(decode_count))
+
+                if self.osmod.decode_failed_crc_check == False:
+                  if self.osmod.decode_num_segments_passed_crc_check == max_segments:
+                    break
+
+                  if self.osmod.decode_num_segments_passed_crc_check > saved_crc_segments:
+                    saved_crc_segments = self.osmod.decode_num_segments_passed_crc_check
+                    saved_params = (first_param, second_param)
+                    saved_message = self.osmod.last_received_message
+
+                  if lds_converge_option == "25%":
+                    self.debug.info_message("testing 25%")
+                    if self.osmod.decode_num_segments_passed_crc_check == max_segments * 0.25:
+                      continue_loop = False
+                      break
+                  elif lds_converge_option == "50%":
+                    self.debug.info_message("testing 50%")
+                    if self.osmod.decode_num_segments_passed_crc_check == max_segments * 0.50:
+                      continue_loop = False
+                      break
+                  elif lds_converge_option == "75%":
+                    self.debug.info_message("testing 75%")
+                    if self.osmod.decode_num_segments_passed_crc_check == max_segments * 0.75:
+                      continue_loop = False
+                      break
+
+                        
+                time_b = time.perf_counter()
+                elapsed = time_b - time_a
+                if lds_converge_option == "5 Seconds":
+                  self.debug.info_message("testing 5 Seconds")
+                  if elapsed > 5:
+                    continue_loop = False
+                    break
+                elif lds_converge_option == "10 Seconds":
+                  self.debug.info_message("testing 10 Seconds")
+                  if elapsed > 10:
+                    continue_loop = False
+                    break
+                elif lds_converge_option == "30 Seconds":
+                  self.debug.info_message("testing 30 Seconds")
+                  if elapsed > 30:
+                    continue_loop = False
+                    break
+
+                self.debug.info_message("getConvergeOptionsLDS: " + str(self.osmod.getConvergeOptionsLDS() ))
+                if self.osmod.getConvergeOptionsLDS() == "Stop":
+                  self.debug.info_message("terminating loop")
+                  continue_loop = False
+                  break
+
+
+            self.debug.info_message("max_segments: " + str(max_segments))
+            self.debug.info_message("saved_params: " + str(saved_params))
+            self.debug.info_message("saved_crc_segments: " + str(saved_crc_segments))
+            if self.osmod.decode_num_segments_passed_crc_check != max_segments: 
+              self.debug.info_message("redisplay best result")
+
+              self.debug.info_message("self.osmod.best_fragments: " + str(self.osmod.best_fragments))
+
+              reconstituted_message = ''
+              fragments = self.osmod.best_fragments
+              for frag_count in range(0, len(fragments)):
+                fragment = fragments[frag_count]
+                reconstituted_message = reconstituted_message + fragment
+
+              self.osmod.displayReceivedMessage(reconstituted_message, True, True, True)
+
+
+            if False: #self.osmod.decode_num_segments_passed_crc_check == max_segments: 
+              enabled = self.osmod.form_gui.window['cb_enable_fine_tune_resample'].get()
+              if enabled:
+                current_setting = self.values['slider_resample_fine_tune']
+                self.osmod.form_gui.window['slider_resample_fine_tune'].update(float(self.osmod.current_lds_ratio * current_setting))
+              else:
+                self.osmod.form_gui.window['slider_resample_fine_tune'].update(float(self.osmod.current_lds_ratio))
+
+              enabled = self.osmod.form_gui.window['cb_enable_fine_tune_frequency'].get()
+              if enabled:
+                current_setting = self.values['slider_freq_fine_tune']
+                self.osmod.form_gui.window['slider_freq_fine_tune'].update(float(self.osmod.current_fs + current_setting))
+              else:
+                self.osmod.form_gui.window['slider_freq_fine_tune'].update(float(self.osmod.current_fs))
+
+              self.osmod.form_gui.window['cb_enable_fine_tune_resample'].update(True)
+              self.osmod.form_gui.window['cb_enable_fine_tune_frequency'].update(True)
+
+              #self.osmod.crc_decode_history = []
+              #self.osmod.lds_ratio_history = []
+              #self.osmod.fs_history = []
+              self.osmod.current_fs = 0.0
+              self.osmod.current_lds_ratio = 1.0
+
+
+            self.osmod.test_signal = []
+
+            self.debug.info_message("solve history: " + str(self.osmod.crc_decode_history ))
+            self.debug.info_message("lds_ratio_history: " + str(self.osmod.lds_ratio_history ))
+            self.debug.info_message("fs_history: " + str(self.osmod.fs_history ))
+
+        return decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec
+
+
+      decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec = decode_it()
+
+      return decoded_bitstring_1, decoded_bitstring_2, binary_array_post_fec, rcvd_bitstring_1, rcvd_bitstring_2
+
+
+    except:
+      self.debug.error_message("Exception in test1: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+

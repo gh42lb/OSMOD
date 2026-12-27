@@ -259,6 +259,42 @@ class OsmodAnalysis(object):
           test.testRoutine2(mode, form_gui, values, noise, text_num, chunk_num, carrier_separation_override, amplitude, file_append)
 
 
+        elif test_type == 'Doppler Params':
+          noise = values['btn_slider_awgn']
+          form_gui.window['cb_override_re_decode'].update(True)
+          form_gui.window['cb_enable_tx_detune'].update(True)
+          if count % 10 == 0:
+            select_random = True
+
+            center_frequency = self.osmod.getCenterFrequency()
+            test_span = int(self.osmod.getAperture())
+            lo_frequency = center_frequency - test_span
+            high_frequency = center_frequency + test_span
+            lo_ratio = lo_frequency / center_frequency
+            high_ratio = high_frequency / center_frequency
+
+            random_1 = (float)(random.randint(int(lo_ratio*100),int(high_ratio*100)) / 100 )
+            form_gui.window['in_tx_detune_ratio'].update(random_1)
+
+            #signal_padding = (int(((center_frequency + test_span) / center_frequency) * sample_rate) - sample_rate) * upconvert_factor
+
+            if select_random:
+              random_1 = (float)(random.randint(10,40) / 100 )
+              random_2 = (float)(random.randint(-100,100) / 100 ) 
+              random_3 = (float)(random.randint(-100,100) / 100 ) 
+              random_4 = (float)(random.randint(-100,100) / 100 ) 
+            else:
+              random_1 = 0.22 #(float)( (count / 10.0) / 100.0 ) #iterate 2000 times
+              random_2 = (float)(((count / 10.0) - 100.0) / 100.0 ) 
+              random_3 = (float)(((count / 10.0) - 100.0) / 100.0 ) 
+              random_4 = (float)(((count / 10.0) - 100.0) / 100.0 ) 
+
+            random_string = str(random_1) + ',' + str(random_2) + ',' + str(random_3) + ',' + str(random_4)
+            form_gui.window['in_dws_skew'].update(random_string)
+          test.testRoutine2(mode, form_gui, values, noise, text_num, chunk_num, carrier_separation_override, amplitude, file_append)
+
+
+
         elif test_type == 'DWS & Skew':
           noise = values['btn_slider_awgn']
           form_gui.window['cb_override_dws_skew'].update(True)

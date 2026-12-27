@@ -24,6 +24,7 @@ from scipy.fft import fft
 from numpy.fft import ifft
 from scipy.signal import periodogram, zoom_fft, lfilter
 from scipy.ndimage import gaussian_filter1d, gaussian_filter
+from collections import Counter
 
 from numpy.polynomial import Chebyshev as T
 from scipy import stats
@@ -1349,7 +1350,7 @@ class ModemCoreUtils(object):
 
 
   def getStrongestFrequencyCZT(self, signal, lo, high, samplerate, czt_num_points):
-    self.debug.info_message("getStrongestFrequencyCZT")
+    #self.debug.info_message("getStrongestFrequencyCZT")
     try:
       #num_points=5000 #number of frequency bins
       num_points = czt_num_points #50000 #number of frequency bins
@@ -1361,8 +1362,8 @@ class ModemCoreUtils(object):
 
     except:
       self.debug.error_message("Exception in getStrongestFrequencyCZT: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
-    finally:
-      self.debug.info_message("Completed getStrongestFrequencyCZT: ")
+    #finally:
+    #  self.debug.info_message("Completed getStrongestFrequencyCZT: ")
 
     return strongest_freq
 
@@ -1791,10 +1792,10 @@ class ModemCoreUtils(object):
       frequencies = fft_freq_frequencies[positive_frequency_indices]
 
       top_N_frequencies, top_N_magnitudes = self.getStrongestN(frequencies, fft_magnitudes, N)
-      self.debug.info_message("Top " + str(N) + " Frequencies: " + str(top_N_frequencies))
-      self.debug.info_message("Top " + str(N) + " Frequencies * 4: " + str(top_N_frequencies * 4))
+      #self.debug.info_message("Top " + str(N) + " Frequencies: " + str(top_N_frequencies))
+      #self.debug.info_message("Top " + str(N) + " Frequencies * 4: " + str(top_N_frequencies * 4))
 
-      self.debug.info_message("Top " + str(N) + " Magnitudes: " + str(top_N_magnitudes))
+      #self.debug.info_message("Top " + str(N) + " Magnitudes: " + str(top_N_magnitudes))
 
 
     except:
@@ -2252,6 +2253,8 @@ class ModemCoreUtils(object):
 
       self.debug.info_message("param 1: " + str((observed_f1 * upconvert_factor) - self.osmod.getCenterFrequency()))
       self.debug.info_message("param 2: " + str((observed_f2 * upconvert_factor) - self.osmod.getCenterFrequency()))
+      self.osmod.param_1 = (observed_f1 * upconvert_factor) - self.osmod.getCenterFrequency()
+      self.osmod.param_2 = (observed_f2 * upconvert_factor) - self.osmod.getCenterFrequency()
 
 
       term_1 = (f2 - f1)
@@ -2272,7 +2275,8 @@ class ModemCoreUtils(object):
       averaged_doppler_shift_amount = (f1_shift_amount + f2_shift_amount) /2
 
       #self.osmod.form_gui.window['text_decode_lds_correction_hz'].update("LDS: " + "{:.9f}".format(averaged_doppler_shift_amount) )
-      self.osmod.form_gui.window['text_decode_lds_correction_hz'].update("LDS: " + "{:.9f}".format(averaged_doppler_shift_amount * upconvert_factor) )
+      #self.osmod.form_gui.window['text_decode_lds_correction_hz'].update("LDS: " + "{:.9f}".format(averaged_doppler_shift_amount * upconvert_factor) )
+      self.osmod.form_gui.window['text_decode_lds_correction_hz'].update("LDS: " + "{:.5f}".format(lds_ratio) )
 
 
       if abs(averaged_doppler_shift_amount) > 5:
@@ -2280,22 +2284,44 @@ class ModemCoreUtils(object):
       else:
         self.osmod.form_gui.window['text_decode_lds_correction_hz'].update(text_color = 'light green') 
 
-      frequency_correction_f1 = f1 - (observed_f1 - f1_shift_amount)
-      frequency_correction_f2 = f2 - (observed_f2 - f2_shift_amount)
 
-      averaged_frequency_shift_amount = (frequency_correction_f1 + frequency_correction_f2) /2
 
+
+      frequency_shift_value = ((f2 - observed_f2_ds ) + (f1 - observed_f1_ds)) / 2.0 
+
+
+
+      #frequency_correction_f1 = f1 - (observed_f1 - f1_shift_amount)
+      #frequency_correction_f2 = f2 - (observed_f2 - f2_shift_amount)
+      #averaged_frequency_shift_amount = (frequency_correction_f1 + frequency_correction_f2) /2
       #self.osmod.form_gui.window['text_decode_fs_correction_hz'].update("FS: " + "{:.9f}".format(averaged_frequency_shift_amount) )
-      self.osmod.form_gui.window['text_decode_fs_correction_hz'].update("FS: " + "{:.9f}".format(averaged_frequency_shift_amount * upconvert_factor) )
-
-      if abs(averaged_frequency_shift_amount) > 5:
+      #self.osmod.form_gui.window['text_decode_fs_correction_hz'].update("FS: " + "{:.9f}".format(averaged_frequency_shift_amount * upconvert_factor) )
+      self.osmod.form_gui.window['text_decode_fs_correction_hz'].update("FS: " + "{:.5f}".format(frequency_shift_value * upconvert_factor) )
+      #if abs(averaged_frequency_shift_amount) > 5:
+      if abs(frequency_shift_value * upconvert_factor) > self.osmod.getAperture():
         self.osmod.form_gui.window['text_decode_fs_correction_hz'].update(text_color = 'red') 
       else:
         self.osmod.form_gui.window['text_decode_fs_correction_hz'].update(text_color = 'light green') 
 
-      frequency_shift_value = ((f2 - observed_f2_ds ) + (f1 - observed_f1_ds)) / 2.0 
+
+
+
+
+
+
+
+
+
+
+
 
       fs_only_value = f1 - observed_f1
+
+      #self.osmod.lds_ratio_history.append(float(lds_ratio))
+      #self.osmod.fs_history.append(float(frequency_shift_value))
+      #self.osmod.current_lds_ratio = lds_ratio
+      #self.osmod.current_fs = frequency_shift_value * upconvert_factor
+
 
       return lds_ratio, frequency_shift_value, fs_only_value
     except:
@@ -2382,8 +2408,143 @@ class ModemCoreUtils(object):
 
       lds_and_fs_auto_correct = self.osmod.form_gui.window['cb_enable_block_level_resample_auto_correct'].get()
       fs_ony_auto_correct = self.osmod.form_gui.window['cb_enable_auto_correct_frequency_only'].get()
+
       if lds_and_fs_auto_correct:
-      #if True:
+
+        def find_padding_length(calc_params_list, loop_max_value):
+          self.debug.info_message("FIND PADDING LENGTH")
+
+          abs_accuracy_fs = 0.1
+          abs_accuracy_lds = 0.005
+          rel_accuracy = 0.0
+
+          center_frequency = self.osmod.getCenterFrequency()
+          test_span = int(self.osmod.getAperture())
+          lo_frequency = center_frequency - test_span
+          high_frequency = center_frequency + test_span
+          lo_ratio = lo_frequency / center_frequency
+          high_ratio = high_frequency / center_frequency
+
+          signal_padding = (int(((center_frequency + test_span) / center_frequency) * sample_rate) - sample_rate) * upconvert_factor
+          self.debug.info_message("signal_padding: " + str(signal_padding))
+
+          if calc_params_list == False: 
+            num_dp = 2
+          else:
+            num_dp = 6 #4
+
+          param_combinations_array = []
+          list_of_ratio_fs = []
+          params_list = []
+          frequent_params_list = []
+          params_dict = {}
+
+
+          if True:
+            for outer_converge_count in range(0,loop_max_value):
+              self.debug.info_message("RANDOM PADDING AMOUNT")
+
+              if True: 
+                test_signal = orig_signal.copy()
+
+                random_padding_amount = random.randint(0, signal_padding * 2) - signal_padding
+                random_start = random.randint(0, 11)
+
+                self.debug.info_message("random_padding_amount: " + str(random_padding_amount))
+
+                self.osmod.post_message_padding = random_padding_amount
+                self.osmod.pre_message_padding = random_start
+
+                running_diff = random_padding_amount
+                if running_diff < 0:
+
+                  test_signal = test_signal[0:len(test_signal) + running_diff]
+                  test_signal = np.append(np.zeros((random_start,), dtype = test_signal.dtype), test_signal)
+
+                  self.debug.info_message("len(test_signal): " + str(len(test_signal)))
+                elif running_diff > 0:
+
+                  test_signal = np.append(test_signal, np.zeros((running_diff,), dtype = test_signal.dtype))
+                  test_signal = np.append(np.zeros((random_start,), dtype = test_signal.dtype), test_signal)
+
+                  self.debug.info_message("len(test_signal): " + str(len(test_signal)))
+
+              discard = False
+
+              adjust_ratio_test, fs_value_test, fs_only_test = ratio_method(test_signal, [f1, f2], padding_factor, upconvert_factor, frequency_delta, czt_num_points, num_dp, sample_rate)
+
+              if len(self.osmod.fs_history) != 0:
+                discard = True
+                if fs_value_test > self.osmod.fs_lo and fs_value_test < self.osmod.fs_hi:
+                  discard = False
+              if len(self.osmod.lds_ratio_history) != 0:
+                discard = True
+                if adjust_ratio_test > self.osmod.lds_ratio_lo and adjust_ratio_test < self.osmod.lds_ratio_hi:
+                  discard = False
+
+
+              if discard == False and adjust_ratio_test >= lo_ratio and adjust_ratio_test <= high_ratio and fs_value_test <= test_span / upconvert_factor:
+                if calc_params_list == True:
+                  #test_item = "{:.4f}".format(adjust_ratio_test) + ":" + "{:.4f}".format(fs_value_test)
+                  #test_item = "{:.3f}".format(adjust_ratio_test) + ":" + "{:.3f}".format(fs_value_test)
+                  #test_item = "{:.2f}".format(adjust_ratio_test) + ":" + "{:.2f}".format(fs_value_test)
+                  test_item = "{:.4f}".format(adjust_ratio_test) + ":" + "{:.4f}".format(fs_value_test)
+                  #test_item = "{:.2f}".format(adjust_ratio_test) + ":" + "{:.6f}".format(fs_value_test)
+                  #test_item = "{:.4f}".format(adjust_ratio_test) + ":" + "{:.6f}".format(fs_value_test)
+                  #test_item = "{:.6f}".format(adjust_ratio_test) + ":" + "{:.6f}".format(fs_value_test)
+                  #test_item = "{:.2f}".format(adjust_ratio_test) + ":" + "{:.1f}".format(fs_value_test)
+
+                  param_combinations_array.append((float(self.osmod.param_1), float(self.osmod.param_2))) 
+                  if test_item not in list_of_ratio_fs:
+                    list_of_ratio_fs.append(test_item)
+                    params_list.append((float(self.osmod.param_1), float(self.osmod.param_2)))
+                    params_dict[test_item] = 0
+                  else:
+                    params_dict[test_item] = params_dict[test_item] + 1
+                    if params_dict[test_item] == 15:
+                      frequent_params_list.append((float(self.osmod.param_1), float(self.osmod.param_2)))
+                else:
+                  self.osmod.current_lds_ratio = adjust_ratio_test
+                  self.osmod.current_fs = fs_value_test * upconvert_factor
+
+                  return test_signal, adjust_ratio_test, fs_value_test
+
+            if calc_params_list == True:
+
+              self.debug.info_message("param_combinations_array: " + str(param_combinations_array))
+
+              sorted_counts = Counter(param_combinations_array).most_common()
+
+              self.debug.info_message("sorted_counts: " + str(sorted_counts))
+
+              formatted_array = []
+              for top_twenty in range(0, min(20, len(sorted_counts))):
+                item1 = sorted_counts[top_twenty][0]
+                formatted_array.append(item1)
+
+              self.debug.info_message("sorted_counts: " + str(sorted_counts))
+              self.debug.info_message("formatted_array: " + str(formatted_array))
+
+              self.debug.info_message("list_of_ratio_fs: " + str(list_of_ratio_fs))
+              self.debug.info_message("len(list_of_ratio_fs): " + str(len(list_of_ratio_fs)))
+              self.debug.info_message("params_list: " + str(params_list))
+              self.debug.info_message("params_dict: " + str(params_dict))
+              self.debug.info_message("frequent_params_list: " + str(frequent_params_list))
+
+          return orig_signal, adjust_ratio, calculated_frequency_shift_value
+
+
+
+
+
+        calc_lds_params = self.osmod.form_gui.window['cb_calc_lds_params'].get()
+        if calc_lds_params:
+          signal, adjust_ratio, calculated_frequency_shift_value = find_padding_length(True, 1000)
+        else:
+          signal, adjust_ratio, calculated_frequency_shift_value = find_padding_length(False, 20)
+        delta_increments = int(len(signal))
+
+
         new_signal_part, diff = self.osmod.modulation_object.resampleDopplerShift(signal, fs / adjust_ratio, fs)
         #new_signal_part, diff = self.osmod.modulation_object.resampleDopplerShiftFFT(signal, adjust_ratio)
 
@@ -2425,7 +2586,7 @@ class ModemCoreUtils(object):
 
 
   def resolveFrequencyToNDP(self, signal, padding_factor, guess, delta, dp, iter_count, max_iter, czt_num_points, sample_rate):
-    self.debug.info_message("resolveFrequencyToNDP")
+    #self.debug.info_message("resolveFrequencyToNDP")
     try:
       max_resolution = False
       #max_resolution = True
@@ -2437,8 +2598,8 @@ class ModemCoreUtils(object):
 
       #czt_num_points = 8000
 
-      self.debug.info_message("guess: " + str(guess))
-      self.debug.info_message("iter_count: " + str(iter_count))
+      #self.debug.info_message("guess: " + str(guess))
+      #self.debug.info_message("iter_count: " + str(iter_count))
       #padding_factor = 0
 
       if iter_count == 0:
@@ -2453,10 +2614,10 @@ class ModemCoreUtils(object):
         frequency_test = self.resolveFrequencyToNDP(signal, padding_factor, frequency_test, delta * accuracy_jump, dp, iter_count+1, max_iter, czt_num_points, sample_rate)
         return frequency_test
       else:
-        if iter_count > max_iter:
-          self.debug.info_message("FAIL. accuracy is : " + str(accuracy))
-        else:
-          self.debug.info_message("SUCCESS! accuracy is : " + str(accuracy))
+        #if iter_count > max_iter:
+        #  self.debug.info_message("FAIL. accuracy is : " + str(accuracy))
+        #else:
+        #  self.debug.info_message("SUCCESS! accuracy is : " + str(accuracy))
         return frequency_test
 
     except:
@@ -2642,6 +2803,7 @@ class ModemCoreUtils(object):
       """ Apply manual frequency shift """
       enable_fine_tune_frequency = self.osmod.form_gui.window['cb_enable_fine_tune_frequency'].get()
       if enable_fine_tune_frequency:
+        self.debug.info_message("manual frequency shift")
         frequency_shift_value = values['slider_freq_fine_tune']
         noise_free_signal = self.osmod.modulation_object.shiftAllFrequencies(noise_free_signal, frequency_shift_value, sample_rate)
         #noise_free_signal = self.osmod.modulation_object.shiftAllFrequencies(noise_free_signal, -1 * frequency_shift_value)
@@ -2658,14 +2820,17 @@ class ModemCoreUtils(object):
 
       """ Apply manual doppler shift """
       if enable_fine_tune_resample:
+        self.debug.info_message("manual doppler shift")
         doppler_shift_value = values['slider_resample_fine_tune']
         #noise_free_signal = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, 8000, 8000 * doppler_shift_value)
         #noise_free_signal = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, 800000, 800002). # need to be this accurate for correct decode
         #noise_free_signal = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, 8000, 8100)
         #noise_free_signal = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, 8100, 8000)
         #noise_free_signal, _ = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, self.osmod.sample_rate, self.osmod.sample_rate * doppler_shift_value)
+
         noise_free_signal, _ = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, sample_rate, sample_rate * doppler_shift_value)
 
+        #noise_free_signal, _ = self.osmod.modulation_object.resampleDopplerShift(noise_free_signal, sample_rate, sample_rate / doppler_shift_value)
 
       """ auto correct non-linear doppler shift"""
       enable_nonllinear_doppler_auto_correct = self.osmod.form_gui.window['cb_enable_block_level_resample_auto_correct'].get()
@@ -2687,8 +2852,15 @@ class ModemCoreUtils(object):
           #noise_free_signal = self.osmod.modulation_object.nonLinearDopplerShiftAutoCorrectAlgo3(self.getDopplerRatioFromDoubleCarrier, noise_free_signal, [f1, f2], [0.002, 1, 10, 6, 2, 5000, 8])  #this for 12800 mode
           #noise_free_signal = self.osmod.modulation_object.nonLinearDopplerShiftAutoCorrectAlgo3(self.getDopplerRatioFromDoubleCarrier, noise_free_signal, [f1, f2], [0.002, 1, 1, 6, 2, 1000, 10])  #this for 12800 mode
           #noise_free_signal = self.osmod.modulation_object.nonLinearDopplerShiftAutoCorrectAlgo3(self.getDopplerRatioFromDoubleCarrier, noise_free_signal, [f1, f2], [0.002, 1, 12, 0.25, 2, 4000, 10])  #this for 12800 mode
-          noise_free_signal = self.osmod.modulation_object.nonLinearDopplerShiftAutoCorrectAlgo3(self.getDopplerRatioFromDoubleCarrier, noise_free_signal, [f1, f2], [0.002, 1, 4, 3, 2, 4000, 4], sample_rate)  #this for 12800 mode
           #noise_free_signal = self.osmod.modulation_object.nonLinearDopplerShiftAutoCorrectAlgo3(self.getDopplerRatioFromDoubleCarrier, noise_free_signal, [f1, f2], [0.002, 1, 10, 0.25, 2, 5000])  #this for 12800 mode
+
+          #if sample_rate == 8000:
+          #  upconvert_factor_test = 4
+          #elif sample_rate == 48000:
+          upconvert_factor_test = 2
+
+          #noise_free_signal = self.osmod.modulation_object.nonLinearDopplerShiftAutoCorrectAlgo3(self.getDopplerRatioFromDoubleCarrier, noise_free_signal, [f1, f2], [0.002, 1, 4, 3, 2, 4000, 4], sample_rate)  #this for 12800 mode
+          noise_free_signal = self.osmod.modulation_object.nonLinearDopplerShiftAutoCorrectAlgo3(self.getDopplerRatioFromDoubleCarrier, noise_free_signal, [f1, f2], [0.002, 1, upconvert_factor_test, 3, 2, 4000, 4], sample_rate)  #this for 12800 mode
 
 
           #self.calcAlignmentMetrics(noise_free_signal, [center_frequency + self.osmod.getTxResampleParams()[1], center_frequency + self.osmod.getTxResampleParams()[2]], 1, sample_rate)
@@ -2739,7 +2911,7 @@ class ModemCoreUtils(object):
       return noise_free_signal
 
     except:
-      self.debug.error_message("Exception in linearDopplerShiftAutoCorrect: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
+      self.debug.error_message("Exception in adjustFrequencyShiftAndDopplerShiftCommon: " + str(sys.exc_info()[0]) + str(sys.exc_info()[1] ))
 
 
   def appendTableRow(self, message, sender_callsign, locator):
@@ -3452,7 +3624,10 @@ class ModemCoreUtils(object):
 
         signal_start = dict_signal_start[center_frequency]
         signal_end   = dict_signal_end[center_frequency]
-        current_signal_length = (signal_end - signal_start) / 8000.0
+
+        #current_signal_length = (signal_end - signal_start) / 8000.0
+        current_signal_length = (signal_end - signal_start) / self.osmod.getRxSampleRate()
+
         mode_name, ignore_it, ideal = getModeNameFromSignalLength(center_frequency, current_signal_length, signal_start, signal_end)
         if ignore_it == False:
           dict_signal_candidates[center_frequency] = {"signal_start": signal_start, "signal_end": signal_end, "signal_length": current_signal_length, "mode_name": mode_name, "ideal_siglen": ideal}
@@ -3472,9 +3647,12 @@ class ModemCoreUtils(object):
         signal_end   = int(dict_signal_end[self.osmod.center_frequency])
         self.debug.info_message("signal_end: " + str(signal_end))
 
-        current_signal_length = (dict_signal_end[self.osmod.center_frequency] - dict_signal_start[self.osmod.center_frequency]) / 8000.0
+        #current_signal_length = (dict_signal_end[self.osmod.center_frequency] - dict_signal_start[self.osmod.center_frequency]) / 8000.0
+        current_signal_length = (dict_signal_end[self.osmod.center_frequency] - dict_signal_start[self.osmod.center_frequency]) / self.osmod.getRxSampleRate()
 
         mode_name, ignore_it, ideal = getModeNameFromSignalLength(self.osmod.center_frequency, current_signal_length, signal_start, signal_end)
+
+        ideal = ideal * int((self.osmod.getRxSampleRate() / 8000.0))
 
         #self.osmod.form_gui.window['text_input_detected_mode'].update(mode_name)
 
@@ -3490,6 +3668,9 @@ class ModemCoreUtils(object):
 
           if self.osmod.resample_params[0] == ocn.RESAMPLE_AVAILABLE and self.osmod.resample_params[3] != 0:
             ideal = self.osmod.resample_params[3]
+
+            ideal = ideal * int((self.osmod.getRxSampleRate() / 8000.0))
+
             modified_signal_1 = self.setExactMsglen(data, signal_start, ideal)
             self.debug.info_message("adjusted signal length at 4: ")
             return modified_signal_1, dict_signal_candidates

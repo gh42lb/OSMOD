@@ -1050,8 +1050,13 @@ class DemodulatorPSK(ModemCoreUtils):
       self.debug.info_message("separator_locations_array % segment_length : " + str(separator_locations_array % segment_length) )
       counts = np.bincount(separator_locations_array % segment_length)
       self.debug.info_message("counts : " + str(counts) )
+
+      if len(counts) == 0:
+        return [], "", {}
+
       predominant_value = np.argmax(counts)
       self.debug.info_message("predominant_value : " + str(predominant_value) )
+
 
       num_segments = (character_index - predominant_value) // segment_length
       self.debug.info_message("num_segments : " + str(num_segments) )
